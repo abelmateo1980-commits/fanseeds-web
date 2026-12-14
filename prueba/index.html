@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#007046">
 <link rel="icon" type="image/png" href="img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1214);--ink:light-dark(#13201a,#e6f0ea);--soft:light-dark(#4a5c51,#a3baac);--verde:#007046;--hondo:#2b4d55;--oro:#FDBA2D;--panel:light-dark(#eef4f1,#13211f);--linea:light-dark(#d5e1cf,#21402e);--link:light-dark(#007046,#7fd3a6);--titulo:light-dark(#007046,#7fd3a6);--neg:light-dark(#b3261e,#ff8a80)}
@@ -59,6 +60,26 @@ p{margin:0}
 .boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--oro);color:#1b1400;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .boton:hover{filter:brightness(1.07)}
 .objetivo{background:var(--panel)}
+.red{background:var(--panel)}
+.red-paises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:26px}
+.red-paises div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:var(--bg);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.red-paises svg{grid-row:span 2;width:42px;height:28px;border-radius:4px;box-shadow:0 0 0 1px var(--linea)}
+.red-paises b{font:700 18px Outfit,system-ui,sans-serif;color:var(--titulo)}
+.red-paises span{color:var(--soft);font-size:14px}
+.red-canales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.red-canales article{background:var(--bg);border-radius:14px;padding:18px 20px;border-top:4px solid var(--oro)}
+.red-canales h3{font-size:20px;color:var(--titulo)}
+.red-canales p{color:var(--soft);margin-top:6px}
+.red .acciones{margin-top:22px}
+.mapa-caja{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--linea);background:#dfe9e4}
+.mapa{height:clamp(380px,52vw,560px);z-index:0}
+.mapa-ref{position:absolute;left:14px;bottom:14px;z-index:500;list-style:none;margin:0;padding:12px 14px;background:rgba(255,255,255,.94);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15);font-size:14px;color:#1d2b27;display:grid;gap:6px}
+.mapa-ref i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.r-base{background:#FDBA2D;box-shadow:0 0 0 3px #007046}.r-zona{background:rgba(0,112,70,.25);border:2px solid #007046}.r-pais{background:#007046}
+.leaflet-tooltip.fs-et{background:#007046;color:#fff;border:0;border-radius:8px;font:700 13px Outfit,system-ui,sans-serif;padding:5px 10px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.leaflet-tooltip.fs-et::before{display:none}
+@media(max-width:600px){.mapa-ref{position:static;border-radius:0;box-shadow:none}}
+.boton.claro{background:transparent;color:var(--titulo);box-shadow:inset 0 0 0 2px var(--verde)}
 .bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
 .bib article{border:1px solid var(--linea);border-radius:14px;padding:18px 20px;background:var(--bg)}
 .bib h3{font-size:20px;color:var(--titulo)}
@@ -218,6 +239,7 @@ footer img{height:34px;width:auto}
     <a href="#asesor" class="opc">Asesor de lote</a>
     <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc">Calendario</a>
+    <a href="#red" class="opc">Red comercial</a>
     <a href="#biblioteca" class="opc">Biblioteca</a>
     <a href="#contacto" class="corto2">Contacto</a>
   </nav>
@@ -315,6 +337,24 @@ footer img{height:34px;width:auto}
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
 
+<section class="band red" id="red"><div class="wrap">
+  <h2>Red comercial</h2>
+  <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote con una red de distribuidores y agentes comerciales que conocen la zona, y con presencia en Uruguay, Paraguay y Brasil.</p>
+  <div class="red-paises">
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg><b>Argentina</b><span>Base en Chacabuco, Buenos Aires</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg><b>Uruguay</b><span>Presencia comercial</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/><title>Paraguay</title></svg><b>Paraguay</b><span>Presencia comercial</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/><title>Brasil</title></svg><b>Brasil</b><span>Presencia comercial</span></div>
+  </div>
+  <div class="mapa-caja"><div id="mapa-red" class="mapa" role="img" aria-label="Mapa de la red comercial de FAN Seeds: base en Chacabuco, región pampeana, Uruguay, Paraguay y Brasil"></div>
+  <ul class="mapa-ref"><li><i class="r-base"></i>Base y planta en Chacabuco</li><li><i class="r-zona"></i>Región pampeana: distribuidores y agentes</li><li><i class="r-pais"></i>Presencia en la región</li></ul></div>
+  <div class="red-canales">
+    <article><h3>Distribuidores</h3><p>Semilla disponible cerca de tu campo, con stock y logística de la zona.</p></article>
+    <article><h3>Agentes comerciales</h3><p>Un asesor que visita tu lote, arma el plan de siembra con vos y te acompaña en la campaña.</p></article>
+    <article><h3>Equipo técnico</h3><p>Ingenieros agrónomos de FAN Seeds para recomendaciones de implantación, manejo y aprovechamiento.</p></article>
+  </div>
+  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a><a class="boton claro" href="mailto:info@fanseeds.com?subject=Busco%20mi%20representante%20FAN%20Seeds">Encontrá tu representante</a></div>
+</div></section>
 <section class="band" id="biblioteca"><div class="wrap">
   <h2>Biblioteca técnica</h2>
   <p class="lead">El conocimiento que respalda cada recomendación: la biblioteca de Investigación y Desarrollo de FAN Seeds, ordenada por tema. Pedí cualquier material a nuestro equipo técnico.</p>
@@ -635,5 +675,27 @@ if(byId[decodeURIComponent(location.hash.slice(1))])ruta();
 }
 </script>
 <div style="position:fixed;left:12px;bottom:12px;z-index:50;background:#FDBA2D;color:#1b1400;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)">Versión de prueba · no es la web publicada</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ const el=document.getElementById('mapa-red'); if(!el||!window.L) return;
+ let hecho=false;
+ function armar(){
+  if(hecho) return; hecho=true;
+  const m=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:12,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+  const verde='#007046', oro='#FDBA2D';
+  L.circle([-35.2,-61.2],{radius:380000,color:verde,weight:2,fillColor:verde,fillOpacity:.14,dashArray:'6 6'}).addTo(m)
+   .bindTooltip('Región pampeana',{permanent:true,direction:'center',className:'fs-et'});
+  const pais=(ll,n)=>L.circleMarker(ll,{radius:10,color:'#fff',weight:3,fillColor:verde,fillOpacity:1}).addTo(m)
+   .bindTooltip(n,{permanent:true,direction:'right',offset:[10,0],className:'fs-et'});
+  pais([-32.8,-56.0],'Uruguay'); pais([-23.4,-58.4],'Paraguay'); pais([-27.6,-52.3],'Brasil');
+  L.circleMarker([-34.641,-60.473],{radius:13,color:verde,weight:4,fillColor:oro,fillOpacity:1}).addTo(m)
+   .bindTooltip('FAN Seeds · Chacabuco',{permanent:true,direction:'top',offset:[0,-12],className:'fs-et'});
+  m.fitBounds([[-39.5,-65.5],[-21.5,-50.5]],{padding:[20,20]});
+ }
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){armar();io.disconnect()}},{rootMargin:'300px'});io.observe(el)}else armar();
+})();
+</script>
 </body>
 </html>
