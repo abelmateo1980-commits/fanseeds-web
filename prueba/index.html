@@ -40,6 +40,7 @@ p{margin:0}
 .top.solida{background:var(--verde);box-shadow:0 2px 16px rgba(0,0,0,.18)}
 @media(max-width:720px){.top nav a.opc{display:none}}
 @media(max-width:720px){.top img{height:42px}.top .wrap{min-height:58px;flex-wrap:nowrap;gap:8px}.top nav{flex-wrap:nowrap}.top nav a{padding:8px;font-size:14px}}
+@media(max-width:860px){.top nav a.corto2{display:none}}
 @media(max-width:480px){.top nav a.corto{display:none}}
 
 /* portada */
@@ -57,6 +58,9 @@ p{margin:0}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--oro);color:#1b1400;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .boton:hover{filter:brightness(1.07)}
+.objetivo{background:var(--panel)}
+.objetivo .eyebrow{font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
+.obj-frase{font:600 clamp(24px,2.8vw,36px)/1.25 Outfit,system-ui,sans-serif;color:var(--titulo);max-width:40ch;margin-top:14px;text-wrap:balance}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .lectura{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px 20px}
 .lectura small{display:block;color:#bfe3cd;font-size:14px}
@@ -207,7 +211,7 @@ footer img{height:34px;width:auto}
     <a href="#asesor" class="opc">Asesor de lote</a>
     <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc">Calendario</a>
-    <a href="#contacto" class="corto">Contacto</a>
+    <a href="#contacto" class="corto2">Contacto</a>
   </nav>
       <ul class="paises" aria-label="También en Uruguay, Paraguay y Brasil">
         <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg></li>
@@ -229,13 +233,16 @@ footer img{height:34px;width:auto}
       <p>Queremos darte el mejor asesoramiento profesional. Genética FAN Seeds de maíz, sorgos, pasturas, verdeos y cultivos de servicio, y un equipo técnico que planifica con vos cada lote: qué sembrar, cuándo y cómo aprovecharlo al máximo.</p>
       <div class="acciones">
         <a class="boton" href="#planificador">Planificar mi lote</a>
-        <a class="boton linea" href="#asesor">No sé qué sembrar</a>
       </div>
     </div>
     <aside class="lectura" aria-live="polite" id="lectura"></aside>
   </div>
 </section>
 
+<section class="band objetivo" id="objetivo"><div class="wrap">
+  <p class="eyebrow">Nuestro objetivo</p>
+  <p class="obj-frase">Que cada productor siembre la semilla justa para su lote y saque el máximo de cada hectárea, con genética probada y un equipo técnico que lo acompaña de la siembra al aprovechamiento.</p>
+</div></section>
 <section class="band" id="linea"><div class="wrap">
   <h2>Seis familias, una sola línea</h2>
   <p class="lead">Elegí una familia y tocá un producto: el planificador se carga con sus valores para que los ajustes a tu campo.</p>
