@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#007046">
 <link rel="icon" type="image/png" href="img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1214);--ink:light-dark(#13201a,#e6f0ea);--soft:light-dark(#4a5c51,#a3baac);--verde:#007046;--hondo:#2b4d55;--oro:#FDBA2D;--panel:light-dark(#eef4f1,#13211f);--linea:light-dark(#d5e1cf,#21402e);--link:light-dark(#007046,#7fd3a6);--titulo:light-dark(#007046,#7fd3a6);--neg:light-dark(#b3261e,#ff8a80)}
@@ -30,14 +31,18 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 
 /* barra */
-.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s}
-.top .wrap{display:flex;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.top img{height:40px;width:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
-.top nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s,box-shadow .25s;background:rgba(0,112,70,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.top .wrap{display:flex;align-items:center;gap:4px 20px;padding-block:6px;min-height:68px;flex-wrap:nowrap}
+.top .wrap>a{display:block;line-height:0}
+.top img{height:54px;width:auto}
+.top nav{display:flex;flex-wrap:nowrap;gap:0;margin-left:auto;white-space:nowrap}
+.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;padding:8px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{background:rgba(255,255,255,.12)}
 .top.solida{background:var(--verde);box-shadow:0 2px 16px rgba(0,0,0,.18)}
 @media(max-width:720px){.top nav a.opc{display:none}}
+@media(max-width:720px){.top img{height:42px}.top .wrap{min-height:58px;flex-wrap:nowrap;gap:8px}.top nav{flex-wrap:nowrap}.top nav a{padding:8px;font-size:14px}}
+@media(max-width:860px){.top nav a.corto2{display:none}}
+@media(max-width:480px){.top nav a.corto{display:none}}
 
 /* portada */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;color:#fff;background:var(--hondo);overflow:hidden}
@@ -47,9 +52,48 @@ p{margin:0}
 .hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:120px}
 .hero h1{font-size:clamp(40px,6.2vw,86px);font-weight:700;line-height:1;letter-spacing:-.025em}
 .hero p{font-size:clamp(18px,1.6vw,21px);max-width:44ch;margin-top:18px;color:#e2efe7}
+.paises{list-style:none;margin:0;padding:0 0 0 14px;display:flex;gap:8px;border-left:1px solid rgba(255,255,255,.35)}
+.paises li{display:inline-flex;align-items:center;gap:8px}
+.paises svg{display:block;width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.3)}
+@media(max-width:720px){.paises{padding-left:8px;gap:6px}.paises svg{width:24px;height:16px}}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--oro);color:#1b1400;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .boton:hover{filter:brightness(1.07)}
+.objetivo{background:var(--panel)}
+.red{background:var(--panel)}
+.ofi{margin:26px 0 0}
+.ofi svg{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--linea);background:#f4f8f6}
+.ofi figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+@media(max-width:1200px){.top nav a{padding:8px 8px;font-size:14px}}
+@media(max-width:1440px){.top nav a.opc2{display:none}}
+.red-paises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:26px}
+.red-paises div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:var(--bg);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.red-paises svg{grid-row:span 2;width:42px;height:28px;border-radius:4px;box-shadow:0 0 0 1px var(--linea)}
+.red-paises b{font:700 18px Outfit,system-ui,sans-serif;color:var(--titulo)}
+.red-paises span{color:var(--soft);font-size:14px}
+.red-canales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.red-canales article{background:var(--bg);border-radius:14px;padding:18px 20px;border-top:4px solid var(--oro)}
+.red-canales h3{font-size:20px;color:var(--titulo)}
+.red-canales p{color:var(--soft);margin-top:6px}
+.red .acciones{margin-top:22px}
+.mapa-caja{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--linea);background:#dfe9e4}
+.mapa{height:clamp(380px,52vw,560px);z-index:0}
+.mapa-ref{position:absolute;left:14px;bottom:14px;z-index:500;list-style:none;margin:0;padding:12px 14px;background:rgba(255,255,255,.94);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15);font-size:14px;color:#1d2b27;display:grid;gap:6px}
+.mapa-ref i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.r-base{background:#FDBA2D;box-shadow:0 0 0 3px #007046}.r-zona{background:rgba(0,112,70,.25);border:2px solid #007046}.r-pais{background:#007046}
+.leaflet-tooltip.fs-et{background:#007046;color:#fff;border:0;border-radius:8px;font:700 13px Outfit,system-ui,sans-serif;padding:5px 10px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.leaflet-tooltip.fs-et::before{display:none}
+@media(max-width:600px){.mapa-ref{position:static;border-radius:0;box-shadow:none}}
+.boton.claro{background:transparent;color:var(--titulo);box-shadow:inset 0 0 0 2px var(--verde)}
+.bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.bib article{border:1px solid var(--linea);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.bib h3{font-size:20px;color:var(--titulo)}
+.bib ul{margin:10px 0 0;padding:0;list-style:none}
+.bib li{padding:7px 0 7px 22px;border-top:1px solid var(--linea);position:relative;color:var(--soft);font-size:15px}
+.bib li:first-child{border-top:0}
+.bib li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:9px;border-radius:2px;background:var(--oro)}
+.objetivo .eyebrow{font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
+.obj-frase{font:600 clamp(24px,2.8vw,36px)/1.25 Outfit,system-ui,sans-serif;color:var(--titulo);max-width:40ch;margin-top:14px;text-wrap:balance}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .lectura{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px 20px}
 .lectura small{display:block;color:#bfe3cd;font-size:14px}
@@ -69,6 +113,8 @@ p{margin:0}
 .famcab p{color:var(--soft);margin-top:8px}
 @media(max-width:760px){.famcab{grid-template-columns:minmax(0,1fr)}}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.prods .subt{grid-column:1/-1;font:700 22px Outfit,system-ui,sans-serif;color:var(--titulo);margin:10px 0 0;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+.prods .subt:first-child{margin-top:0}
 .prod{display:grid;grid-template-rows:auto 1fr;text-align:left;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;font:inherit;transition:transform .15s,box-shadow .15s}
 .prod:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,64,42,.14)}
 .prod[aria-pressed=true]{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde)}
@@ -194,12 +240,21 @@ footer img{height:34px;width:auto}
 <header class="top" id="barra"><div class="wrap">
   <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-blanco.png" alt="FAN Seeds"></a>
   <nav aria-label="Secciones">
-    <a href="#linea">La línea</a>
-    <a href="#asesor" class="opc">Asesor de lote</a>
+    <a href="#inicio" class="corto2">Inicio</a>
+    <a href="#linea" class="corto">Productos</a>
+    <a href="#asesor" class="opc opc2">Asesor de lote</a>
     <a href="#planificador">Planificador</a>
-    <a href="#calendario" class="opc">Calendario</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#calendario" class="opc opc2">Calendario</a>
+    <a href="#red" class="opc">Red comercial</a>
+    <a href="#biblioteca" class="opc">Biblioteca</a>
+    <a href="#contacto" class="corto2">Contacto</a>
   </nav>
+      <ul class="paises" aria-label="Argentina, Uruguay, Paraguay y Brasil">
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg></li>
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg></li>
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/><title>Paraguay</title></svg></li>
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/><title>Brasil</title></svg></li>
+      </ul>
 </div></header>
 
 <section class="hero" id="inicio">
@@ -212,18 +267,21 @@ footer img{height:34px;width:auto}
   <div class="wrap band">
     <div>
       <h1>Antes de sembrar, mirá los números del lote.</h1>
-      <p>Toda la línea FAN Seeds de maíz, sorgos, pasturas, verdeos y cultivos de servicio con lo que cuesta implantarla, lo que produce mes a mes y cuándo sembrar y aprovechar.</p>
+      <p>Queremos darte el mejor asesoramiento profesional. Genética FAN Seeds de maíz, sorgos, pasturas, verdeos y cultivos de servicio, y un equipo técnico que planifica con vos cada lote: qué sembrar, cuándo y cómo aprovecharlo al máximo.</p>
       <div class="acciones">
         <a class="boton" href="#planificador">Planificar mi lote</a>
-        <a class="boton linea" href="#asesor">No sé qué sembrar</a>
       </div>
     </div>
     <aside class="lectura" aria-live="polite" id="lectura"></aside>
   </div>
 </section>
 
+<section class="band objetivo" id="objetivo"><div class="wrap">
+  <p class="eyebrow">Nuestro objetivo</p>
+  <p class="obj-frase">Que cada productor siembre la semilla justa para su lote y saque el máximo de cada hectárea, con genética probada y un equipo técnico que lo acompaña de la siembra al aprovechamiento.</p>
+</div></section>
 <section class="band" id="linea"><div class="wrap">
-  <h2>Seis familias, una sola línea</h2>
+  <h2>Nuestros productos</h2>
   <p class="lead">Elegí una familia y tocá un producto: el planificador se carga con sus valores para que los ajustes a tu campo.</p>
   <div class="fams" id="fams" role="group" aria-label="Familias"></div>
   <div class="famcab" id="famcab"></div>
@@ -271,7 +329,7 @@ footer img{height:34px;width:auto}
       <div class="bloque"><h3>Manejo</h3><ul class="manejo" id="manejo"></ul></div>
     </div>
   </div>
-  <p class="nota">Valores de referencia para la región pampeana, en dólares y de ejemplo, incluidos los precios de semilla: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
+  <p class="nota">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
 </div></section>
 
 <section class="franja">
@@ -286,6 +344,149 @@ footer img{height:34px;width:auto}
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
 
+<section class="band red" id="red"><div class="wrap">
+  <h2>Red comercial</h2>
+  <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote con una red de distribuidores y agentes comerciales que conocen la zona, y con presencia en Uruguay, Paraguay y Brasil.</p>
+  <div class="red-paises">
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg><b>Argentina</b><span>Base en Chacabuco, Buenos Aires</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg><b>Uruguay</b><span>Presencia comercial</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/><title>Paraguay</title></svg><b>Paraguay</b><span>Presencia comercial</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/><title>Brasil</title></svg><b>Brasil</b><span>Presencia comercial</span></div>
+  </div>
+  <div class="mapa-caja"><div id="mapa-red" class="mapa" role="img" aria-label="Mapa de la red comercial de FAN Seeds: base en Chacabuco, región pampeana, Uruguay, Paraguay y Brasil"></div>
+  <ul class="mapa-ref"><li><i class="r-base"></i>Base y planta en Chacabuco</li><li><i class="r-zona"></i>Región pampeana: distribuidores y agentes</li><li><i class="r-pais"></i>Presencia en la región</li></ul></div>
+  <div class="red-canales">
+    <article><h3>Distribuidores</h3><p>Semilla disponible cerca de tu campo, con stock y logística de la zona.</p></article>
+    <article><h3>Agentes comerciales</h3><p>Un asesor que visita tu lote, arma el plan de siembra con vos y te acompaña en la campaña.</p></article>
+    <article><h3>Equipo técnico</h3><p>Ingenieros agrónomos de FAN Seeds para recomendaciones de implantación, manejo y aprovechamiento.</p></article>
+  </div>
+  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a><a class="boton claro" href="mailto:info@fanseeds.com?subject=Busco%20mi%20representante%20FAN%20Seeds">Encontrá tu representante</a></div>
+</div></section>
+<section class="band oficina" id="oficina"><div class="wrap">
+  <h2>Nuestra oficina</h2>
+  <p class="lead">Donde se planifica cada campaña: los ensayos a campo, los números de cada lote y, siempre, un mate.</p>
+  <figure class="ofi">
+  <svg viewBox="0 0 1200 640" role="img" aria-labelledby="ofi-t">
+    <title id="ofi-t">Escritorio de FAN Seeds con una computadora que muestra ensayos de sorgo, carpetas ejecutivas con el logo, un mate y un termo de la marca</title>
+    <defs>
+      <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8f6"/><stop offset="1" stop-color="#e3ece8"/></linearGradient>
+      <linearGradient id="mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a6b"/><stop offset="1" stop-color="#a87a4e"/></linearGradient>
+      <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ea"/><stop offset="1" stop-color="#d9eef8"/></linearGradient>
+      <linearGradient id="campo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bbd5a"/><stop offset="1" stop-color="#5e9a3a"/></linearGradient>
+      <linearGradient id="pant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f6f3"/></linearGradient>
+      <linearGradient id="mate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#005536"/><stop offset=".45" stop-color="#007046"/><stop offset="1" stop-color="#004a30"/></linearGradient>
+      <linearGradient id="termo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1214"/><stop offset=".4" stop-color="#2b4d55"/><stop offset="1" stop-color="#0b1214"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa5a8"/><stop offset=".5" stop-color="#eef2f3"/><stop offset="1" stop-color="#8b9598"/></linearGradient>
+      <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".18"/></filter>
+    </defs>
+    <rect width="1200" height="640" fill="url(#pared)"/>
+    <!-- ventana con campo -->
+    <g transform="translate(820 40)">
+      <rect width="320" height="250" rx="10" fill="#fff" filter="url(#sombra)"/>
+      <rect x="12" y="12" width="296" height="226" rx="4" fill="url(#vidrio)"/>
+      <path d="M12 168 Q90 140 170 156 T308 146 V238 H12Z" fill="url(#campo)"/>
+      <g stroke="#4c8530" stroke-width="2" opacity=".55"><path d="M40 238 L120 170M90 238 L150 168M150 238 L185 166M215 238 L215 164M270 238 L245 162"/></g>
+      <circle cx="250" cy="60" r="22" fill="#FDBA2D" opacity=".9"/>
+      <rect x="158" y="12" width="6" height="226" fill="#fff"/><rect x="12" y="122" width="296" height="6" fill="#fff" opacity=".0"/>
+    </g>
+    <!-- cuadro con isotipo -->
+    <g transform="translate(40 36)" filter="url(#sombra)">
+      <rect width="118" height="118" rx="8" fill="#007046"/>
+      <image href="img/isotipo.png" x="19" y="19" width="80" height="80" style="filter:brightness(0) invert(1)"/>
+    </g>
+    <!-- mesa -->
+    <rect x="0" y="470" width="1200" height="170" fill="url(#mesa)"/>
+    <rect x="0" y="470" width="1200" height="10" fill="#d9b088"/>
+    <!-- monitor -->
+    <g filter="url(#sombra)">
+      <rect x="300" y="438" width="200" height="16" rx="6" fill="#3a4448"/>
+      <rect x="380" y="380" width="40" height="64" fill="#4a5559"/>
+      <rect x="170" y="110" width="460" height="290" rx="14" fill="#1b2326"/>
+      <rect x="184" y="124" width="432" height="250" rx="6" fill="url(#pant)"/>
+    </g>
+    <!-- pantalla: ensayos -->
+    <g transform="translate(184 124)">
+      <rect width="432" height="34" fill="#007046"/>
+      <image href="img/logo-blanco.png" x="12" y="7" width="74" height="20"/>
+      <text x="420" y="22" text-anchor="end" font-family="Outfit,system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">Red de ensayos · Sorgos forrajeros</text>
+      <text x="20" y="60" font-family="Outfit,system-ui,sans-serif" font-size="15" font-weight="700" fill="#007046">Producción de materia seca por material</text>
+      <g stroke="#dfe8e4" stroke-width="1"><path d="M60 90 H410M60 130 H410M60 170 H410M60 210 H410"/></g>
+      <rect x="60" y="208" width="350" height="2" fill="#9fb3ab"/>
+      <g font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="11" fill="#45574f" text-anchor="middle">
+        <rect x="80" y="122" width="44" height="88" rx="4" fill="#7fbf9a"/><text x="102" y="228">FAN 4120 FS</text>
+        <rect x="165" y="138" width="44" height="72" rx="4" fill="#4aa676"/><text x="187" y="228">FAN 475 BMR</text>
+        <rect x="250" y="102" width="44" height="108" rx="4" fill="#007046"/><text x="272" y="228">FAN 4220 FSBMR</text>
+        <rect x="335" y="146" width="44" height="64" rx="4" fill="#FDBA2D"/><text x="357" y="228">Testigo</text>
+      </g>
+      <g transform="translate(330 68)" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="10" fill="#45574f">
+        <circle r="4" cx="0" cy="-3" fill="#007046"/><text x="8" y="0">Ensayo a campo</text>
+      </g>
+    </g>
+    <!-- teclado y mouse -->
+    <rect x="270" y="500" width="270" height="34" rx="6" fill="#e9eeee" filter="url(#sombra)"/>
+    <g fill="#cfd8d8"><rect x="282" y="507" width="246" height="6" rx="2"/><rect x="282" y="517" width="246" height="6" rx="2"/></g>
+    <rect x="572" y="502" width="30" height="44" rx="15" fill="#e9eeee" filter="url(#sombra)"/>
+    <!-- carpetas ejecutivas -->
+    <g transform="translate(40 430) rotate(-4)" filter="url(#sombra)">
+      <rect x="0" y="40" width="210" height="34" rx="4" fill="#2b4d55"/>
+      <rect x="8" y="20" width="210" height="34" rx="4" fill="#00593a"/>
+      <rect x="16" y="-60" width="210" height="96" rx="6" fill="#007046"/>
+      <rect x="16" y="14" width="210" height="10" fill="#FDBA2D"/>
+      <image href="img/logo-blanco.png" x="40" y="-44" width="140" height="38"/>
+      <text x="121" y="6" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" fill="#dff2e8">PLAN DE CAMPAÑA</text>
+    </g>
+    <!-- anotador y lapicera -->
+    <g transform="translate(660 500) rotate(6)" filter="url(#sombra)">
+      <rect width="150" height="96" rx="4" fill="#fff"/>
+      <g stroke="#d6e2dc" stroke-width="2"><path d="M14 24 H136M14 42 H136M14 60 H136M14 78 H110"/></g>
+      <rect x="0" y="0" width="150" height="12" fill="#007046"/>
+    </g>
+    <rect x="690" y="586" width="120" height="7" rx="3" fill="#2b4d55" transform="rotate(-8 750 590)"/>
+    <!-- termo -->
+    <g transform="translate(905 300)" filter="url(#sombra)">
+      <rect x="18" y="0" width="44" height="26" rx="6" fill="url(#metal)"/>
+      <rect x="10" y="24" width="60" height="196" rx="16" fill="url(#termo)"/>
+      <rect x="10" y="182" width="60" height="38" rx="0" fill="#007046"/>
+      <rect x="10" y="206" width="60" height="14" rx="7" fill="#007046"/>
+      <image href="img/isotipo.png" x="22" y="84" width="36" height="36" style="filter:brightness(0) invert(1)"/>
+      <text x="40" y="146" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">FAN</text>
+      <text x="40" y="160" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="11" font-weight="700" fill="#FDBA2D" letter-spacing="1">SEEDS</text>
+    </g>
+    <!-- mate -->
+    <g transform="translate(1010 380)" filter="url(#sombra)">
+      <rect x="54" y="-80" width="7" height="110" rx="3" fill="url(#metal)" transform="rotate(12 57 30)"/>
+      <path d="M8 40 Q0 120 60 136 Q120 120 112 40 Z" fill="url(#mate)"/>
+      <ellipse cx="60" cy="40" rx="52" ry="12" fill="#00452c"/>
+      <ellipse cx="60" cy="40" rx="44" ry="8" fill="#6a8f3a"/>
+      <rect x="6" y="30" width="108" height="12" rx="6" fill="url(#metal)"/>
+      <image href="img/isotipo.png" x="38" y="66" width="44" height="44" style="filter:brightness(0) invert(1)"/>
+      <ellipse cx="60" cy="138" rx="34" ry="6" fill="#003d27"/>
+    </g>
+    <!-- planta de sorgo -->
+    <g transform="translate(700 330)">
+      <path d="M40 140 C36 90 30 60 44 10" stroke="#4c8530" stroke-width="5" fill="none"/>
+      <path d="M42 100 C10 80 0 60 -6 40 M41 80 C70 60 82 50 90 30 M40 120 C70 110 86 100 96 84" stroke="#5e9a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="45" cy="0" rx="14" ry="26" fill="#a5462d"/>
+      <rect x="16" y="130" width="56" height="44" rx="6" fill="#2b4d55"/>
+    </g>
+  </svg>
+  <figcaption>Ilustración de la oficina de FAN Seeds en Chacabuco.</figcaption>
+  </figure>
+</div></section>
+<section class="band" id="biblioteca"><div class="wrap">
+  <h2>Biblioteca técnica</h2>
+  <p class="lead">El conocimiento que respalda cada recomendación: la biblioteca de Investigación y Desarrollo de FAN Seeds, ordenada por tema. Pedí cualquier material a nuestro equipo técnico.</p>
+  <div class="bib">
+    <article><h3>Implantación de pasturas</h3><ul><li>Implantación de pasturas</li><li>Densidades de pasturas consociadas</li><li>Antecesores y siembra de pasturas</li><li>Control de malezas en implantación de pasturas consociadas</li></ul></article>
+    <article><h3>Manejo y pastoreo</h3><ul><li>Manejo de pasturas</li><li>Sistema de pastoreo rotativo</li><li>Manejo de festuca para forraje y semilla</li><li>Producción y utilización de pasturas templadas</li></ul></article>
+    <article><h3>Alfalfa</h3><ul><li>Guía de manejo de alfalfa</li><li>Estados de desarrollo de la alfalfa</li><li>Heno de alfalfa de calidad</li><li>Malezas en alfalfa</li></ul></article>
+    <article><h3>Sorgo</h3><ul><li>Cultivo de sorgo</li><li>Sembrando sorgo de primera</li><li>Fertilización en sorgo</li><li>Intoxicación del ganado con ácido cianhídrico</li></ul></article>
+    <article><h3>Tréboles, lotus y otras leguminosas</h3><ul><li>Promoción de Lotus tenuis</li><li>Trébol blanco</li><li>Producción de trébol rojo</li><li>Melilotus</li></ul></article>
+    <article><h3>Verdeos y cultivos de servicio</h3><ul><li>Raigrás anual</li><li>Evaluación de cultivares de avena y raigrás</li><li>Cultivos de cobertura</li><li>Efecto del residuo de vicia</li></ul></article>
+    <article><h3>Malezas y protección</h3><ul><li>Modos de acción de los herbicidas</li><li>Control químico en pasturas</li><li>Control de malezas en Lotus tenuis</li><li>Tarjeta para el monitoreo de plagas</li></ul></article>
+    <article><h3>Forrajes conservados</h3><ul><li>Forrajes conservados: manual técnico</li><li>Rollos: no todos son iguales</li><li>Silaje de maíz más energético</li><li>Tecnologías de henificación</li></ul></article>
+  </div>
+</div></section>
 <section class="band contacto" id="contacto"><div class="wrap">
   <div>
     <h2>Hablemos de tu campo</h2>
@@ -313,94 +514,112 @@ const PERFIL={
  tb:[7,6,7,7,5,3,3,6,12,17,15,12], tr:[10,9,8,6,3,2,2,5,11,15,15,14], lot:[16,14,10,5,2,1,1,2,7,12,15,15],
  avena:[0,0,0,8,15,15,14,16,18,14,0,0], rg:[0,0,0,4,9,10,10,14,20,20,13,0],
  sorgo:[24,22,16,6,0,0,0,0,0,0,8,24], sorgoL:[20,20,17,10,5,0,0,0,0,0,6,22],
- serv:[0,0,0,5,8,8,10,22,30,17,0,0], picaFeb:[0,100,0,0,0,0,0,0,0,0,0,0], picaMar:[0,0,100,0,0,0,0,0,0,0,0,0]
+ serv:[0,0,0,5,8,8,10,22,30,17,0,0], moha:[35,40,20,0,0,0,0,0,0,0,0,5], picaFeb:[0,100,0,0,0,0,0,0,0,0,0,0], picaMar:[0,0,100,0,0,0,0,0,0,0,0,0]
 };
 const FAM=[
+ {id:'templ',nom:'Forrajeras templadas',img:'media/leguminosas.jpg',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
  {id:'maiz',nom:'Maíz',img:'media/maiz.jpg',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
- {id:'sorgos',nom:'Sorgos',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
- {id:'gram',nom:'Gramíneas templadas',img:'media/gramineas.jpg',txt:'La base perenne de la pastura: festuca, agropiro y pasto ovillo, de la loma al bajo salino.'},
- {id:'verdeos',nom:'Verdeos de invierno',img:'media/verdeos.jpg',txt:'Raigrás diploides y tetraploides y avenas para cubrir el bache de otoño e invierno.'},
- {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'},
- {id:'leg',nom:'Leguminosas',img:'media/leguminosas.jpg',txt:'Alfalfas, tréboles y lotus: proteína, fijación de nitrógeno y persistencia.'}
+ {id:'sorgos',nom:'Sorgo',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
+ {id:'moha',nom:'Moha',img:'media/sorgos.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
+ {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale Barbor, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'}
 ];
+const grupos=f=>f.sub||[{id:f.id,nom:''}];
 // Valores comunes de referencia (US$/ha salvo indicación)
 const G={lab:60,fert:90,quim:50,tasa:8,mant:0,aprov:0,efic:65,conv:11,pc:2,comerc:20,cosecha:75,precioG:170,pN:1.3,secado:15,ahorro:25};
 const P=[
  {id:'fan-6125-plus',fam:'maiz',nom:'FAN 6125 PLUS',tipo:'Maíz híbrido simple · Bt11, Ga21, Mir162',img:'img/fan6125.jpg',m:['grano','silo'],u:'bolsa',ul:'bolsas de 80.000 semillas',
-  d:{dens:1,precio:230,lab:70,fert:130,quim:75,rindeG:9,precioG:175,mant:25},silo:{rinde:15000,efic:85,aprov:190,conv:12,perfil:'picaFeb',usa:[1,2,3]},
+  d:{dens:1,precio:125,lab:70,fert:130,quim:75,rindeG:9,precioG:175,mant:25},silo:{rinde:15000,efic:85,aprov:190,conv:12,perfil:'picaFeb',usa:[1,2,3]},
   s:R(9,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Siembra temprana de septiembre a octubre con el suelo a más de 10 °C, o tardía en diciembre.','De 70.000 a 80.000 plantas por hectárea según ambiente.','Para silo, picar con el grano entre media y dos tercios de línea de leche (35 % de materia seca).','Tecnología Bt: dejar el refugio obligatorio del 10 % del lote.']},
- {id:'fan-173',fam:'sorgos',nom:'FAN 173',tipo:'Sorgo granífero',img:'media/sorgos.jpg',conf:1,m:['grano'],u:'kg',
-  d:{dens:8,precio:5.5,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5,6],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
+ {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'media/sorgos.jpg',m:['grano'],u:'kg',
+  d:{dens:8,precio:7.86,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5,6],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
   man:['Sembrar con el suelo a 18 °C o más.','De 150.000 a 180.000 plantas a cosecha.','Cosechar con el grano a 14 o 15 % de humedad, o diferir en pie.']},
  {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'img/fan274.jpg',m:['grano','silo'],u:'kg',
-  d:{dens:9,precio:5.5,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
+  d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Muy buena relación grano y forraje: apto para silo de planta entera.','Picar con grano pastoso a duro.','Alto contenido de taninos: excelente tolerancia a pájaros.']},
- {id:'fan-276',fam:'sorgos',nom:'FAN 276',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',conf:1,m:['grano','silo'],u:'kg',
-  d:{dens:9,precio:5.8,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
+ {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',m:['grano','silo'],u:'kg',
+  d:{dens:9,precio:8.07,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Doble propósito para grano o silo de planta entera.','Picar con grano pastoso a duro.']},
  {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
-  d:{dens:18,precio:4.5,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
+  d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Primer pastoreo con 60 a 80 cm de altura: evita el riesgo de ácido cianhídrico de los rebrotes tiernos.','Dejar 15 a 20 cm de remanente para un rebrote rápido.','No pastorear después de una helada hasta que la planta se seque.','Ciclo largo: produce hasta las heladas y admite diferido en pie.']},
+ {id:'fan-379-s',fam:'sorgos',nom:'FAN 379 S',tipo:'Sorgo silero',img:'media/sorgo-276.jpg',conf:1,m:['silo','grano'],u:'kg',
+  d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:15000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[3,4,5],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
+  man:['Pensado para silo de planta entera con alto volumen.','Picar con grano pastoso a duro para mejor calidad.','Sembrar con suelo a más de 18 °C.']},
+ {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero',img:'img/fan4120.jpg',conf:1,m:['forraje'],u:'kg',
+  d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:14000,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
+  man:['Forrajero de pastoreo directo para el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'img/fan475.jpg',m:['forraje'],u:'kg',
-  d:{dens:18,precio:6,lab:55,fert:60,quim:40,rinde:13000,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
+  d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:13000,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['BMR: menos lignina y más digestibilidad, ideal para tambo y recría.','Primer pastoreo con 60 a 80 cm de altura.','Pastoreo rotativo con descansos de 25 a 30 días.']},
- {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FS BMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',conf:1,m:['forraje'],u:'kg',
-  d:{dens:18,precio:6.5,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
+ {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
+  d:{dens:18,precio:2.75,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Ciclo largo con calidad BMR: volumen y digestibilidad todo el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
- {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Gramínea perenne',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
+ {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
+  d:{dens:20,precio:0.76,lab:55,fert:50,quim:30,rinde:7000,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
+  man:['Siembra de noviembre a enero, con el suelo caliente: ciclo corto de 70 a 90 días.','Para heno de calidad, cortar al inicio del panojamiento.','Tolera sequía y se adapta a suelos de baja fertilidad.']},
+ {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
   d:{dens:15,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:9000,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
   man:['Siembra de otoño temprana, en marzo o abril, con buena humedad.','Primer pastoreo liviano cuando las plantas no se arrancan al tirarlas.','Entrar con 15 a 20 cm y salir con 5 a 7 cm.','Nitrógeno a fin de invierno para potenciar el pico de primavera.']},
- {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
-  d:{dens:20,precio:4.5,lab:60,fert:70,quim:40,mant:30,rinde:6500,efic:60,conv:16},perfil:'agro',s:[2,3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
+ {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos salinos',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
+  d:{dens:20,precio:3.47,lab:60,fert:70,quim:40,mant:30,rinde:6500,efic:60,conv:16},perfil:'agro',s:[2,3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
   man:['Para bajos alcalino-sódicos y con drenaje deficiente.','No dejar encañar: en primavera pierde calidad rápido.','Pastoreos frecuentes en primavera y descanso en verano.']},
- {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Gramínea perenne',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
-  d:{dens:10,precio:8,lab:70,fert:100,quim:60,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,8,9],usa:R(3,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
+ {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Facón y Oberon',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
+  d:{dens:10,precio:6.25,lab:70,fert:100,quim:60,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,8,9],usa:R(3,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Tolera sombra y sequía mejor que la festuca en suelos sueltos.','Remanente de 5 a 7 cm: no soporta pastoreos rasantes.','Muy buena compañera de alfalfa y trébol blanco.']},
- {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
-  d:{dens:22,precio:2.8,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
+ {id:'cebadilla',fam:'gram',nom:'Cebadilla criolla Fierro Plus',tipo:'Gramínea perenne de otoño e invierno',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.8],
+  d:{dens:25,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
+  man:['Muy buena producción de otoño e invierno.','Dejarla semillar cada tanto para que se resiembre.','Responde muy bien al nitrógeno.']},
+ {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/verdeos.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
+  d:{dens:20,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
+  man:['Alta calidad y palatabilidad para tambo y recría.','Pide buena fertilidad y humedad.','Pastoreos frecuentes, sin bajar de 5 cm de remanente.']},
+ {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+  d:{dens:22,precio:1.45,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
   man:['Más macollos, más tolerancia al pisoteo y al frío.','Primer pastoreo a los 45 a 60 días, con 15 a 20 cm.','Nitrógeno después de cada pastoreo en invierno.']},
- {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
-  d:{dens:28,precio:3.5,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
+ {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+  d:{dens:28,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
   man:['Hoja más ancha, más azúcares y palatabilidad.','Pide mejor ambiente y fertilidad que el diploide.','Primer pastoreo a los 45 a 60 días, con 15 a 20 cm.']},
- {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'FU-15, U16 y Calprose Soberana',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
-  d:{dens:90,precio:.65,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
+ {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'FU15 y U16',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+  d:{dens:90,precio:0.53,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Siembras de febrero y marzo adelantan el primer pastoreo para el bache de otoño.','Entrar con 20 a 25 cm y salir con 7 a 8 cm.','De 80 a 100 kg por hectárea en cultivo puro.']},
- {id:'triticale',fam:'serv',nom:'Triticale',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
+ {id:'tricepiro',fam:'verdeos',nom:'Tricepiro',tipo:'Verdeo de invierno',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+  d:{dens:100,precio:0.7,lab:55,fert:80,quim:25,rinde:7000,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  man:['Rústico y de buen rebrote, con producción hasta la primavera.','Primer pastoreo con 20 a 25 cm.','Tolera suelos más pobres que la avena.']},
+ {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:90,precio:.7,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Secar entre 30 y 60 días antes de sembrar el cultivo de verano.','Mucho rastrojo: compite con rama negra y yuyo colorado.','Admite un pastoreo liviano en invierno sin perder la cobertura.']},
- {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique y Don Ewald INTA',img:'media/servicio.jpg',m:['servicio'],u:'kg',
-  d:{dens:70,precio:.8,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
+ {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'media/servicio.jpg',m:['servicio'],u:'kg',
+  d:{dens:70,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Muy rústico: crecimiento inicial rápido y tolerancia al frío y la sequía.','Consume los excesos de agua del otoño.','Ideal en suelos arenosos y lotes de siembra directa.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
-  d:{dens:30,precio:2.5,lab:30,fert:0,quim:20,bio:5000,n:110,ahorro:15},s:[3,4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  d:{dens:30,precio:1.96,lab:30,fert:0,quim:20,bio:5000,n:110,ahorro:15},s:[3,4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Inocular con el rizobio específico.','Consociada con centeno o triticale: 15 a 20 kg de vicia y 30 a 40 kg de gramínea.','Secar en floración temprana para aprovechar al máximo el nitrógeno.']},
  {id:'alfalfa-monarca',fam:'leg',nom:'Alfalfa Monarca',tipo:'Alfalfa grupo 8, latencia baja',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
-  d:{dens:18,precio:9,lab:80,fert:120,quim:90,mant:80,rinde:15000,efic:65,conv:13},perfil:'alf8',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
+  d:{dens:18,precio:7.8,lab:80,fert:120,quim:90,mant:80,rinde:15000,efic:65,conv:13},perfil:'alf8',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
   man:['Suelos profundos y bien drenados.','Pastorear o cortar con 10 % de floración o rebrote basal de 3 a 5 cm.','Descansos de 35 a 42 días en primavera y verano.','Riesgo de empaste: ofrecer fibra antes de entrar y usar antiempastante.']},
- {id:'alfalfa-victoria',fam:'leg',nom:'Alfalfa Victoria',tipo:'Alfalfa',img:'media/leguminosas.jpg',conf:1,m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
-  d:{dens:18,precio:9,lab:80,fert:120,quim:90,mant:80,rinde:14500,efic:65,conv:13},perfil:'alf7',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
+ {id:'alfalfa-victoria',fam:'leg',nom:'Alfalfa Victoria',tipo:'Alfalfa',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
+  d:{dens:18,precio:7.48,lab:80,fert:120,quim:90,mant:80,rinde:14500,efic:65,conv:13},perfil:'alf7',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
   man:['Suelos profundos y bien drenados.','Pastorear o cortar con 10 % de floración o rebrote basal de 3 a 5 cm.','Riesgo de empaste: ofrecer fibra antes de entrar.']},
  {id:'alfalfa-aurora',fam:'leg',nom:'Alfalfa Aurora',tipo:'Alfalfa grupo 6, reposo intermedio',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.85,.7],
-  d:{dens:18,precio:9,lab:80,fert:120,quim:90,mant:80,rinde:14000,efic:65,conv:13},perfil:'alf6',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv','todo']},
+  d:{dens:18,precio:7.48,lab:80,fert:120,quim:90,mant:80,rinde:14000,efic:65,conv:13},perfil:'alf6',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv','todo']},
   man:['Alta relación hoja y tallo: excelente calidad para heno y henolaje.','Ideal consociada con gramíneas.','Alta resistencia a enfermedades de corona y raíz.']},
  {id:'trebol-blanco-zapican',fam:'leg',nom:'Trébol blanco Zapicán',tipo:'Trébol blanco estolonífero',img:'media/trebol.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
-  d:{dens:3,precio:10,lab:50,fert:80,quim:40,mant:40,rinde:7000,efic:65,conv:13},perfil:'tb',s:[3,4,5],usa:R(3,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['todo']},
+  d:{dens:3,precio:7.28,lab:50,fert:80,quim:40,mant:40,rinde:7000,efic:65,conv:13},perfil:'tb',s:[3,4,5],usa:R(3,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['todo']},
   man:['En mezcla con festuca u ovillo, de 2 a 3 kg por hectárea.','Pastoreos frecuentes y no muy altos favorecen los estolones.','Riesgo de empaste: ofrecer fibra.']},
  {id:'trebol-rojo',fam:'leg',nom:'Trébol rojo',tipo:'Trébol de vida corta',img:'media/trebol.jpg',m:['forraje'],u:'kg',vida:[.7,1,.6],
-  d:{dens:9,precio:7,lab:60,fert:90,quim:50,mant:40,rinde:9000,efic:65,conv:13},perfil:'tr',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
+  d:{dens:9,precio:6.32,lab:60,fert:90,quim:50,mant:40,rinde:9000,efic:65,conv:13},perfil:'tr',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Dos a tres años de alta producción: ideal en rotaciones cortas.','Excelente para heno y henolaje.','Riesgo de empaste: ofrecer fibra.']},
  {id:'lotus-tenuis',fam:'leg',nom:'Lotus tenuis',tipo:'Leguminosa para bajos',img:'media/lotus.jpg',m:['forraje'],u:'kg',vida:[.3,.8,1,1,.9,.9],
-  d:{dens:7,precio:12,lab:50,fert:60,quim:30,mant:20,rinde:6000,efic:60,conv:14},perfil:'lot',s:[3,4,5],usa:[1,2,3,4,11,12],t:{obj:['pasto'],amb:['bajo','salino'],ep:['pv']},
+  d:{dens:7,precio:8.48,lab:50,fert:60,quim:30,mant:20,rinde:6000,efic:60,conv:14},perfil:'lot',s:[3,4,5],usa:[1,2,3,4,11,12],t:{obj:['pasto'],amb:['bajo','salino'],ep:['pv']},
   man:['Para bajos anegables y suelos salino-alcalinos de la Pampa Deprimida.','Implantación lenta: no pastorear el primer otoño.','No produce empaste.']},
  {id:'lotus-corniculatus',fam:'leg',nom:'Lotus corniculatus',tipo:'Leguminosa perenne',img:'media/lotus.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,.9,.8],
-  d:{dens:8,precio:9,lab:60,fert:80,quim:40,mant:30,rinde:7000,efic:62,conv:14},perfil:'lot',s:[3,4,8,9],usa:[1,2,3,4,10,11,12],t:{obj:['pasto'],amb:['loma','media'],ep:['pv']},
+  d:{dens:8,precio:7.64,lab:60,fert:80,quim:40,mant:30,rinde:7000,efic:62,conv:14},perfil:'lot',s:[3,4,8,9],usa:[1,2,3,4,10,11,12],t:{obj:['pasto'],amb:['loma','media'],ep:['pv']},
   man:['Para lomas y medias lomas.','No produce empaste.','Dejar semillar o dar descansos largos para que persista.']}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const famOf=id=>FAM.find(f=>f.id===id);
+const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0];
 const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
@@ -441,17 +660,19 @@ function calc(p,m){
 
 // familias y productos
 function pintarFams(){
+ if(!FAM.some(f=>f.id===S.fam))S.fam=famOf(S.fam).id;
  $('fams').innerHTML=FAM.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${f.nom}</button>`).join('');
  const f=famOf(S.fam);
  $('famcab').innerHTML=`<img src="${f.img}" alt="${f.nom}"><div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
- $('prods').innerHTML=P.filter(p=>p.fam===S.fam).map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}"><img src="${p.img}" alt="" loading="lazy"><div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}"><img src="${p.img}" alt="" loading="lazy"><div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ $('prods').innerHTML=grupos(f).map(g=>(g.nom?`<h4 class="subt">${g.nom}</h4>`:'')+tarj(P.filter(p=>p.fam===g.id))).join('');
 }
 $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f;guardar();pintarFams()});
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(b)elegir(b.dataset.p,true)});
 
 function elegir(id,ir){
  const p=byId[id];if(!p)return;
- S.sel=id;S.fam=p.fam;guardar();pintarFams();pintarPlan();
+ S.sel=id;S.fam=famOf(p.fam).id;guardar();pintarFams();pintarPlan();
  if(ir)$('planificador').scrollIntoView();
 }
 
@@ -484,7 +705,7 @@ function campos(p,m){
 }
 function pintarPlan(){
  const p=byId[S.sel], m=modoDe(p), r=calc(p,m), v=r.v, ov=S.ov[p.id]||{};
- $('pfam').textContent=famOf(p.fam).nom;
+ {const F=famOf(p.fam),sb=(F.sub||[]).find(s=>s.id===p.fam);$('pfam').textContent=F.nom+(sb?' · '+sb.nom:'');}
  $('pnom').lastChild.nodeType===3?$('pnom').lastChild.textContent=p.nom:$('pnom').append(p.nom);
  $('ptipo').innerHTML=p.tipo+(p.conf?' <span class="aviso">Ficha técnica en preparación: valores a confirmar</span>':'');
  const NM={grano:'Grano',silo:'Silo de planta entera',forraje:'Pastoreo',servicio:'Cultivo de servicio'};
@@ -571,7 +792,7 @@ async function copiar(b){
 $('copiar2').addEventListener('click',e=>copiar(e.currentTarget));
 
 // calendario de la línea
-$('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${usaDe(p,p.m[0]).includes(i+1)?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
+$('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${usaDe(p,p.m[0]).includes(i+1)?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
 $('grilla').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)elegir(b.dataset.p,true)});
 
 // enlaces a productos por #id
@@ -585,6 +806,29 @@ const vid=$('vid');if(matchMedia('(prefers-reduced-motion: reduce)').matches){vi
 pintarFams();pintarPlan();asesor();
 if(byId[decodeURIComponent(location.hash.slice(1))])ruta();
 }
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ const el=document.getElementById('mapa-red'); if(!el||!window.L) return;
+ let hecho=false;
+ function armar(){
+  if(hecho) return; hecho=true;
+  const m=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Mapa base &copy; Esri'}).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.8}).addTo(m);
+  const verde='#007046', oro='#FDBA2D';
+  L.circle([-35.2,-61.2],{radius:380000,color:verde,weight:2,fillColor:verde,fillOpacity:.14,dashArray:'6 6'}).addTo(m)
+   .bindTooltip('Región pampeana',{permanent:true,direction:'center',className:'fs-et'});
+  const pais=(ll,n)=>L.circleMarker(ll,{radius:10,color:'#fff',weight:3,fillColor:verde,fillOpacity:1}).addTo(m)
+   .bindTooltip(n,{permanent:true,direction:'right',offset:[10,0],className:'fs-et'});
+  pais([-32.8,-56.0],'Uruguay'); pais([-23.4,-58.4],'Paraguay'); pais([-27.6,-52.3],'Brasil');
+  L.circleMarker([-34.641,-60.473],{radius:13,color:verde,weight:4,fillColor:oro,fillOpacity:1}).addTo(m)
+   .bindTooltip('FAN Seeds · Chacabuco',{permanent:true,direction:'top',offset:[0,-12],className:'fs-et'});
+  m.fitBounds([[-39.5,-65.5],[-21.5,-50.5]],{padding:[20,20]});
+ }
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){armar();io.disconnect()}},{rootMargin:'300px'});io.observe(el)}else armar();
+})();
 </script>
 </body>
 </html>
