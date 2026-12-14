@@ -683,7 +683,8 @@ if(byId[decodeURIComponent(location.hash.slice(1))])ruta();
  function armar(){
   if(hecho) return; hecho=true;
   const m=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:12,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Mapa base &copy; Esri'}).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.8}).addTo(m);
   const verde='#007046', oro='#FDBA2D';
   L.circle([-35.2,-61.2],{radius:380000,color:verde,weight:2,fillColor:verde,fillOpacity:.14,dashArray:'6 6'}).addTo(m)
    .bindTooltip('Región pampeana',{permanent:true,direction:'center',className:'fs-et'});
