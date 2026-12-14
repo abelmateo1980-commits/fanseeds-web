@@ -34,7 +34,8 @@ p{margin:0}
 .top .wrap{display:flex;align-items:center;gap:4px 24px;padding-block:6px;min-height:68px;flex-wrap:wrap}
 .top .wrap>a{display:block;line-height:0}
 .top img{height:54px;width:auto}
-@media(max-width:720px){.top img{height:44px}.top .wrap{min-height:58px}}
+@media(max-width:720px){.top img{height:42px}.top .wrap{min-height:58px;flex-wrap:nowrap;gap:8px}.top nav{flex-wrap:nowrap;margin-right:-8px}.top nav a{padding:8px;font-size:14px}}
+@media(max-width:480px){.top nav a.chico{display:none}}
 .top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto;margin-right:-12px}
 .top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;padding:8px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{background:rgba(255,255,255,.12)}
@@ -196,7 +197,7 @@ footer img{height:34px;width:auto}
 <header class="top" id="barra"><div class="wrap">
   <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-blanco.png" alt="FAN Seeds"></a>
   <nav aria-label="Secciones">
-    <a href="#linea">La línea</a>
+    <a href="#linea" class="chico">La línea</a>
     <a href="#asesor" class="opc">Asesor de lote</a>
     <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc">Calendario</a>
