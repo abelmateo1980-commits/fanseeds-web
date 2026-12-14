@@ -284,6 +284,13 @@ a.boton::after{content:"";width:18px;height:18px;background:currentColor;-webkit
 a.boton:hover::after{transform:translateX(3px)}
 /* pie */
 footer{background:#06130d}
+.ofi-galeria{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.ofi-galeria figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);background:#1b2326}
+.ofi-galeria img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ofi-galeria figure:hover img{transform:scale(1.03)}
+.ofi-galeria .g1{grid-row:1/4}
+@media(max-width:760px){.ofi-galeria{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ofi-galeria .g1{grid-row:auto;grid-column:1/-1}.ofi-galeria figure:last-child{grid-column:1/-1}.ofi-galeria figure:not(.g1) img{aspect-ratio:4/3}}
+.ofi-nota{color:var(--soft);font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -428,113 +435,13 @@ footer{background:#06130d}
 <section class="band oficina" id="oficina"><div class="wrap">
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
   <p class="lead">Los ensayos a campo, los números de cada lote y, siempre, un mate.</p>
-  <figure class="ofi">
-  <svg viewBox="0 0 1200 640" role="img" aria-labelledby="ofi-t">
-    <title id="ofi-t">Escritorio de FAN Seeds con una computadora que muestra ensayos de sorgo, carpetas ejecutivas con el logo, un mate y un termo de la marca</title>
-    <defs>
-      <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8f6"/><stop offset="1" stop-color="#e3ece8"/></linearGradient>
-      <linearGradient id="mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a6b"/><stop offset="1" stop-color="#a87a4e"/></linearGradient>
-      <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ea"/><stop offset="1" stop-color="#d9eef8"/></linearGradient>
-      <linearGradient id="campo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bbd5a"/><stop offset="1" stop-color="#5e9a3a"/></linearGradient>
-      <linearGradient id="pant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f6f3"/></linearGradient>
-      <linearGradient id="mate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#005536"/><stop offset=".45" stop-color="#007046"/><stop offset="1" stop-color="#004a30"/></linearGradient>
-      <linearGradient id="termo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1214"/><stop offset=".4" stop-color="#2b4d55"/><stop offset="1" stop-color="#0b1214"/></linearGradient>
-      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa5a8"/><stop offset=".5" stop-color="#eef2f3"/><stop offset="1" stop-color="#8b9598"/></linearGradient>
-      <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".18"/></filter>
-    </defs>
-    <rect width="1200" height="640" fill="url(#pared)"/>
-    <!-- ventana con campo -->
-    <g transform="translate(820 40)">
-      <rect width="320" height="250" rx="10" fill="#fff" filter="url(#sombra)"/>
-      <rect x="12" y="12" width="296" height="226" rx="4" fill="url(#vidrio)"/>
-      <path d="M12 168 Q90 140 170 156 T308 146 V238 H12Z" fill="url(#campo)"/>
-      <g stroke="#4c8530" stroke-width="2" opacity=".55"><path d="M40 238 L120 170M90 238 L150 168M150 238 L185 166M215 238 L215 164M270 238 L245 162"/></g>
-      <circle cx="250" cy="60" r="22" fill="#FDBA2D" opacity=".9"/>
-      <rect x="158" y="12" width="6" height="226" fill="#fff"/><rect x="12" y="122" width="296" height="6" fill="#fff" opacity=".0"/>
-    </g>
-    <!-- cuadro con isotipo -->
-    <g transform="translate(40 36)" filter="url(#sombra)">
-      <rect width="118" height="118" rx="8" fill="#007046"/>
-      <image href="img/isotipo.png" x="19" y="19" width="80" height="80" style="filter:brightness(0) invert(1)"/>
-    </g>
-    <!-- mesa -->
-    <rect x="0" y="470" width="1200" height="170" fill="url(#mesa)"/>
-    <rect x="0" y="470" width="1200" height="10" fill="#d9b088"/>
-    <!-- monitor -->
-    <g filter="url(#sombra)">
-      <rect x="300" y="438" width="200" height="16" rx="6" fill="#3a4448"/>
-      <rect x="380" y="380" width="40" height="64" fill="#4a5559"/>
-      <rect x="170" y="110" width="460" height="290" rx="14" fill="#1b2326"/>
-      <rect x="184" y="124" width="432" height="250" rx="6" fill="url(#pant)"/>
-    </g>
-    <!-- pantalla: ensayos -->
-    <g transform="translate(184 124)">
-      <rect width="432" height="34" fill="#007046"/>
-      <image href="img/logo-blanco.png" x="12" y="7" width="74" height="20"/>
-      <text x="420" y="22" text-anchor="end" font-family="Outfit,system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">Red de ensayos · Sorgos forrajeros</text>
-      <text x="20" y="60" font-family="Outfit,system-ui,sans-serif" font-size="15" font-weight="700" fill="#007046">Producción de materia seca por material</text>
-      <g stroke="#dfe8e4" stroke-width="1"><path d="M60 90 H410M60 130 H410M60 170 H410M60 210 H410"/></g>
-      <rect x="60" y="208" width="350" height="2" fill="#9fb3ab"/>
-      <g font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="11" fill="#45574f" text-anchor="middle">
-        <rect x="80" y="122" width="44" height="88" rx="4" fill="#7fbf9a"/><text x="102" y="228">FAN 4120 FS</text>
-        <rect x="165" y="138" width="44" height="72" rx="4" fill="#4aa676"/><text x="187" y="228">FAN 475 BMR</text>
-        <rect x="250" y="102" width="44" height="108" rx="4" fill="#007046"/><text x="272" y="228">FAN 4220 FSBMR</text>
-        <rect x="335" y="146" width="44" height="64" rx="4" fill="#FDBA2D"/><text x="357" y="228">Testigo</text>
-      </g>
-      <g transform="translate(330 68)" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="10" fill="#45574f">
-        <circle r="4" cx="0" cy="-3" fill="#007046"/><text x="8" y="0">Ensayo a campo</text>
-      </g>
-    </g>
-    <!-- teclado y mouse -->
-    <rect x="270" y="500" width="270" height="34" rx="6" fill="#e9eeee" filter="url(#sombra)"/>
-    <g fill="#cfd8d8"><rect x="282" y="507" width="246" height="6" rx="2"/><rect x="282" y="517" width="246" height="6" rx="2"/></g>
-    <rect x="572" y="502" width="30" height="44" rx="15" fill="#e9eeee" filter="url(#sombra)"/>
-    <!-- carpetas ejecutivas -->
-    <g transform="translate(40 430) rotate(-4)" filter="url(#sombra)">
-      <rect x="0" y="40" width="210" height="34" rx="4" fill="#2b4d55"/>
-      <rect x="8" y="20" width="210" height="34" rx="4" fill="#00593a"/>
-      <rect x="16" y="-60" width="210" height="96" rx="6" fill="#007046"/>
-      <rect x="16" y="14" width="210" height="10" fill="#FDBA2D"/>
-      <image href="img/logo-blanco.png" x="40" y="-44" width="140" height="38"/>
-      <text x="121" y="6" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" fill="#dff2e8">PLAN DE CAMPAÑA</text>
-    </g>
-    <!-- anotador y lapicera -->
-    <g transform="translate(660 500) rotate(6)" filter="url(#sombra)">
-      <rect width="150" height="96" rx="4" fill="#fff"/>
-      <g stroke="#d6e2dc" stroke-width="2"><path d="M14 24 H136M14 42 H136M14 60 H136M14 78 H110"/></g>
-      <rect x="0" y="0" width="150" height="12" fill="#007046"/>
-    </g>
-    <rect x="690" y="586" width="120" height="7" rx="3" fill="#2b4d55" transform="rotate(-8 750 590)"/>
-    <!-- termo -->
-    <g transform="translate(905 300)" filter="url(#sombra)">
-      <rect x="18" y="0" width="44" height="26" rx="6" fill="url(#metal)"/>
-      <rect x="10" y="24" width="60" height="196" rx="16" fill="url(#termo)"/>
-      <rect x="10" y="182" width="60" height="38" rx="0" fill="#007046"/>
-      <rect x="10" y="206" width="60" height="14" rx="7" fill="#007046"/>
-      <image href="img/isotipo.png" x="22" y="84" width="36" height="36" style="filter:brightness(0) invert(1)"/>
-      <text x="40" y="146" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">FAN</text>
-      <text x="40" y="160" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="11" font-weight="700" fill="#FDBA2D" letter-spacing="1">SEEDS</text>
-    </g>
-    <!-- mate -->
-    <g transform="translate(1010 380)" filter="url(#sombra)">
-      <rect x="54" y="-80" width="7" height="110" rx="3" fill="url(#metal)" transform="rotate(12 57 30)"/>
-      <path d="M8 40 Q0 120 60 136 Q120 120 112 40 Z" fill="url(#mate)"/>
-      <ellipse cx="60" cy="40" rx="52" ry="12" fill="#00452c"/>
-      <ellipse cx="60" cy="40" rx="44" ry="8" fill="#6a8f3a"/>
-      <rect x="6" y="30" width="108" height="12" rx="6" fill="url(#metal)"/>
-      <image href="img/isotipo.png" x="38" y="66" width="44" height="44" style="filter:brightness(0) invert(1)"/>
-      <ellipse cx="60" cy="138" rx="34" ry="6" fill="#003d27"/>
-    </g>
-    <!-- planta de sorgo -->
-    <g transform="translate(700 330)">
-      <path d="M40 140 C36 90 30 60 44 10" stroke="#4c8530" stroke-width="5" fill="none"/>
-      <path d="M42 100 C10 80 0 60 -6 40 M41 80 C70 60 82 50 90 30 M40 120 C70 110 86 100 96 84" stroke="#5e9a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <ellipse cx="45" cy="0" rx="14" ry="26" fill="#a5462d"/>
-      <rect x="16" y="130" width="56" height="44" rx="6" fill="#2b4d55"/>
-    </g>
-  </svg>
-  <figcaption>Ilustración de la oficina de FAN Seeds en Chacabuco.</figcaption>
-  </figure>
+  <div class="ofi-galeria">
+    <figure class="g1"><img src="media/oficina-mate.jpg" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></figure>
+    <figure><img src="media/oficina-papeleria.jpg" alt="Carpeta, hojas membretadas, tarjetas y sobres de FAN Seeds sobre el escritorio" loading="lazy" width="1600" height="1131"></figure>
+    <figure><img src="media/oficina-camisa.jpg" alt="Camisa de trabajo con el logo de FAN Seeds bordado" loading="lazy" width="1600" height="1131"></figure>
+    <figure><img src="media/oficina-gorra.jpg" alt="Gorra con el logo de FAN Seeds" loading="lazy" width="1600" height="1131"></figure>
+  </div>
+  <p class="ofi-nota">Imágenes del manual de marca de FAN Seeds.</p>
 </div></section>
 <section class="band" id="biblioteca"><div class="wrap">
   <h2 class="sec" data-e="Biblioteca">Biblioteca técnica</h2>
