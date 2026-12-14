@@ -61,7 +61,7 @@ p{margin:0}
 .boton:hover{filter:brightness(1.07)}
 .objetivo{background:var(--panel)}
 .red{background:var(--panel)}
-.red-paises{display:grid;grid-template-columns:minmax(0,420px);gap:12px;margin-top:26px}
+.red-paises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:26px}
 .red-paises div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:var(--bg);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
 .red-paises svg{grid-row:span 2;width:42px;height:28px;border-radius:4px;box-shadow:0 0 0 1px var(--linea)}
 .red-paises b{font:700 18px Outfit,system-ui,sans-serif;color:var(--titulo)}
@@ -339,12 +339,15 @@ footer img{height:34px;width:auto}
 
 <section class="band red" id="red"><div class="wrap">
   <h2>Red comercial</h2>
-  <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote de la Argentina con una red de distribuidores y agentes comerciales que conocen la zona.</p>
+  <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote con una red de distribuidores y agentes comerciales que conocen la zona, y con presencia en Uruguay, Paraguay y Brasil.</p>
   <div class="red-paises">
     <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg><b>Argentina</b><span>Base en Chacabuco, Buenos Aires</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg><b>Uruguay</b><span>Presencia comercial</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/><title>Paraguay</title></svg><b>Paraguay</b><span>Presencia comercial</span></div>
+    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/><title>Brasil</title></svg><b>Brasil</b><span>Presencia comercial</span></div>
   </div>
-  <div class="mapa-caja"><div id="mapa-red" class="mapa" role="img" aria-label="Mapa de la red comercial de FAN Seeds en la Argentina: base en Chacabuco y región pampeana"></div>
-  <ul class="mapa-ref"><li><i class="r-base"></i>Base y planta en Chacabuco</li><li><i class="r-zona"></i>Región pampeana: distribuidores y agentes</li></ul></div>
+  <div class="mapa-caja"><div id="mapa-red" class="mapa" role="img" aria-label="Mapa de la red comercial de FAN Seeds: base en Chacabuco, región pampeana, Uruguay, Paraguay y Brasil"></div>
+  <ul class="mapa-ref"><li><i class="r-base"></i>Base y planta en Chacabuco</li><li><i class="r-zona"></i>Región pampeana: distribuidores y agentes</li><li><i class="r-pais"></i>Presencia en la región</li></ul></div>
   <div class="red-canales">
     <article><h3>Distribuidores</h3><p>Semilla disponible cerca de tu campo, con stock y logística de la zona.</p></article>
     <article><h3>Agentes comerciales</h3><p>Un asesor que visita tu lote, arma el plan de siembra con vos y te acompaña en la campaña.</p></article>
@@ -685,9 +688,12 @@ if(byId[decodeURIComponent(location.hash.slice(1))])ruta();
   const verde='#007046', oro='#FDBA2D';
   L.circle([-35.2,-61.2],{radius:380000,color:verde,weight:2,fillColor:verde,fillOpacity:.14,dashArray:'6 6'}).addTo(m)
    .bindTooltip('Región pampeana',{permanent:true,direction:'center',className:'fs-et'});
+  const pais=(ll,n)=>L.circleMarker(ll,{radius:10,color:'#fff',weight:3,fillColor:verde,fillOpacity:1}).addTo(m)
+   .bindTooltip(n,{permanent:true,direction:'right',offset:[10,0],className:'fs-et'});
+  pais([-32.8,-56.0],'Uruguay'); pais([-23.4,-58.4],'Paraguay'); pais([-27.6,-52.3],'Brasil');
   L.circleMarker([-34.641,-60.473],{radius:13,color:verde,weight:4,fillColor:oro,fillOpacity:1}).addTo(m)
    .bindTooltip('FAN Seeds · Chacabuco',{permanent:true,direction:'top',offset:[0,-12],className:'fs-et'});
-  m.fitBounds([[-41,-67],[-28,-55]],{padding:[20,20]});
+  m.fitBounds([[-39.5,-65.5],[-21.5,-50.5]],{padding:[20,20]});
  }
  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){armar();io.disconnect()}},{rootMargin:'300px'});io.observe(el)}else armar();
 })();
