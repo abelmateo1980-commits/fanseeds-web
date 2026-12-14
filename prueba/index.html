@@ -30,11 +30,13 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 
 /* barra */
-.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s}
-.top .wrap{display:flex;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.top img{height:40px;width:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
-.top nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s,box-shadow .25s;background:rgba(0,112,70,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.top .wrap{display:flex;align-items:center;gap:4px 24px;padding-block:6px;min-height:68px;flex-wrap:wrap}
+.top .wrap>a{display:block;line-height:0}
+.top img{height:54px;width:auto}
+@media(max-width:720px){.top img{height:44px}.top .wrap{min-height:58px}}
+.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto;margin-right:-12px}
+.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;padding:8px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{background:rgba(255,255,255,.12)}
 .top.solida{background:var(--verde);box-shadow:0 2px 16px rgba(0,0,0,.18)}
 @media(max-width:720px){.top nav a.opc{display:none}}
