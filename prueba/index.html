@@ -310,12 +310,22 @@ footer{background:#000}
 .prod img{margin:6px;width:calc(100% - 12px);border-radius:12px}
 /* franja de foto dentro de marco */
 .franja{margin:clamp(24px,4vw,48px) max(5vw,16px);border-radius:22px;overflow:hidden;min-height:clamp(220px,28vw,360px);border:8px solid #fff;outline:1px solid var(--linea);box-shadow:0 10px 26px -16px rgba(35,31,32,.28)}
+/* barra blanca con el isologo a color */
+.top,.top.solida{background:rgba(255,255,255,.97);box-shadow:0 1px 0 #D9DDE0,0 6px 20px -14px rgba(35,31,32,.35)}
+.top img{height:50px}
+.top nav a{color:#231F20}
+.top nav a:hover{background:#EBEFF2;color:#007046}
+.top nav a.pill{background:#007046;color:#fff;box-shadow:none}
+.top nav a.pill:hover{background:#005c3a;color:#fff}
+.paises{border-left-color:#D9DDE0}
+.paises svg{box-shadow:0 0 0 1px #D9DDE0}
+@media(max-width:720px){.top img{height:38px}}
 </style>
 </head>
 <body>
 
 <header class="top" id="barra"><div class="wrap">
-  <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-blanco.png" alt="FAN Seeds"></a>
+  <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-color.png" alt="FAN Seeds" width="591" height="160"></a>
   <nav aria-label="Secciones">
     <a href="#inicio" class="corto2">Inicio</a>
     <a href="#linea" class="corto">Productos</a>
