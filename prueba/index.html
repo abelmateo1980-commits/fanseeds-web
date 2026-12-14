@@ -32,10 +32,10 @@ p{margin:0}
 
 /* barra */
 .top{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s,box-shadow .25s;background:rgba(0,112,70,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
-.top .wrap{display:flex;align-items:center;gap:4px 24px;padding-block:6px;min-height:68px;flex-wrap:wrap}
+.top .wrap{display:flex;align-items:center;gap:4px 20px;padding-block:6px;min-height:68px;flex-wrap:nowrap}
 .top .wrap>a{display:block;line-height:0}
 .top img{height:54px;width:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+.top nav{display:flex;flex-wrap:nowrap;gap:0;margin-left:auto;white-space:nowrap}
 .top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;padding:8px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{background:rgba(255,255,255,.12)}
 .top.solida{background:var(--verde);box-shadow:0 2px 16px rgba(0,0,0,.18)}
@@ -64,8 +64,8 @@ p{margin:0}
 .ofi{margin:26px 0 0}
 .ofi svg{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--linea);background:#f4f8f6}
 .ofi figcaption{color:var(--soft);font-size:14px;margin-top:8px}
-@media(max-width:1280px){.top nav a{padding:8px 9px;font-size:14px}}
-@media(max-width:1120px){.top nav a.opc2{display:none}}
+@media(max-width:1200px){.top nav a{padding:8px 8px;font-size:14px}}
+@media(max-width:1440px){.top nav a.opc2{display:none}}
 .red-paises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:26px}
 .red-paises div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:var(--bg);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
 .red-paises svg{grid-row:span 2;width:42px;height:28px;border-radius:4px;box-shadow:0 0 0 1px var(--linea)}
@@ -390,9 +390,9 @@ footer img{height:34px;width:auto}
       <rect x="158" y="12" width="6" height="226" fill="#fff"/><rect x="12" y="122" width="296" height="6" fill="#fff" opacity=".0"/>
     </g>
     <!-- cuadro con isotipo -->
-    <g transform="translate(90 60)" filter="url(#sombra)">
-      <rect width="170" height="170" rx="8" fill="#007046"/>
-      <image href="img/isotipo.png" x="35" y="35" width="100" height="100" style="filter:brightness(0) invert(1)"/>
+    <g transform="translate(40 36)" filter="url(#sombra)">
+      <rect width="118" height="118" rx="8" fill="#007046"/>
+      <image href="img/isotipo.png" x="19" y="19" width="80" height="80" style="filter:brightness(0) invert(1)"/>
     </g>
     <!-- mesa -->
     <rect x="0" y="470" width="1200" height="170" fill="url(#mesa)"/>
@@ -521,7 +521,7 @@ const FAM=[
  {id:'maiz',nom:'Maíz',img:'media/maiz.jpg',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
  {id:'sorgos',nom:'Sorgo',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
  {id:'moha',nom:'Moha',img:'media/sorgos.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
- {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'}
+ {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale Barbor, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'}
 ];
 const grupos=f=>f.sub||[{id:f.id,nom:''}];
 // Valores comunes de referencia (US$/ha salvo indicación)
@@ -531,51 +531,66 @@ const P=[
   d:{dens:1,precio:125,lab:70,fert:130,quim:75,rindeG:9,precioG:175,mant:25},silo:{rinde:15000,efic:85,aprov:190,conv:12,perfil:'picaFeb',usa:[1,2,3]},
   s:R(9,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Siembra temprana de septiembre a octubre con el suelo a más de 10 °C, o tardía en diciembre.','De 70.000 a 80.000 plantas por hectárea según ambiente.','Para silo, picar con el grano entre media y dos tercios de línea de leche (35 % de materia seca).','Tecnología Bt: dejar el refugio obligatorio del 10 % del lote.']},
- {id:'fan-173',fam:'sorgos',nom:'FAN 173',tipo:'Sorgo granífero',img:'media/sorgos.jpg',conf:1,m:['grano'],u:'kg',
+ {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'media/sorgos.jpg',m:['grano'],u:'kg',
   d:{dens:8,precio:7.86,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5,6],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
   man:['Sembrar con el suelo a 18 °C o más.','De 150.000 a 180.000 plantas a cosecha.','Cosechar con el grano a 14 o 15 % de humedad, o diferir en pie.']},
  {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'img/fan274.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Muy buena relación grano y forraje: apto para silo de planta entera.','Picar con grano pastoso a duro.','Alto contenido de taninos: excelente tolerancia a pájaros.']},
- {id:'fan-276',fam:'sorgos',nom:'FAN 276',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',conf:1,m:['grano','silo'],u:'kg',
+ {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:8.07,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Doble propósito para grano o silo de planta entera.','Picar con grano pastoso a duro.']},
  {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Primer pastoreo con 60 a 80 cm de altura: evita el riesgo de ácido cianhídrico de los rebrotes tiernos.','Dejar 15 a 20 cm de remanente para un rebrote rápido.','No pastorear después de una helada hasta que la planta se seque.','Ciclo largo: produce hasta las heladas y admite diferido en pie.']},
+ {id:'fan-379-s',fam:'sorgos',nom:'FAN 379 S',tipo:'Sorgo silero',img:'media/sorgo-276.jpg',conf:1,m:['silo','grano'],u:'kg',
+  d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:15000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[3,4,5],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
+  man:['Pensado para silo de planta entera con alto volumen.','Picar con grano pastoso a duro para mejor calidad.','Sembrar con suelo a más de 18 °C.']},
+ {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero',img:'img/fan4120.jpg',conf:1,m:['forraje'],u:'kg',
+  d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:14000,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
+  man:['Forrajero de pastoreo directo para el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'img/fan475.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:13000,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['BMR: menos lignina y más digestibilidad, ideal para tambo y recría.','Primer pastoreo con 60 a 80 cm de altura.','Pastoreo rotativo con descansos de 25 a 30 días.']},
- {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FS BMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',conf:1,m:['forraje'],u:'kg',
+ {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:2.75,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Ciclo largo con calidad BMR: volumen y digestibilidad todo el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
  {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
   d:{dens:20,precio:0.76,lab:55,fert:50,quim:30,rinde:7000,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Siembra de noviembre a enero, con el suelo caliente: ciclo corto de 70 a 90 días.','Para heno de calidad, cortar al inicio del panojamiento.','Tolera sequía y se adapta a suelos de baja fertilidad.']},
- {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Gramínea perenne',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
+ {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
   d:{dens:15,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:9000,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
   man:['Siembra de otoño temprana, en marzo o abril, con buena humedad.','Primer pastoreo liviano cuando las plantas no se arrancan al tirarlas.','Entrar con 15 a 20 cm y salir con 5 a 7 cm.','Nitrógeno a fin de invierno para potenciar el pico de primavera.']},
- {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
+ {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos salinos',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
   d:{dens:20,precio:3.47,lab:60,fert:70,quim:40,mant:30,rinde:6500,efic:60,conv:16},perfil:'agro',s:[2,3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
   man:['Para bajos alcalino-sódicos y con drenaje deficiente.','No dejar encañar: en primavera pierde calidad rápido.','Pastoreos frecuentes en primavera y descanso en verano.']},
- {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Gramínea perenne',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
+ {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Facón y Oberon',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
   d:{dens:10,precio:6.25,lab:70,fert:100,quim:60,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,8,9],usa:R(3,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Tolera sombra y sequía mejor que la festuca en suelos sueltos.','Remanente de 5 a 7 cm: no soporta pastoreos rasantes.','Muy buena compañera de alfalfa y trébol blanco.']},
- {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+ {id:'cebadilla',fam:'gram',nom:'Cebadilla criolla Fierro Plus',tipo:'Gramínea perenne de otoño e invierno',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.8],
+  d:{dens:25,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
+  man:['Muy buena producción de otoño e invierno.','Dejarla semillar cada tanto para que se resiembre.','Responde muy bien al nitrógeno.']},
+ {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/verdeos.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
+  d:{dens:20,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
+  man:['Alta calidad y palatabilidad para tambo y recría.','Pide buena fertilidad y humedad.','Pastoreos frecuentes, sin bajar de 5 cm de remanente.']},
+ {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:22,precio:1.45,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
   man:['Más macollos, más tolerancia al pisoteo y al frío.','Primer pastoreo a los 45 a 60 días, con 15 a 20 cm.','Nitrógeno después de cada pastoreo en invierno.']},
- {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+ {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:28,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
   man:['Hoja más ancha, más azúcares y palatabilidad.','Pide mejor ambiente y fertilidad que el diploide.','Primer pastoreo a los 45 a 60 días, con 15 a 20 cm.']},
- {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'FU-15, U16 y Calprose Soberana',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+ {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'FU15 y U16',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:90,precio:0.53,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Siembras de febrero y marzo adelantan el primer pastoreo para el bache de otoño.','Entrar con 20 a 25 cm y salir con 7 a 8 cm.','De 80 a 100 kg por hectárea en cultivo puro.']},
- {id:'triticale',fam:'serv',nom:'Triticale',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
+ {id:'tricepiro',fam:'verdeos',nom:'Tricepiro',tipo:'Verdeo de invierno',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+  d:{dens:100,precio:0.7,lab:55,fert:80,quim:25,rinde:7000,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  man:['Rústico y de buen rebrote, con producción hasta la primavera.','Primer pastoreo con 20 a 25 cm.','Tolera suelos más pobres que la avena.']},
+ {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:90,precio:.7,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Secar entre 30 y 60 días antes de sembrar el cultivo de verano.','Mucho rastrojo: compite con rama negra y yuyo colorado.','Admite un pastoreo liviano en invierno sin perder la cobertura.']},
- {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique y Don Ewald INTA',img:'media/servicio.jpg',m:['servicio'],u:'kg',
+ {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:70,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Muy rústico: crecimiento inicial rápido y tolerancia al frío y la sequía.','Consume los excesos de agua del otoño.','Ideal en suelos arenosos y lotes de siembra directa.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
@@ -584,7 +599,7 @@ const P=[
  {id:'alfalfa-monarca',fam:'leg',nom:'Alfalfa Monarca',tipo:'Alfalfa grupo 8, latencia baja',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
   d:{dens:18,precio:7.8,lab:80,fert:120,quim:90,mant:80,rinde:15000,efic:65,conv:13},perfil:'alf8',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
   man:['Suelos profundos y bien drenados.','Pastorear o cortar con 10 % de floración o rebrote basal de 3 a 5 cm.','Descansos de 35 a 42 días en primavera y verano.','Riesgo de empaste: ofrecer fibra antes de entrar y usar antiempastante.']},
- {id:'alfalfa-victoria',fam:'leg',nom:'Alfalfa Victoria',tipo:'Alfalfa',img:'media/leguminosas.jpg',conf:1,m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
+ {id:'alfalfa-victoria',fam:'leg',nom:'Alfalfa Victoria',tipo:'Alfalfa',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
   d:{dens:18,precio:7.48,lab:80,fert:120,quim:90,mant:80,rinde:14500,efic:65,conv:13},perfil:'alf7',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
   man:['Suelos profundos y bien drenados.','Pastorear o cortar con 10 % de floración o rebrote basal de 3 a 5 cm.','Riesgo de empaste: ofrecer fibra antes de entrar.']},
  {id:'alfalfa-aurora',fam:'leg',nom:'Alfalfa Aurora',tipo:'Alfalfa grupo 6, reposo intermedio',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.85,.7],
