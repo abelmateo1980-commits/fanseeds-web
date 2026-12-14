@@ -59,6 +59,13 @@ p{margin:0}
 .boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--oro);color:#1b1400;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .boton:hover{filter:brightness(1.07)}
 .objetivo{background:var(--panel)}
+.bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.bib article{border:1px solid var(--linea);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.bib h3{font-size:20px;color:var(--titulo)}
+.bib ul{margin:10px 0 0;padding:0;list-style:none}
+.bib li{padding:7px 0 7px 22px;border-top:1px solid var(--linea);position:relative;color:var(--soft);font-size:15px}
+.bib li:first-child{border-top:0}
+.bib li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:9px;border-radius:2px;background:var(--oro)}
 .objetivo .eyebrow{font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
 .obj-frase{font:600 clamp(24px,2.8vw,36px)/1.25 Outfit,system-ui,sans-serif;color:var(--titulo);max-width:40ch;margin-top:14px;text-wrap:balance}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
@@ -211,6 +218,7 @@ footer img{height:34px;width:auto}
     <a href="#asesor" class="opc">Asesor de lote</a>
     <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc">Calendario</a>
+    <a href="#biblioteca" class="opc">Biblioteca</a>
     <a href="#contacto" class="corto2">Contacto</a>
   </nav>
       <ul class="paises" aria-label="También en Uruguay, Paraguay y Brasil">
@@ -307,6 +315,20 @@ footer img{height:34px;width:auto}
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
 
+<section class="band" id="biblioteca"><div class="wrap">
+  <h2>Biblioteca técnica</h2>
+  <p class="lead">El conocimiento que respalda cada recomendación: la biblioteca de Investigación y Desarrollo de FAN Seeds, ordenada por tema. Pedí cualquier material a nuestro equipo técnico.</p>
+  <div class="bib">
+    <article><h3>Implantación de pasturas</h3><ul><li>Implantación de pasturas</li><li>Densidades de pasturas consociadas</li><li>Antecesores y siembra de pasturas</li><li>Control de malezas en implantación de pasturas consociadas</li></ul></article>
+    <article><h3>Manejo y pastoreo</h3><ul><li>Manejo de pasturas</li><li>Sistema de pastoreo rotativo</li><li>Manejo de festuca para forraje y semilla</li><li>Producción y utilización de pasturas templadas</li></ul></article>
+    <article><h3>Alfalfa</h3><ul><li>Guía de manejo de alfalfa</li><li>Estados de desarrollo de la alfalfa</li><li>Heno de alfalfa de calidad</li><li>Malezas en alfalfa</li></ul></article>
+    <article><h3>Sorgo</h3><ul><li>Cultivo de sorgo</li><li>Sembrando sorgo de primera</li><li>Fertilización en sorgo</li><li>Intoxicación del ganado con ácido cianhídrico</li></ul></article>
+    <article><h3>Tréboles, lotus y otras leguminosas</h3><ul><li>Promoción de Lotus tenuis</li><li>Trébol blanco</li><li>Producción de trébol rojo</li><li>Melilotus</li></ul></article>
+    <article><h3>Verdeos y cultivos de servicio</h3><ul><li>Raigrás anual</li><li>Evaluación de cultivares de avena y raigrás</li><li>Cultivos de cobertura</li><li>Efecto del residuo de vicia</li></ul></article>
+    <article><h3>Malezas y protección</h3><ul><li>Modos de acción de los herbicidas</li><li>Control químico en pasturas</li><li>Control de malezas en Lotus tenuis</li><li>Tarjeta para el monitoreo de plagas</li></ul></article>
+    <article><h3>Forrajes conservados</h3><ul><li>Forrajes conservados: manual técnico</li><li>Rollos: no todos son iguales</li><li>Silaje de maíz más energético</li><li>Tecnologías de henificación</li></ul></article>
+  </div>
+</div></section>
 <section class="band contacto" id="contacto"><div class="wrap">
   <div>
     <h2>Hablemos de tu campo</h2>
