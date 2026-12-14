@@ -34,12 +34,12 @@ p{margin:0}
 .top .wrap{display:flex;align-items:center;gap:4px 24px;padding-block:6px;min-height:68px;flex-wrap:wrap}
 .top .wrap>a{display:block;line-height:0}
 .top img{height:54px;width:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto;margin-right:-12px}
+.top nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
 .top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;padding:8px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{background:rgba(255,255,255,.12)}
 .top.solida{background:var(--verde);box-shadow:0 2px 16px rgba(0,0,0,.18)}
 @media(max-width:720px){.top nav a.opc{display:none}}
-@media(max-width:720px){.top img{height:42px}.top .wrap{min-height:58px;flex-wrap:nowrap;gap:8px}.top nav{flex-wrap:nowrap;margin-right:-8px}.top nav a{padding:8px;font-size:14px}}
+@media(max-width:720px){.top img{height:42px}.top .wrap{min-height:58px;flex-wrap:nowrap;gap:8px}.top nav{flex-wrap:nowrap}.top nav a{padding:8px;font-size:14px}}
 @media(max-width:480px){.top nav a.corto{display:none}}
 
 /* portada */
@@ -50,9 +50,10 @@ p{margin:0}
 .hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:120px}
 .hero h1{font-size:clamp(40px,6.2vw,86px);font-weight:700;line-height:1;letter-spacing:-.025em}
 .hero p{font-size:clamp(18px,1.6vw,21px);max-width:44ch;margin-top:18px;color:#e2efe7}
-.paises{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font:600 15px/1 Outfit,system-ui,sans-serif;color:#fff}
+.paises{list-style:none;margin:0;padding:0 0 0 14px;display:flex;gap:8px;border-left:1px solid rgba(255,255,255,.35)}
 .paises li{display:inline-flex;align-items:center;gap:8px}
-.paises svg{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.3)}
+.paises svg{display:block;width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.3)}
+@media(max-width:720px){.paises{padding-left:8px;gap:6px}.paises svg{width:24px;height:16px}}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--oro);color:#1b1400;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .boton:hover{filter:brightness(1.07)}
@@ -75,6 +76,8 @@ p{margin:0}
 .famcab p{color:var(--soft);margin-top:8px}
 @media(max-width:760px){.famcab{grid-template-columns:minmax(0,1fr)}}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.prods .subt{grid-column:1/-1;font:700 22px Outfit,system-ui,sans-serif;color:var(--titulo);margin:10px 0 0;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+.prods .subt:first-child{margin-top:0}
 .prod{display:grid;grid-template-rows:auto 1fr;text-align:left;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;font:inherit;transition:transform .15s,box-shadow .15s}
 .prod:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,64,42,.14)}
 .prod[aria-pressed=true]{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde)}
@@ -200,12 +203,17 @@ footer img{height:34px;width:auto}
 <header class="top" id="barra"><div class="wrap">
   <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-blanco.png" alt="FAN Seeds"></a>
   <nav aria-label="Secciones">
-    <a href="#linea" class="corto">La línea</a>
+    <a href="#linea" class="corto">Productos</a>
     <a href="#asesor" class="opc">Asesor de lote</a>
     <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc">Calendario</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#contacto" class="corto">Contacto</a>
   </nav>
+      <ul class="paises" aria-label="También en Uruguay, Paraguay y Brasil">
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg></li>
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/><title>Paraguay</title></svg></li>
+        <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/><title>Brasil</title></svg></li>
+      </ul>
 </div></header>
 
 <section class="hero" id="inicio">
@@ -223,11 +231,6 @@ footer img{height:34px;width:auto}
         <a class="boton" href="#planificador">Planificar mi lote</a>
         <a class="boton linea" href="#asesor">No sé qué sembrar</a>
       </div>
-      <ul class="paises" aria-label="También en la región">
-        <li><svg viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g></svg>Uruguay</li>
-        <li><svg viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/></svg>Paraguay</li>
-        <li><svg viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/></svg>Brasil</li>
-      </ul>
     </div>
     <aside class="lectura" aria-live="polite" id="lectura"></aside>
   </div>
@@ -324,16 +327,17 @@ const PERFIL={
  tb:[7,6,7,7,5,3,3,6,12,17,15,12], tr:[10,9,8,6,3,2,2,5,11,15,15,14], lot:[16,14,10,5,2,1,1,2,7,12,15,15],
  avena:[0,0,0,8,15,15,14,16,18,14,0,0], rg:[0,0,0,4,9,10,10,14,20,20,13,0],
  sorgo:[24,22,16,6,0,0,0,0,0,0,8,24], sorgoL:[20,20,17,10,5,0,0,0,0,0,6,22],
- serv:[0,0,0,5,8,8,10,22,30,17,0,0], picaFeb:[0,100,0,0,0,0,0,0,0,0,0,0], picaMar:[0,0,100,0,0,0,0,0,0,0,0,0]
+ serv:[0,0,0,5,8,8,10,22,30,17,0,0], moha:[35,40,20,0,0,0,0,0,0,0,0,5], picaFeb:[0,100,0,0,0,0,0,0,0,0,0,0], picaMar:[0,0,100,0,0,0,0,0,0,0,0,0]
 };
 const FAM=[
+ {id:'templ',nom:'Forrajeras templadas',img:'media/leguminosas.jpg',txt:'Gramíneas y leguminosas perennes para armar la pastura: festuca, agropiro y pasto ovillo; alfalfas, tréboles y lotus, de la loma al bajo salino.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'}]},
  {id:'maiz',nom:'Maíz',img:'media/maiz.jpg',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
- {id:'sorgos',nom:'Sorgos',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
- {id:'gram',nom:'Gramíneas templadas',img:'media/gramineas.jpg',txt:'La base perenne de la pastura: festuca, agropiro y pasto ovillo, de la loma al bajo salino.'},
+ {id:'sorgos',nom:'Sorgo',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
+ {id:'moha',nom:'Moha',img:'media/sorgos.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
  {id:'verdeos',nom:'Verdeos de invierno',img:'media/verdeos.jpg',txt:'Raigrás diploides y tetraploides y avenas para cubrir el bache de otoño e invierno.'},
- {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'},
- {id:'leg',nom:'Leguminosas',img:'media/leguminosas.jpg',txt:'Alfalfas, tréboles y lotus: proteína, fijación de nitrógeno y persistencia.'}
+ {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'}
 ];
+const grupos=f=>f.sub||[{id:f.id,nom:''}];
 // Valores comunes de referencia (US$/ha salvo indicación)
 const G={lab:60,fert:90,quim:50,tasa:8,mant:0,aprov:0,efic:65,conv:11,pc:2,comerc:20,cosecha:75,precioG:170,pN:1.3,secado:15,ahorro:25};
 const P=[
@@ -361,6 +365,9 @@ const P=[
  {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FS BMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',conf:1,m:['forraje'],u:'kg',
   d:{dens:18,precio:2.75,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Ciclo largo con calidad BMR: volumen y digestibilidad todo el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
+ {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
+  d:{dens:20,precio:0.76,lab:55,fert:50,quim:30,rinde:7000,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
+  man:['Siembra de noviembre a enero, con el suelo caliente: ciclo corto de 70 a 90 días.','Para heno de calidad, cortar al inicio del panojamiento.','Tolera sequía y se adapta a suelos de baja fertilidad.']},
  {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Gramínea perenne',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
   d:{dens:15,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:9000,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
   man:['Siembra de otoño temprana, en marzo o abril, con buena humedad.','Primer pastoreo liviano cuando las plantas no se arrancan al tirarlas.','Entrar con 15 a 20 cm y salir con 5 a 7 cm.','Nitrógeno a fin de invierno para potenciar el pico de primavera.']},
@@ -411,7 +418,7 @@ const P=[
   man:['Para lomas y medias lomas.','No produce empaste.','Dejar semillar o dar descansos largos para que persista.']}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const famOf=id=>FAM.find(f=>f.id===id);
+const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0];
 const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
@@ -452,17 +459,19 @@ function calc(p,m){
 
 // familias y productos
 function pintarFams(){
+ if(!FAM.some(f=>f.id===S.fam))S.fam=famOf(S.fam).id;
  $('fams').innerHTML=FAM.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${f.nom}</button>`).join('');
  const f=famOf(S.fam);
  $('famcab').innerHTML=`<img src="${f.img}" alt="${f.nom}"><div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
- $('prods').innerHTML=P.filter(p=>p.fam===S.fam).map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}"><img src="${p.img}" alt="" loading="lazy"><div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}"><img src="${p.img}" alt="" loading="lazy"><div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ $('prods').innerHTML=grupos(f).map(g=>(g.nom?`<h4 class="subt">${g.nom}</h4>`:'')+tarj(P.filter(p=>p.fam===g.id))).join('');
 }
 $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f;guardar();pintarFams()});
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(b)elegir(b.dataset.p,true)});
 
 function elegir(id,ir){
  const p=byId[id];if(!p)return;
- S.sel=id;S.fam=p.fam;guardar();pintarFams();pintarPlan();
+ S.sel=id;S.fam=famOf(p.fam).id;guardar();pintarFams();pintarPlan();
  if(ir)$('planificador').scrollIntoView();
 }
 
@@ -495,7 +504,7 @@ function campos(p,m){
 }
 function pintarPlan(){
  const p=byId[S.sel], m=modoDe(p), r=calc(p,m), v=r.v, ov=S.ov[p.id]||{};
- $('pfam').textContent=famOf(p.fam).nom;
+ {const F=famOf(p.fam),sb=(F.sub||[]).find(s=>s.id===p.fam);$('pfam').textContent=F.nom+(sb?' · '+sb.nom:'');}
  $('pnom').lastChild.nodeType===3?$('pnom').lastChild.textContent=p.nom:$('pnom').append(p.nom);
  $('ptipo').innerHTML=p.tipo+(p.conf?' <span class="aviso">Ficha técnica en preparación: valores a confirmar</span>':'');
  const NM={grano:'Grano',silo:'Silo de planta entera',forraje:'Pastoreo',servicio:'Cultivo de servicio'};
@@ -582,7 +591,7 @@ async function copiar(b){
 $('copiar2').addEventListener('click',e=>copiar(e.currentTarget));
 
 // calendario de la línea
-$('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${usaDe(p,p.m[0]).includes(i+1)?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
+$('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${usaDe(p,p.m[0]).includes(i+1)?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
 $('grilla').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)elegir(b.dataset.p,true)});
 
 // enlaces a productos por #id
