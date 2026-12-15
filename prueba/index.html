@@ -1324,7 +1324,7 @@ function pintarMezclas(){
  $('mz-lista').innerHTML=ls.map(m=>`<article class="mz-card">
   <span class="mz-amb">${m.amb.join(' · ')}</span>
   <h3>${esc(m.nom)}</h3><p class="mz-uso">${esc(m.uso)}</p>
-  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a><b>${c.dosis!=null?nf(c.dosis,c.dosis%1?1:0)+' kg/ha':'a definir'}</b></li>`).join('')}</ul>
+  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a><b>${c.rango?c.rango+' kg/ha':c.dosis!=null?nf(c.dosis,c.dosis%1?1:0)+' kg/ha':'a definir'}</b></li>`).join('')}</ul>
   <h4>Recomendaciones técnicas</h4><ul class="mz-recs">${m.recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
   <details><summary>De dónde sale</summary><p>${esc(m.base)}.</p><ul>${m.comp.map(c=>`<li>${esc(nomProd(c.p))}: ${esc(c.fuente)}</li>`).join('')}</ul></details>
   <button type="button" class="boton" data-mz="${m.id}">Presupuestar esta mezcla</button>
@@ -1343,13 +1343,13 @@ function pintarPresu(){
  const rs=prCalc();
  $('pr-filas').innerHTML=rs.length?rs.map((r,i)=>`<tr>
   <td><select data-i="${i}" data-k="cod" aria-label="Producto">${opcs(r.f.cod)}</select><small>${esc(r.it?r.it.bolsa:'')}</small></td>
-  <td><input data-i="${i}" data-k="dosis" inputmode="decimal" value="${esc(r.f.dosis??'')}" placeholder="${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}" aria-label="Dosis por hectárea"><small>${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}</small></td>
+  <td><input data-i="${i}" data-k="dosis" inputmode="decimal" value="${esc(String(r.f.dosis??'').replace('.',','))}" placeholder="${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}" aria-label="Dosis por hectárea"><small>${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}</small></td>
   <td>${r.agot?'<span class="pr-falta">Sin stock: consultá</span>':r.falta?'<span class="pr-falta">Cargá la dosis</span>':`${nf(r.tot,r.it.sem?1:0)} ${r.it.sem?'bolsas':'kg'}<small>${nf(r.bolsas)} ${r.bolsas===1?'bolsa':'bolsas'}</small>`}</td>
   <td class="pr-num">${r.falta?'–':'US$ '+nf(r.sub)}</td>
   <td><button type="button" class="pr-x" data-x="${i}" aria-label="Quitar">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="pr-vacio">Elegí una mezcla o agregá productos.</td></tr>';
  const sub=rs.reduce((a,r)=>a+(r.sub||0),0),iva=sub*FP.iva/100,faltan=rs.filter(r=>r.falta&&!r.agot).length;
  $('pr-tot').innerHTML=`<div><span>Subtotal sin IVA</span><b>US$ ${nf(sub)}</b></div><div><span>IVA ${FP.iva} %</span><b>US$ ${nf(iva)}</b></div><div class="pr-total"><span>Total</span><b>US$ ${nf(sub+iva)}</b></div><div><span>Por hectárea, sin IVA</span><b>US$ ${nf(PR.ha?sub/PR.ha:0,1)}</b></div>${faltan?`<p class="pr-falta">${faltan===1?'Falta la dosis de un producto':`Falta la dosis de ${faltan} productos`}: el total todavía no lo incluye.</p>`:''}`;
- const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${r.f.dosis} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
+ const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${String(r.f.dosis).replace('.',',')} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
  $('pr-txt').value=txt;
  $('pr-mail').href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de cotización desde la web')+'&body='+encodeURIComponent(txt);
  prGuardar();
