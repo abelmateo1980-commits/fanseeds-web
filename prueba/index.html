@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="media/portada-movil-720.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/portada-1600.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/portada/hero-movil.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0b1214);--ink:light-dark(#231F20,#eef1f3);--soft:light-dark(#50565c,#aab4bb);--verde:#007046;--hondo:#2A5059;--oro:#FDBA2D;--oro-g:linear-gradient(90deg,#F8C828,#F8A828);--negro:#231F20;--panel:light-dark(#EBEFF2,#16252a);--linea:light-dark(#D9DDE0,#2c3d44);--link:light-dark(#007046,#7fd3a6);--titulo:light-dark(#007046,#7fd3a6);--neg:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -395,6 +395,39 @@ html{scroll-padding-top:86px}
  .top nav a.pill{justify-content:center;margin-top:12px;border-radius:999px;border-bottom:0}
 }
 @media(max-width:480px){.paises{display:none}.hero .acciones .boton{flex:1 1 100%;justify-content:center}}
+/* portada «Un universo de semillas» */
+.top .wrap>a.plan-top{flex:none;margin-left:10px;display:inline-flex;align-items:center;line-height:1;min-height:44px;padding:0 18px;border-radius:999px;background:var(--oro);color:#1b1400;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.top .wrap>a.plan-top:hover{background:#f0a91a}
+@media(max-width:860px){.top .wrap>a.plan-top{margin-left:auto}.menu-btn{margin-left:8px}}
+@media(max-width:400px){.plan-top .larga{display:none}}
+.hero-u .boton-claro::after{display:none}
+@media(max-width:480px){.hero-u .kicker{letter-spacing:.12em;gap:10px}.hero-u .kicker::before{width:28px}}
+.hero-u{min-height:min(88svh,820px)}
+.hero-u .fondo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-u .fondo::after{background:linear-gradient(90deg,rgba(8,38,24,.86) 0%,rgba(8,38,24,.6) 40%,rgba(8,38,24,.08) 72%),linear-gradient(0deg,rgba(8,38,24,.55) 0%,rgba(8,38,24,0) 45%)}
+.hero-u .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:clamp(48px,10vh,120px)}
+.hero-u h1{font-weight:800;max-width:11ch}
+.hero-u .boton svg{flex:none}
+@media(max-width:760px){.hero-u .fondo img{object-position:50% 30%}.hero-u .fondo::after{background:linear-gradient(0deg,rgba(8,38,24,.92) 0%,rgba(8,38,24,.72) 45%,rgba(8,38,24,.12) 72%,rgba(8,38,24,0) 100%)}.hero-u .wrap{padding-bottom:28px}.hero-u .acciones .boton{flex:1 1 100%;justify-content:center;min-height:54px}}
+.semillas{background:#F3F6F2}
+.sem-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+.sem-todo{font-weight:700;color:var(--verde);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.sem-grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
+.sem-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:var(--negro);box-shadow:0 18px 36px -26px rgba(11,61,38,.55);transition:transform .25s}
+.sem-card:hover{transform:translateY(-3px)}
+.sem-card picture{display:block;aspect-ratio:4/3;overflow:hidden}
+.sem-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sem-card:hover img{transform:scale(1.04)}
+.sem-txt{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px}
+.sem-txt b{font:700 24px/1.15 Outfit,system-ui,sans-serif;color:#0b3d26}
+.sem-txt small{font-size:15px;line-height:1.5;color:#4a5250}
+.sem-txt i{font-style:normal;font-weight:700;font-size:14px;color:var(--verde);margin-top:6px}
+@media(max-width:1000px){.sem-grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sem-grilla{grid-template-columns:minmax(0,1fr);gap:16px}.sem-card picture{aspect-ratio:3/2}}
+.sem-cta{background:#0b3d26;color:#fff;padding-inline:max(5vw,16px)}
+.sem-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding-block:40px}
+.sem-cta p{font:700 clamp(22px,2.2vw,28px)/1.25 Outfit,system-ui,sans-serif;max-width:40ch}
+@media(max-width:560px){.sem-cta .boton{flex:1 1 100%;justify-content:center}}
 /* equipo: familias como tarjetas con foto */
 picture{display:contents}
 .fams{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:28px}
@@ -452,6 +485,7 @@ picture{display:contents}
     <a href="#claves" class="opc">Biblioteca</a>
     <a href="#contacto" class="corto2 pill">Contacto</a>
   </nav>
+  <a href="#planificador" class="plan-top">Planificar<span class="larga"> mi lote</span></a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span></button>
       <ul class="paises" aria-label="Argentina, Uruguay, Paraguay y Brasil">
         <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg></li>
@@ -461,22 +495,45 @@ picture{display:contents}
       </ul>
 </div></header>
 
-<section class="hero" id="inicio">
+<section class="hero hero-u" id="inicio">
   <div class="fondo">
-    <video id="vid" autoplay muted loop playsinline preload="metadata" poster="media/portada-1600.webp" aria-hidden="true">
-      <source src="media/hero2-movil.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="media/hero2.mp4" type="video/mp4">
-    </video>
-    <script>if(matchMedia('(max-width: 760px)').matches)document.getElementById('vid').poster='media/portada-movil-720.webp'</script>
+    <picture>
+      <source media="(max-width: 760px)" type="image/webp" srcset="media/portada/hero-movil.webp">
+      <source media="(max-width: 760px)" srcset="media/portada/hero-movil.jpg">
+      <source type="image/webp" srcset="media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" sizes="100vw">
+      <img src="media/portada/hero-1920.jpg" alt="Lote recién implantado: los surcos llevan la mirada hasta el casco y el horizonte" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="wrap band">
     <div>
-      <p class="kicker">FAN Seeds · Calidad en semillas</p>
-      <h1>Genética y asesoramiento técnico al servicio del productor.</h1>
-      <div class="acciones"><a class="boton" href="#planificador">Planificar mi lote</a><a class="boton boton-claro" href="#linea">Explorar semillas</a></div>
+      <p class="kicker">Genética y asesoramiento técnico</p>
+      <h1>Un universo de semillas</h1>
+      <p>Elegí qué sembrar según tu zona, fecha y objetivo productivo.</p>
+      <div class="acciones"><a class="boton" href="#planificador">Planificar mi lote</a><a class="boton boton-claro" href="#semillas">Ver catálogo</a></div>
     </div>
   </div>
 </section>
+
+<section class="band semillas" id="semillas"><div class="wrap">
+  <div class="sem-cab">
+    <div>
+      <h2 class="sec" data-e="Catálogo">Nuestras semillas</h2>
+      <p class="lead">Cuatro líneas probadas a campo, con su ficha técnica y su calendario de siembra.</p>
+    </div>
+    <a class="sem-todo" href="#linea">Ver todo el catálogo →</a>
+  </div>
+  <div class="sem-grilla">
+    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos.webp"><img src="media/portada/sorgos.jpg" alt="Panojas rojas de sorgo en primer plano" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz.webp"><img src="media/portada/maiz.jpg" alt="Lote de maíz en crecimiento" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y silo de planta entera.</small><i>Ver maíz →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio.webp"><img src="media/portada/servicio.jpg" alt="Vicia villosa junto a una franja de avena" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir el suelo.</small><i>Ver cultivos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca.webp"><img src="media/portada/festuca.jpg" alt="Parcelas de festuca implantadas en líneas" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Gramíneas, leguminosas y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
+  </div>
+</div></section>
+
+<section class="sem-cta"><div class="wrap">
+  <p>¿No sabés qué sembrar? Contanos tu zona, fecha y objetivo, y armamos el plan con vos.</p>
+  <a class="boton" href="#planificador">Planificar mi lote</a>
+</div></section>
 
 <section class="band objetivo" id="objetivo"><div class="wrap">
   <div class="obj-ed">
@@ -1034,10 +1091,12 @@ $('grilla').addEventListener('click',e=>{const b=e.target.closest('button[data-p
 // enlaces a productos por #id
 const ruta=()=>{const h=decodeURIComponent(location.hash.slice(1));if(byId[h])elegir(h,true)};
 addEventListener('hashchange',ruta);
+// tarjetas de Nuestras semillas: abren la familia en el catálogo
+document.querySelectorAll('.sem-card[data-fam]').forEach(a=>a.addEventListener('click',()=>{S.fam=a.dataset.fam;guardar();pintarFams()}));
 
 // barra sólida al bajar; video quieto si se pide menos movimiento
 const barra=$('barra');addEventListener('scroll',()=>barra.classList.toggle('solida',scrollY>40),{passive:true});
-const vid=$('vid');if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
+const vid=$('vid');if(vid&&matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
 
 {const top=$('barra'),mb=$('menu-btn');const cerrar=()=>{top.classList.remove('abierto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir el menú')};mb.addEventListener('click',()=>{const a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a);mb.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')});$('menu').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('abierto')){cerrar();mb.focus()}});}
 pintarFams();pintarPlan();asesor();
