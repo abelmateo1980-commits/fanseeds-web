@@ -1,6 +1,6 @@
-/* Lista Productor USD (FS Capital, lista 14), leída de la plataforma el 15/12/2026.
-   Precio de contado por bolsa, en dólares, sin IVA (IVA 21 %).
-   Cuando cambia la lista (días 1 y 15), hay que actualizar este archivo.
+/* Lista Productor USD (FS Capital, lista 14): nombres, bolsas y precios de respaldo al 15/12/2026.
+   La web pide los precios vigentes a la plataforma (función precios-web) cada vez que se abre;
+   estos precios solo se usan si la plataforma no responde. Si se agrega un producto a la lista, sumarlo acá.
    id = producto del sitio; kg = kilos por bolsa; sem = semillas por bolsa (si se vende por semillas). */
 window.FS_PRECIOS = {
   lista: 'Productor USD',

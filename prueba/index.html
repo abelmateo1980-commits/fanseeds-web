@@ -1332,21 +1332,22 @@ function pintarMezclas(){
 }
 function prCalc(){
  return PR.filas.map(f=>{const it=precioDe(f.cod),d=parseFloat(String(f.dosis).replace(',','.'));
+  if(it&&(it.agotado||it.sinPrecio))return {f,it,falta:true,agot:true};
   if(!it||!(d>0))return {f,it,falta:true};
   const tot=d*PR.ha,bolsas=it.sem?Math.ceil(tot):Math.ceil(tot/it.kg);
   return {f,it,tot,bolsas,sub:bolsas*it.precio}});
 }
-const opcs=sel=>FP.items.map(x=>`<option value="${x.cod}"${x.cod===sel?' selected':''}>${esc(x.nom)} · US$ ${nf(x.precio)}</option>`).join('');
+const opcs=sel=>FP.items.map(x=>`<option value="${x.cod}"${x.cod===sel?' selected':''}>${esc(x.nom)} · ${x.agotado||x.sinPrecio?'sin stock':'US$ '+nf(x.precio)}</option>`).join('');
 function pintarPresu(){
 
  const rs=prCalc();
  $('pr-filas').innerHTML=rs.length?rs.map((r,i)=>`<tr>
   <td><select data-i="${i}" data-k="cod" aria-label="Producto">${opcs(r.f.cod)}</select><small>${esc(r.it?r.it.bolsa:'')}</small></td>
   <td><input data-i="${i}" data-k="dosis" inputmode="decimal" value="${esc(r.f.dosis??'')}" placeholder="${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}" aria-label="Dosis por hectárea"><small>${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}</small></td>
-  <td>${r.falta?'<span class="pr-falta">Cargá la dosis</span>':`${nf(r.tot,r.it.sem?1:0)} ${r.it.sem?'bolsas':'kg'}<small>${nf(r.bolsas)} ${r.bolsas===1?'bolsa':'bolsas'}</small>`}</td>
+  <td>${r.agot?'<span class="pr-falta">Sin stock: consultá</span>':r.falta?'<span class="pr-falta">Cargá la dosis</span>':`${nf(r.tot,r.it.sem?1:0)} ${r.it.sem?'bolsas':'kg'}<small>${nf(r.bolsas)} ${r.bolsas===1?'bolsa':'bolsas'}</small>`}</td>
   <td class="pr-num">${r.falta?'–':'US$ '+nf(r.sub)}</td>
   <td><button type="button" class="pr-x" data-x="${i}" aria-label="Quitar">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="pr-vacio">Elegí una mezcla o agregá productos.</td></tr>';
- const sub=rs.reduce((a,r)=>a+(r.sub||0),0),iva=sub*FP.iva/100,faltan=rs.filter(r=>r.falta).length;
+ const sub=rs.reduce((a,r)=>a+(r.sub||0),0),iva=sub*FP.iva/100,faltan=rs.filter(r=>r.falta&&!r.agot).length;
  $('pr-tot').innerHTML=`<div><span>Subtotal sin IVA</span><b>US$ ${nf(sub)}</b></div><div><span>IVA ${FP.iva} %</span><b>US$ ${nf(iva)}</b></div><div class="pr-total"><span>Total</span><b>US$ ${nf(sub+iva)}</b></div><div><span>Por hectárea, sin IVA</span><b>US$ ${nf(PR.ha?sub/PR.ha:0,1)}</b></div>${faltan?`<p class="pr-falta">${faltan===1?'Falta la dosis de un producto':`Falta la dosis de ${faltan} productos`}: el total todavía no lo incluye.</p>`:''}`;
  const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${r.f.dosis} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
  $('pr-txt').value=txt;
@@ -1366,14 +1367,23 @@ $('pr-filas').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)ret
 $('pr-filas').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(b){PR.filas.splice(+b.dataset.x,1);pintarPresu()}});
 $('pr-agregar').addEventListener('click',()=>{PR.filas.push({cod:FP.items[0].cod,dosis:''});pintarPresu()});
 $('pr-copiar').addEventListener('click',async()=>{const t=$('pr-txt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('pr-copiar').textContent='Copiado';setTimeout(()=>$('pr-copiar').textContent='Copiar presupuesto',1600)});
-$('pr-nota').textContent=`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}: de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Las dosis son referencias del catálogo; ajustalas con tu técnico.`;
+const notaPresu=()=>`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}: de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Las dosis son referencias del catálogo; ajustalas con tu técnico.`;
+$('pr-nota').textContent=notaPresu();
 // en la ficha del producto: precio y acceso al presupuesto
 const _pintarPlan=pintarPlan;
 pintarPlan=function(){_pintarPlan();const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
  const it=FP.items.filter(x=>x.id===p.id),mz=FM.mezclas.filter(m=>m.comp.some(c=>c.p===p.id));
- el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>US$ ${nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
+ el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>${x.agotado||x.sinPrecio?'Sin stock':'US$ '+nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
 $('presu-acc').addEventListener('click',e=>{const b=e.target.closest('[data-agregar]');if(b)agregarProd(b.dataset.agregar);const a=e.target.closest('[data-vermz]');if(a){PR.amb='Todas';pintarMezclas()}});
 $('pr-ha').value=PR.ha;pintarMezclas();pintarPresu();
+// precios en vivo desde la plataforma (lista Productor); si no responde, quedan los de precios-productor.js
+fetch('https://dlwdjpmaalznpbwboemt.supabase.co/functions/v1/precios-web',{cache:'default'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(v=>{
+ if(!v||!Array.isArray(v.items)||!v.items.length)return;
+ const m=new Map(v.items.map(x=>[x.cod,x]));
+ FP.items.forEach(it=>{const x=m.get(it.cod);if(x&&x.precio>0){it.precio=x.precio;it.agotado=!!x.agotado;it.sinPrecio=false}else{it.sinPrecio=true}});
+ FP.leida=v.leida||FP.leida;if(v.iva>0)FP.iva=v.iva;FP.vivo=true;
+ $('pr-nota').textContent=notaPresu();pintarMezclas();pintarPresu();pintarPlan();
+}).catch(()=>{});
 // dos vistas: portada institucional (inicio) y productos y herramientas (herr)
 const vistaDe=h=>{if(!h)return'inicio';if(byId[h])return'herr';const el=document.getElementById(h);const s=el&&el.closest('[data-vista]');return s?s.dataset.vista:'inicio'};
 const ponerVista=v=>{document.body.dataset.v=v;document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('activa',a.dataset.v===v&&(v==='herr'||a.getAttribute('href')==='#'+location.hash.slice(1))))};
