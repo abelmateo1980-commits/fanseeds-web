@@ -504,6 +504,33 @@ body[data-v=inicio] [data-vista=herr],body[data-v=herr] [data-vista=inicio]{disp
 body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
 #planificador #datos,#planificador #kpis,#planificador #curva,#planificador #vida,#planificador #comp,#planificador #modos,#planificador .plan-precios{display:none}
 #planificador .plan{display:block;max-width:900px}
+.presu-acc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:18px 0 8px;padding:16px 18px;border-radius:16px;background:var(--panel)}
+.pa-precio{display:flex;flex-direction:column;gap:2px;margin-right:auto}.pa-precio b{font:700 22px/1.1 Outfit,system-ui,sans-serif;color:var(--titulo)}.pa-precio small,.pa-sin{color:var(--soft);font-size:14px;margin:0}
+.pa-mz{flex-basis:100%;margin:0;font-size:15px}.pa-mz a{color:var(--link)}
+.mz-filtro{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.mz-filtro button{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer}
+.mz-filtro button[aria-pressed=true]{background:#0b3d26;border-color:#0b3d26;color:#fff}
+.mz-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.mz-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--linea);box-shadow:var(--sombra)}
+.mz-card h3{font:700 21px/1.2 Outfit,system-ui,sans-serif;color:var(--titulo);margin:0}.mz-amb{font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.mz-uso{margin:0;color:var(--soft)}.mz-card h4{margin:6px 0 0;font-size:15px}
+.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink)}.mz-comp b{white-space:nowrap}
+.mz-recs{margin:0;padding-left:18px;font-size:15px}.mz-card details{font-size:14px;color:var(--soft)}.mz-card summary{cursor:pointer;color:var(--link)}
+.mz-card .boton{margin-top:auto;align-self:flex-start}
+.pr-calc{margin-top:34px;padding:clamp(18px,3vw,30px);border-radius:22px;background:var(--panel);scroll-margin-top:90px}
+.pr-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.pr-cab h3{font:700 26px/1 Outfit,system-ui,sans-serif;color:var(--titulo);margin:0}
+.pr-ha{font-weight:600}.pr-ha input{width:90px;min-height:44px;margin:0 6px;padding:8px 10px;border:1px solid var(--linea);border-radius:10px;font-family:inherit;font-weight:600;font-size:17px;text-align:right}
+.pr-tabla{overflow-x:auto;margin-top:16px}.pr-calc table{width:100%;border-collapse:collapse;min-width:640px}
+.pr-calc th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:6px 8px}.pr-calc td{padding:10px 8px;border-top:1px solid var(--linea);vertical-align:top}
+.pr-calc td small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.pr-calc select,.pr-calc td input{min-height:42px;border:1px solid var(--linea);border-radius:10px;padding:6px 8px;font-family:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+.pr-calc select{width:100%;max-width:340px}.pr-calc td input{width:90px;text-align:right}
+.pr-num{text-align:right;white-space:nowrap}.pr-x{width:40px;height:40px;border:0;border-radius:10px;background:transparent;font-size:22px;cursor:pointer;color:var(--soft)}.pr-x:hover{background:#fff;color:#b3261e}
+.pr-vacio{color:var(--soft);text-align:center;padding:20px}.pr-falta{color:#9a3412;font-weight:600}
+.pr-mas{margin-top:12px}
+.pr-tot{display:grid;gap:6px;max-width:420px;margin:20px 0 10px auto}.pr-tot div{display:flex;justify-content:space-between;gap:14px}.pr-tot .pr-total{font-size:20px;border-top:2px solid var(--ink);padding-top:8px}.pr-tot .pr-total b{color:var(--titulo)}.pr-tot p{margin:4px 0 0}
+#pr-txt{width:100%;margin:10px 0 12px;border:1px solid var(--linea);border-radius:12px;padding:10px;font:14px/1.45 ui-monospace,monospace;background:var(--bg);color:var(--ink)}
+@media(max-width:640px){.pr-calc table{min-width:0}.pr-calc thead{display:none}.pr-calc tbody tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 0;border-top:1px solid var(--linea)}.pr-calc td{border:0;padding:0}.pr-calc td:first-child{grid-column:1/-1}.pr-calc td:nth-child(3),.pr-calc td:nth-child(5){text-align:right}.pr-calc td:nth-child(4){text-align:left;font-weight:700}.pr-calc select{max-width:none}.pr-tot{margin-left:0}}
 @media(max-width:480px){.gu-pasos{flex-wrap:nowrap;gap:6px}.gu-pasos li{flex:1 1 0;min-width:0}.gu-pasos button{width:100%;justify-content:center;padding:6px 8px;font-size:13px;gap:6px}.gu-pasos button span{width:24px;height:24px;flex:none}}
 /* equipo: familias como tarjetas con foto */
 picture{display:contents}
@@ -637,7 +664,7 @@ picture{display:contents}
   <a class="herr-volver" href="#inicio">← Volver al inicio</a>
   <h1>Productos y herramientas</h1>
   <p class="lead">El catálogo completo y todo lo que necesitás para decidir qué sembrar en tu lote.</p>
-  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Biblioteca</a></nav>
+  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#presupuesto">Mezclas y presupuesto</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Biblioteca</a></nav>
 </div></section>
 
 <section class="band" id="linea" data-vista="herr"><div class="wrap">
@@ -663,6 +690,7 @@ picture{display:contents}
     <div class="modos" id="modos" role="group" aria-label="Uso"></div>
   </div>
   <p class="nota" id="ptipo"></p>
+  <div class="presu-acc" id="presu-acc"></div>
   <div class="plan">
     <form class="datos" id="datos" autocomplete="off"></form>
     <div>
@@ -675,6 +703,22 @@ picture{display:contents}
     </div>
   </div>
   <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
+</div></section>
+
+<section class="band presu" id="presupuesto" data-vista="herr"><div class="wrap">
+  <h2 class="sec" data-e="Mezclas y presupuesto">Armá tu mezcla y presupuestala</h2>
+  <p class="lead">Mezclas recomendadas por ambiente, con su dosis de catálogo y las recomendaciones técnicas. Elegí una y calculá cuánta semilla necesitás y cuánto cuesta con la lista Productor.</p>
+  <div class="mz-filtro" id="mz-filtro" role="group" aria-label="Ambiente"></div>
+  <div class="mz-lista" id="mz-lista"></div>
+  <div class="pr-calc" id="presupuesto-calc">
+    <div class="pr-cab"><h3>Presupuesto</h3><label class="pr-ha">Superficie <input id="pr-ha" inputmode="decimal" aria-label="Hectáreas"> ha</label></div>
+    <div class="pr-tabla"><table><thead><tr><th>Producto</th><th>Dosis</th><th>Necesitás</th><th class="pr-num">Importe</th><th></th></tr></thead><tbody id="pr-filas"></tbody></table></div>
+    <button type="button" class="boton boton-sec pr-mas" id="pr-agregar">+ Agregar producto</button>
+    <div class="pr-tot" id="pr-tot"></div>
+    <p class="nota" id="pr-nota"></p>
+    <textarea id="pr-txt" readonly rows="5" aria-label="Resumen del presupuesto"></textarea>
+    <div class="gu-acc"><button type="button" class="boton" id="pr-copiar">Copiar presupuesto</button><a class="boton boton-sec" id="pr-mail" href="mailto:info@fanseeds.com">Pedir cotización por correo</a></div>
+  </div>
 </div></section>
 
 <section class="franja" data-vista="herr">
@@ -793,6 +837,8 @@ picture{display:contents}
 </div></footer>
 
 <script src="guia-reglas.js"></script>
+<script src="precios-productor.js"></script>
+<script src="mezclas.js"></script>
 <script>
 {
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -1262,6 +1308,72 @@ $('copiar2').addEventListener('click',e=>copiar(e.currentTarget));
 $('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${p.m.some(m=>usaDe(p,m).includes(i+1))?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
 $('grilla').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)elegir(b.dataset.p,true)});
 
+// mezclas recomendadas y presupuestador (precios: precios-productor.js; mezclas: mezclas.js)
+const FP=window.FS_PRECIOS||{items:[]},FM=window.FS_MEZCLAS||{mezclas:[]};
+const precioDe=cod=>FP.items.find(x=>x.cod===cod);
+const precioProd=id=>FP.items.find(x=>x.id===id);
+const nomProd=id=>byId[id]?byId[id].nom:id;
+const fechaL=s=>{const [a,m,d]=s.split('-');return `${d}/${m}/${a}`};
+const PR=(()=>{try{return JSON.parse(localStorage.getItem('fs-presu-1'))||{}}catch(e){return {}}})();
+PR.ha=PR.ha||50;PR.filas=Array.isArray(PR.filas)?PR.filas.filter(f=>precioDe(f.cod)):[];PR.amb=PR.amb||'Todas';
+const prGuardar=()=>{try{localStorage.setItem('fs-presu-1',JSON.stringify(PR))}catch(e){}};
+const AMBS=['Todas','Loma','Media loma','Bajo dulce','Bajo alcalino','Verdeo','Cobertura'];
+function pintarMezclas(){
+ $('mz-filtro').innerHTML=AMBS.map(a=>`<button type="button" data-amb="${a}" aria-pressed="${PR.amb===a}">${a}</button>`).join('');
+ const ls=FM.mezclas.filter(m=>PR.amb==='Todas'||m.amb.includes(PR.amb));
+ $('mz-lista').innerHTML=ls.map(m=>`<article class="mz-card">
+  <span class="mz-amb">${m.amb.join(' · ')}</span>
+  <h3>${esc(m.nom)}</h3><p class="mz-uso">${esc(m.uso)}</p>
+  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a><b>${c.dosis!=null?nf(c.dosis,c.dosis%1?1:0)+' kg/ha':'a definir'}</b></li>`).join('')}</ul>
+  <h4>Recomendaciones técnicas</h4><ul class="mz-recs">${m.recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  <details><summary>De dónde sale</summary><p>${esc(m.base)}.</p><ul>${m.comp.map(c=>`<li>${esc(nomProd(c.p))}: ${esc(c.fuente)}</li>`).join('')}</ul></details>
+  <button type="button" class="boton" data-mz="${m.id}">Presupuestar esta mezcla</button>
+ </article>`).join('')||'<p>No hay mezclas para este ambiente.</p>';
+}
+function prCalc(){
+ return PR.filas.map(f=>{const it=precioDe(f.cod),d=parseFloat(String(f.dosis).replace(',','.'));
+  if(!it||!(d>0))return {f,it,falta:true};
+  const tot=d*PR.ha,bolsas=it.sem?Math.ceil(tot):Math.ceil(tot/it.kg);
+  return {f,it,tot,bolsas,sub:bolsas*it.precio}});
+}
+const opcs=sel=>FP.items.map(x=>`<option value="${x.cod}"${x.cod===sel?' selected':''}>${esc(x.nom)} · US$ ${nf(x.precio)}</option>`).join('');
+function pintarPresu(){
+
+ const rs=prCalc();
+ $('pr-filas').innerHTML=rs.length?rs.map((r,i)=>`<tr>
+  <td><select data-i="${i}" data-k="cod" aria-label="Producto">${opcs(r.f.cod)}</select><small>${esc(r.it?r.it.bolsa:'')}</small></td>
+  <td><input data-i="${i}" data-k="dosis" inputmode="decimal" value="${esc(r.f.dosis??'')}" placeholder="${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}" aria-label="Dosis por hectárea"><small>${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}</small></td>
+  <td>${r.falta?'<span class="pr-falta">Cargá la dosis</span>':`${nf(r.tot,r.it.sem?1:0)} ${r.it.sem?'bolsas':'kg'}<small>${nf(r.bolsas)} ${r.bolsas===1?'bolsa':'bolsas'}</small>`}</td>
+  <td class="pr-num">${r.falta?'–':'US$ '+nf(r.sub)}</td>
+  <td><button type="button" class="pr-x" data-x="${i}" aria-label="Quitar">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="pr-vacio">Elegí una mezcla o agregá productos.</td></tr>';
+ const sub=rs.reduce((a,r)=>a+(r.sub||0),0),iva=sub*FP.iva/100,faltan=rs.filter(r=>r.falta).length;
+ $('pr-tot').innerHTML=`<div><span>Subtotal sin IVA</span><b>US$ ${nf(sub)}</b></div><div><span>IVA ${FP.iva} %</span><b>US$ ${nf(iva)}</b></div><div class="pr-total"><span>Total</span><b>US$ ${nf(sub+iva)}</b></div><div><span>Por hectárea, sin IVA</span><b>US$ ${nf(PR.ha?sub/PR.ha:0,1)}</b></div>${faltan?`<p class="pr-falta">${faltan===1?'Falta la dosis de un producto':`Falta la dosis de ${faltan} productos`}: el total todavía no lo incluye.</p>`:''}`;
+ const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${r.f.dosis} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
+ $('pr-txt').value=txt;
+ $('pr-mail').href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de cotización desde la web')+'&body='+encodeURIComponent(txt);
+ prGuardar();
+}
+function cargarMezcla(id){const m=FM.mezclas.find(x=>x.id===id);if(!m)return;
+ PR.filas=m.comp.map(c=>{const it=precioProd(c.p);return it?{cod:it.cod,dosis:c.dosis??''}:null}).filter(Boolean);
+ pintarPresu();$('presupuesto-calc').scrollIntoView({block:'start'});}
+function agregarProd(id){const it=precioProd(id);if(!it)return;
+ if(!PR.filas.some(f=>f.cod===it.cod))PR.filas.push({cod:it.cod,dosis:''});
+ pintarPresu();location.hash='#presupuesto-calc';$('presupuesto-calc').scrollIntoView({block:'start'});}
+$('mz-filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-amb]');if(!b)return;PR.amb=b.dataset.amb;prGuardar();pintarMezclas()});
+$('mz-lista').addEventListener('click',e=>{const b=e.target.closest('button[data-mz]');if(b)cargarMezcla(b.dataset.mz)});
+$('pr-ha').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));PR.ha=v>0?v:0;pintarPresu()});
+$('pr-filas').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;PR.filas[+t.dataset.i][t.dataset.k]=t.value;pintarPresu()});
+$('pr-filas').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(b){PR.filas.splice(+b.dataset.x,1);pintarPresu()}});
+$('pr-agregar').addEventListener('click',()=>{PR.filas.push({cod:FP.items[0].cod,dosis:''});pintarPresu()});
+$('pr-copiar').addEventListener('click',async()=>{const t=$('pr-txt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('pr-copiar').textContent='Copiado';setTimeout(()=>$('pr-copiar').textContent='Copiar presupuesto',1600)});
+$('pr-nota').textContent=`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}: de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Las dosis son referencias del catálogo; ajustalas con tu técnico.`;
+// en la ficha del producto: precio y acceso al presupuesto
+const _pintarPlan=pintarPlan;
+pintarPlan=function(){_pintarPlan();const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
+ const it=FP.items.filter(x=>x.id===p.id),mz=FM.mezclas.filter(m=>m.comp.some(c=>c.p===p.id));
+ el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>US$ ${nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
+$('presu-acc').addEventListener('click',e=>{const b=e.target.closest('[data-agregar]');if(b)agregarProd(b.dataset.agregar);const a=e.target.closest('[data-vermz]');if(a){PR.amb='Todas';pintarMezclas()}});
+$('pr-ha').value=PR.ha;pintarMezclas();pintarPresu();
 // dos vistas: portada institucional (inicio) y productos y herramientas (herr)
 const vistaDe=h=>{if(!h)return'inicio';if(byId[h])return'herr';const el=document.getElementById(h);const s=el&&el.closest('[data-vista]');return s?s.dataset.vista:'inicio'};
 const ponerVista=v=>{document.body.dataset.v=v;document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('activa',a.dataset.v===v&&(v==='herr'||a.getAttribute('href')==='#'+location.hash.slice(1))))};
