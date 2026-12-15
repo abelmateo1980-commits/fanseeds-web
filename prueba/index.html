@@ -429,6 +429,14 @@ picture{display:contents}
 /* logo sin deformar aunque la barra se apriete */
 .top a[href="#inicio"]{flex:none}
 .top a[href="#inicio"] img{width:auto;max-width:none;object-fit:contain}
+/* galería En el campo */
+.campo-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.campo-grilla figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#e9eee9}
+.campo-grilla img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.campo-grilla figure:hover img{transform:scale(1.04)}
+.campo-grilla figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+@media(max-width:860px){.campo-grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.campo-grilla{gap:10px}.campo-grilla figcaption{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -562,6 +570,18 @@ picture{display:contents}
   <div class="fichas-amb" id="fichas-amb"></div>
   <div class="fichas-tabs" id="fichas-tabs" role="tablist" aria-label="Fichas por cultivo"></div>
   <div id="fichas-tabla" role="tabpanel" tabindex="0"></div>
+</div></section>
+<section class="band campo" id="campo"><div class="wrap">
+  <h2 class="sec" data-e="En el campo">Nuestro trabajo, lote por lote</h2>
+  <p class="lead">Ensayos, producción de semilla y pasturas de la línea FAN Seeds en la región pampeana.</p>
+  <div class="campo-grilla">
+<figure><picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el dron" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Ensayos de sorgo</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/sorgo-panojas.webp"><img src="media/campo/sorgo-panojas.jpg" alt="Lote de sorgo con panojas rojas, visto desde el dron" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Sorgo en madurez</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/lotus-lote.webp"><img src="media/campo/lotus-lote.jpg" alt="Lote de lotus en plena floración amarilla" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Lotus en floración</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/avena-cosecha.webp"><img src="media/campo/avena-cosecha.jpg" alt="Avena madura lista para cosechar, vista desde la cosechadora" width="960" height="640" loading="lazy" decoding="async"></picture><figcaption>Avena a cosecha</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/andanas.webp"><img src="media/campo/andanas.jpg" alt="Pastura cortada en andanas para producción de semilla o rollos" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Pasturas en andanas</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/molino.webp"><img src="media/campo/molino.jpg" alt="Molino de campo al amanecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
+  </div>
 </div></section>
 <section class="band red" id="red"><div class="wrap">
   <h2 class="sec" data-e="Red comercial">Cerca de cada lote</h2>
