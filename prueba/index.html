@@ -492,6 +492,16 @@ a.boton-sec::after,.gu-edit .boton::after,.gu-nav .boton-sec::after{display:none
 @media(max-width:960px){.gu-cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.gu-form{grid-template-columns:minmax(0,1fr)}.gu-nav .boton{flex:1 1 auto;justify-content:center}.gu-pasos button{padding-right:12px;font-size:14px}}
 .gu-form[hidden],.gu-res[hidden]{display:none}
+body[data-v=inicio] [data-vista=herr],body[data-v=herr] [data-vista=inicio]{display:none}
+.top nav a.activa{box-shadow:inset 0 -3px 0 var(--oro)}
+.herr-cab{padding-top:clamp(110px,12vw,150px);padding-bottom:clamp(12px,2vw,24px)}
+.herr-cab h1{font:700 clamp(34px,4.6vw,56px)/1.05 Outfit,system-ui,sans-serif;color:var(--titulo);margin:14px 0 0;letter-spacing:-.01em}
+.herr-volver{color:var(--link);font-weight:600;text-decoration:none;font-size:15px}
+.herr-volver:hover{text-decoration:underline}
+.herr-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.herr-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.herr-nav a:hover{border-color:var(--verde);color:var(--verde)}
+body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
 @media(max-width:480px){.gu-pasos{flex-wrap:nowrap;gap:6px}.gu-pasos li{flex:1 1 0;min-width:0}.gu-pasos button{width:100%;justify-content:center;padding:6px 8px;font-size:13px;gap:6px}.gu-pasos button span{width:24px;height:24px;flex:none}}
 /* equipo: familias como tarjetas con foto */
 picture{display:contents}
@@ -543,11 +553,9 @@ picture{display:contents}
 <header class="top" id="barra"><div class="wrap">
   <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-color.png" alt="FAN Seeds" width="591" height="160"></a>
   <nav aria-label="Secciones" id="menu">
-    <a href="#linea" class="corto">Productos</a>
-    <a href="#calendario" class="opc opc2">Calendario</a>
-    <a href="#fichas" class="opc opc2">Fichas técnicas</a>
-    <a href="#red" class="opc">Red comercial</a>
-    <a href="#claves" class="opc">Biblioteca</a>
+    <a href="#semillas" class="corto" data-v="inicio">Semillas</a>
+    <a href="#herramientas" class="opc" data-v="herr">Herramientas</a>
+    <a href="#red" class="opc" data-v="inicio">Red comercial</a>
     <a href="#contacto" class="corto2 pill">Contacto</a>
   </nav>
   <a href="#planificador" class="plan-top">Planificar<span class="larga"> mi lote</span></a>
@@ -560,7 +568,7 @@ picture{display:contents}
       </ul>
 </div></header>
 
-<section class="hero hero-u" id="inicio">
+<section class="hero hero-u" id="inicio" data-vista="inicio">
   <div class="fondo">
     <picture>
       <source media="(max-width: 760px)" type="image/webp" srcset="media/portada/hero-movil.webp">
@@ -579,7 +587,7 @@ picture{display:contents}
   </div>
 </section>
 
-<section class="band semillas" id="semillas"><div class="wrap">
+<section class="band semillas" id="semillas" data-vista="inicio"><div class="wrap">
   <div class="sem-cab">
     <div>
       <h2 class="sec" data-e="Catálogo">Nuestras semillas</h2>
@@ -595,12 +603,12 @@ picture{display:contents}
   </div>
 </div></section>
 
-<section class="sem-cta"><div class="wrap">
+<section class="sem-cta" data-vista="inicio"><div class="wrap">
   <p>¿No sabés qué sembrar? Respondé unas preguntas y te mostramos qué alternativas evaluar en tu lote.</p>
   <a class="boton" href="#guia">Usar la guía de siembra</a>
 </div></section>
 
-<section class="band objetivo" id="objetivo"><div class="wrap">
+<section class="band objetivo" id="objetivo" data-vista="inicio"><div class="wrap">
   <div class="obj2">
     <picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el aire" width="960" height="540" loading="lazy" decoding="async"></picture>
     <div class="obj2-txt">
@@ -623,7 +631,14 @@ picture{display:contents}
     <article><h3>Valores</h3><ul><li>Liderazgo de los equipos de trabajo</li><li>Responsabilidad</li><li>Integridad profesional</li><li>Ética</li><li>Cordialidad</li><li>Celeridad</li><li>Pasión por el trabajo</li></ul></article>
   </div>
 </div></section>
-<section class="band" id="linea"><div class="wrap">
+<section class="band herr-cab" id="herramientas" data-vista="herr"><div class="wrap">
+  <a class="herr-volver" href="#inicio">← Volver al inicio</a>
+  <h1>Productos y herramientas</h1>
+  <p class="lead">El catálogo completo y todo lo que necesitás para decidir qué sembrar y hacer los números de tu lote.</p>
+  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#planificador">Planificador</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Biblioteca</a></nav>
+</div></section>
+
+<section class="band" id="linea" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Productos">Nuestros productos</h2>
   <p class="lead">Elegí una familia y tocá un producto: el planificador se carga con sus valores para que los ajustes a tu campo.</p>
   <div class="fams" id="fams" role="group" aria-label="Familias"></div>
@@ -631,7 +646,7 @@ picture{display:contents}
   <div class="prods" id="prods"></div>
 </div></section>
 
-<section class="band guia" id="guia"><div class="wrap">
+<section class="band guia" id="guia" data-vista="herr"><div class="wrap">
   <span id="asesor"></span>
   <h2 class="sec" data-e="Guía de siembra">Qué sembrar en tu lote</h2>
   <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar. Los números los trabajás después en el planificador.</p>
@@ -640,7 +655,7 @@ picture{display:contents}
   <div class="gu-res" id="gu-res" hidden></div>
 </div></section>
 
-<section class="band" id="planificador"><div class="wrap">
+<section class="band" id="planificador" data-vista="herr"><div class="wrap">
   <div class="plan-cab">
     <h2 id="pnom"><small id="pfam"></small></h2>
     <div class="modos" id="modos" role="group" aria-label="Uso"></div>
@@ -660,19 +675,19 @@ picture{display:contents}
   <p class="nota">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
 </div></section>
 
-<section class="franja">
+<section class="franja" data-vista="herr">
   <picture><source type="image/webp" srcset="media/franja.webp"><img src="media/franja.jpg" alt="Parcelas de ensayo de FAN Seeds vistas desde el aire" width="2000" height="1125" loading="lazy" decoding="async"></picture>
   <div class="wrap band"><p>Genética propia, producida y probada en Chacabuco.</p></div>
 </section>
 
-<section class="band" id="calendario"><div class="wrap">
+<section class="band" id="calendario" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Calendario">Calendario de toda la línea</h2>
   <p class="lead">Siembra en oro y aprovechamiento en verde, de enero a diciembre. Tocá un nombre para abrirlo en el planificador.</p>
   <div class="calrot"><span style="--c:var(--oro)">Siembra</span><span style="--c:var(--verde)">Pastoreo, corte o cosecha</span></div>
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
 
-<section class="band fichas" id="fichas"><div class="wrap">
+<section class="band fichas" id="fichas" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Catálogo 2024">Ficha técnica de la línea</h2>
   <p class="lead">Las características de cada híbrido y variedad tal como figuran en el Catálogo FAN Seeds 2024 y en la ficha técnica de cada producto: descripción, sanidad y manejo.</p>
   <h3 class="fichas-sub">Forrajeras templadas: qué sembrar en cada ambiente</h3>
@@ -680,7 +695,7 @@ picture{display:contents}
   <div class="fichas-tabs" id="fichas-tabs" role="tablist" aria-label="Fichas por cultivo"></div>
   <div id="fichas-tabla" role="tabpanel" tabindex="0"></div>
 </div></section>
-<section class="band campo" id="campo"><div class="wrap">
+<section class="band campo" id="campo" data-vista="inicio"><div class="wrap">
   <h2 class="sec" data-e="En el campo">Nuestro trabajo, lote por lote</h2>
   <p class="lead">Ensayos, producción de semilla y pasturas de la línea FAN Seeds en la región pampeana.</p>
   <div class="campo-grilla">
@@ -692,7 +707,7 @@ picture{display:contents}
 <figure><picture><source type="image/webp" srcset="media/campo/molino.webp"><img src="media/campo/molino.jpg" alt="Molino de campo al amanecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
   </div>
 </div></section>
-<section class="band red" id="red"><div class="wrap">
+<section class="band red" id="red" data-vista="inicio"><div class="wrap">
   <h2 class="sec" data-e="Red comercial">Cerca de cada lote</h2>
   <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote con una red de distribuidores y agentes comerciales que conocen la zona, y con presencia en Uruguay, Paraguay y Brasil.</p>
   <div class="red-paises">
@@ -710,7 +725,7 @@ picture{display:contents}
   </div>
   <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a><a class="boton claro" href="mailto:info@fanseeds.com?subject=Busco%20mi%20representante%20FAN%20Seeds">Encontrá tu representante</a></div>
 </div></section>
-<section class="band oficina" id="oficina"><div class="wrap">
+<section class="band oficina" id="oficina" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
   <p class="lead">Los ensayos a campo, los números de cada lote y, siempre, un mate.</p>
   <div class="ofi-galeria">
@@ -718,7 +733,7 @@ picture{display:contents}
   </div>
   <p class="ofi-nota">Imagen del manual de marca de FAN Seeds.</p>
 </div></section>
-<section class="band claves" id="claves"><div class="wrap">
+<section class="band claves" id="claves" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Saber técnico">Claves técnicas</h2>
   <p class="lead">Lo que dicen los trabajos de INTA, INIA y las universidades que reunimos en nuestra biblioteca, resumido para usar en el lote.</p>
   <div class="claves-grupos">
@@ -744,7 +759,7 @@ picture{display:contents}
     </section>
   </div>
 </div></section>
-<section class="band" id="biblioteca"><div class="wrap">
+<section class="band" id="biblioteca" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Biblioteca">Biblioteca técnica</h2>
   <p class="lead">El conocimiento que respalda cada recomendación: la biblioteca de Investigación y Desarrollo de FAN Seeds, ordenada por tema. Pedí cualquier material a nuestro equipo técnico.</p>
   <div class="bib">
@@ -758,7 +773,7 @@ picture{display:contents}
     <article><h3>Forrajes conservados</h3><ul><li>Forrajes conservados: manual técnico</li><li>Rollos: no todos son iguales</li><li>Silaje de maíz más energético</li><li>Tecnologías de henificación</li></ul></article>
   </div>
 </div></section>
-<section class="band contacto" id="contacto"><div class="wrap">
+<section class="band contacto" id="contacto" data-vista="inicio"><div class="wrap">
   <div>
     <h2 class="sec" data-e="Contacto">Hablemos de tu campo</h2>
     <p>Mandanos el resumen de tu planificación y un técnico te devuelve la recomendación de densidad, mezcla y fecha para tu zona.</p>
@@ -1245,8 +1260,13 @@ $('copiar2').addEventListener('click',e=>copiar(e.currentTarget));
 $('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${p.m.some(m=>usaDe(p,m).includes(i+1))?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
 $('grilla').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)elegir(b.dataset.p,true)});
 
-// enlaces a productos por #id
-const ruta=()=>{const h=decodeURIComponent(location.hash.slice(1));if(byId[h])elegir(h,true)};
+// dos vistas: portada institucional (inicio) y productos y herramientas (herr)
+const vistaDe=h=>{if(!h)return'inicio';if(byId[h])return'herr';const el=document.getElementById(h);const s=el&&el.closest('[data-vista]');return s?s.dataset.vista:'inicio'};
+const ponerVista=v=>{document.body.dataset.v=v;document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('activa',a.dataset.v===v&&(v==='herr'||a.getAttribute('href')==='#'+location.hash.slice(1))))};
+const ruta=()=>{const h=decodeURIComponent(location.hash.slice(1)),v=vistaDe(h),antes=document.body.dataset.v;ponerVista(v);
+ if(byId[h]){elegir(h,true);return}
+ if(h==='inicio'||(!h&&antes!==v)){scrollTo(0,0);return}
+ const el=h&&document.getElementById(h);if(el&&antes!==v){requestAnimationFrame(()=>el.scrollIntoView());setTimeout(()=>el.scrollIntoView(),450)}};
 addEventListener('hashchange',ruta);
 // tarjetas de Nuestras semillas: abren la familia en el catálogo
 document.querySelectorAll('.sem-card[data-fam]').forEach(a=>a.addEventListener('click',()=>{S.fam=a.dataset.fam;guardar();pintarFams()}));
@@ -1257,7 +1277,7 @@ const vid=$('vid');if(vid&&matchMedia('(prefers-reduced-motion: reduce)').matche
 
 {const top=$('barra'),mb=$('menu-btn');const cerrar=()=>{top.classList.remove('abierto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir el menú')};mb.addEventListener('click',()=>{const a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a);mb.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')});$('menu').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('abierto')){cerrar();mb.focus()}});}
 pintarFams();pintarPlan();
-if(byId[decodeURIComponent(location.hash.slice(1))])ruta();
+{const h=decodeURIComponent(location.hash.slice(1));ponerVista(vistaDe(h));if(byId[h])ruta();else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}}
 }
 </script>
 <div style="position:fixed;left:12px;bottom:12px;z-index:50;background:#FDBA2D;color:#1b1400;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)">Versión de prueba · no es la web publicada</div>
