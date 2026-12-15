@@ -329,6 +329,19 @@ footer{background:#000}
 .top nav a:hover{color:#007046;background:#EBEFF2}
 html{scroll-padding-top:86px}
 @media(max-width:720px){.top .wrap{min-height:60px}.top img{height:40px}}
+.hero h1{font-size:clamp(38px,5vw,70px)}
+.claves{background:var(--bg)}
+.claves-grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+@media(max-width:860px){.claves-grupos{grid-template-columns:minmax(0,1fr)}}
+.claves-grupos>section{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px 24px;box-shadow:0 10px 26px -18px rgba(35,31,32,.3);border-top:4px solid #007046}
+.claves-grupos h3{font-size:22px;color:var(--titulo);margin-bottom:6px}
+.claves-grupos article{padding:12px 0;border-top:1px solid var(--linea)}
+.claves-grupos article:first-of-type{border-top:0}
+.claves-grupos b{display:flex;gap:10px;align-items:baseline;font:700 17px Outfit,system-ui,sans-serif;color:#231F20}
+.claves-grupos b::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--oro-g);transform:translateY(-1px)}
+.claves-grupos p{color:var(--soft);font-size:15px;margin-top:4px;padding-left:19px}
+.claves-grupos small{display:block;color:#007046;font-size:12.5px;font-weight:600;letter-spacing:.02em;margin-top:4px;padding-left:19px}
+#biblioteca{background:var(--trigo)}
 </style>
 </head>
 <body>
@@ -341,7 +354,7 @@ html{scroll-padding-top:86px}
     <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc opc2">Calendario</a>
     <a href="#red" class="opc">Red comercial</a>
-    <a href="#biblioteca" class="opc">Biblioteca</a>
+    <a href="#claves" class="opc">Biblioteca</a>
     <a href="#contacto" class="corto2 pill">Contacto</a>
   </nav>
       <ul class="paises" aria-label="Argentina, Uruguay, Paraguay y Brasil">
@@ -361,8 +374,8 @@ html{scroll-padding-top:86px}
   </div>
   <div class="wrap band">
     <div>
-      <p class="kicker">Genética · Asesoramiento · Planificación</p>
-      <h1>Antes de sembrar, mirá los números del lote.</h1>
+      <p class="kicker">FAN Seeds · Calidad en semillas</p>
+      <h1>Genética y asesoramiento técnico al servicio del productor.</h1>
       <p>Queremos darte el mejor asesoramiento profesional. Genética FAN Seeds de maíz, sorgos, pasturas, verdeos y cultivos de servicio, y un equipo técnico que planifica con vos cada lote: qué sembrar, cuándo y cómo aprovecharlo al máximo.</p>
       <div class="acciones">
         <a class="boton" href="#planificador">Planificar mi lote</a>
@@ -479,6 +492,32 @@ html{scroll-padding-top:86px}
   </div>
   <p class="ofi-nota">Imágenes del manual de marca de FAN Seeds.</p>
 </div></section>
+<section class="band claves" id="claves"><div class="wrap">
+  <h2 class="sec" data-e="Saber técnico">Claves técnicas</h2>
+  <p class="lead">Lo que dicen los trabajos de INTA, INIA y las universidades que reunimos en nuestra biblioteca, resumido para usar en el lote.</p>
+  <div class="claves-grupos">
+    <section><h3>Implantación</h3>
+      <article><b>Cama firme, semilla superficial</b><p>La semilla forrajera es chica: el raigrás logra 81 % de plantas a 0,6–1,3 cm y cae a 65 % a 3,8 cm.</p><small>INTA · Implantación de pasturas</small></article>
+      <article><b>Sembrar temprano</b><p>Con el suelo cerca de 15 °C y humedad. Cada atraso alarga la espera al primer pastoreo y debilita la pastura frente a malezas y heladas.</p><small>INTA · Siembra de pasturas</small></article>
+      <article><b>Inoculá siempre la leguminosa</b><p>Cada especie necesita su rizobio para fijar nitrógeno. El peleteado la protege en siembras al voleo.</p><small>INTA · INIA</small></article>
+      <article><b>Pastura limpia en el período crítico</b><p>Sin malezas entre los 30–40 y los 80–100 días desde la siembra: con malezas se perdió hasta 70 % del pasto.</p><small>INTA · Malezas en implantación de pasturas</small></article>
+    </section>
+    <section><h3>Nutrición</h3>
+      <article><b>Fósforo: medilo antes de sembrar</b><p>Con menos de 12 ppm de P Bray conviene fertilizar; bajo 8 ppm la respuesta es segura. La alfalfa rinde al máximo con más de 25 ppm.</p><small>INTA · Fertilización de forrajeras</small></article>
+      <article><b>Nitrógeno, siempre con fósforo</b><p>Un verdeo extrae 20–30 kg de N por tonelada de materia seca. En festuca y agropiro, el N de fin de invierno rindió unos 20 kg MS por kg de N.</p><small>INTA Bordenave</small></article>
+    </section>
+    <section><h3>Pastoreo</h3>
+      <article><b>Regla de las 3 hojas</b><p>Un macollo sostiene unas 3 hojas vivas: cuando nace la cuarta, se seca la primera. Entrá con 2½–3 hojas.</p><small>INTA Balcarce</small></article>
+      <article><b>Empaste: prevenilo con manejo</b><p>Alfalfa y tréboles pueden empastar: no entres con hacienda hambrienta, cambiá de parcela con el pasto oreado y usá mezclas con gramíneas.</p><small>INTA Anguil</small></article>
+      <article><b>Cianhídrico en sorgo</b><p>Más riesgo en plantas jóvenes, rebrotes, después de una helada o con sequía. Pastoreá desde 50–60 cm y nunca con hacienda hambreada.</p><small>INTA · Intoxicación por ácido cianhídrico</small></article>
+    </section>
+    <section><h3>Semilla y reservas</h3>
+      <article><b>Valor cultural</b><p>Pureza × poder germinativo / 100 es la semilla pura viva: con ese dato se ajustan los kilos por hectárea.</p><small>INTA · Calidad de semilla</small></article>
+      <article><b>Semilla con rótulo oficial</b><p>El rótulo del INASE informa variedad, poder germinativo y pureza, y te permite reclamar.</p><small>INTA · El cultivo de la alfalfa en la Argentina</small></article>
+      <article><b>Picar en su punto</b><p>Maíz o sorgo para silo: cerca de 35 % de materia seca con picado simple y hasta 40 % con procesador de grano.</p><small>INTA · Forrajes conservados</small></article>
+    </section>
+  </div>
+</div></section>
 <section class="band" id="biblioteca"><div class="wrap">
   <h2 class="sec" data-e="Biblioteca">Biblioteca técnica</h2>
   <p class="lead">El conocimiento que respalda cada recomendación: la biblioteca de Investigación y Desarrollo de FAN Seeds, ordenada por tema. Pedí cualquier material a nuestro equipo técnico.</p>
@@ -536,93 +575,93 @@ const P=[
  {id:'fan-6125-plus',fam:'maiz',nom:'FAN 6125 PLUS',tipo:'Maíz híbrido simple · Bt11, Ga21, Mir162',img:'img/fan6125.jpg',m:['grano','silo'],u:'bolsa',ul:'bolsas de 80.000 semillas',
   d:{dens:1,precio:125,lab:70,fert:130,quim:75,rindeG:9,precioG:175,mant:25},silo:{rinde:15000,efic:85,aprov:190,conv:12,perfil:'picaFeb',usa:[1,2,3]},
   s:R(9,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Siembra temprana de septiembre a octubre con el suelo a más de 10 °C, o tardía en diciembre.','De 70.000 a 80.000 plantas por hectárea según ambiente.','Para silo, picar con el grano entre media y dos tercios de línea de leche (35 % de materia seca).','Tecnología Bt: dejar el refugio obligatorio del 10 % del lote.']},
+  man:['Sembrá con el suelo a 10–12 °C o más y planificá que la floración no caiga en enero seco y caluroso.','Cuidá el agua del período crítico: 20 días antes y 20 después de la floración se define el rinde.','Ajustá la densidad al ambiente: de 25 mil pl/ha en lotes con limitantes a más de 60 mil en los mejores.','Para silo, picá con el grano en 3/4 de la línea de leche, cerca del 33 % de materia seca.']},
  {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'media/sorgos.jpg',m:['grano'],u:'kg',
   d:{dens:8,precio:7.86,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5,6],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
-  man:['Sembrar con el suelo a 18 °C o más.','De 150.000 a 180.000 plantas a cosecha.','Cosechar con el grano a 14 o 15 % de humedad, o diferir en pie.']},
+  man:['Sembrá con el suelo a 18 °C o más a 5 cm por 3 días: con menos, la emergencia es lenta y despareja.','Apuntá a 150–250 mil plantas logradas/ha según ambiente.','Grano con taninos y panoja compacta te protegen del daño de pájaros.','Para la hacienda, dalo partido o molido: entero, hasta el 50 % sale sin digerir.']},
  {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'img/fan274.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Muy buena relación grano y forraje: apto para silo de planta entera.','Picar con grano pastoso a duro.','Alto contenido de taninos: excelente tolerancia a pájaros.']},
+  man:['Para silo, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
  {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:8.07,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Doble propósito para grano o silo de planta entera.','Picar con grano pastoso a duro.']},
+  man:['Para silo, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
  {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
-  man:['Primer pastoreo con 60 a 80 cm de altura: evita el riesgo de ácido cianhídrico de los rebrotes tiernos.','Dejar 15 a 20 cm de remanente para un rebrote rápido.','No pastorear después de una helada hasta que la planta se seque.','Ciclo largo: produce hasta las heladas y admite diferido en pie.']},
+  man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Para pastoreo, buscá 300–350 mil plantas/ha: más hoja y menos tallo.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-379-s',fam:'sorgos',nom:'FAN 379 S',tipo:'Sorgo silero',img:'media/sorgo-276.jpg',conf:1,m:['silo','grano'],u:'kg',
   d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:15000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[3,4,5],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
-  man:['Pensado para silo de planta entera con alto volumen.','Picar con grano pastoso a duro para mejor calidad.','Sembrar con suelo a más de 18 °C.']},
+  man:['Para silo, la densidad va de 120 a 250 mil plantas/ha, según el ambiente.','Con hileras a 42–52 cm se cosecha hasta 50 % más forraje que sembrando a 70 cm.','Picalo con el grano lechoso-pastoso: sumás volumen sin resignar energía.','El silo de sorgo es pobre en proteína: en recría suplementá con expeller, harinas o urea.']},
  {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero',img:'img/fan4120.jpg',conf:1,m:['forraje'],u:'kg',
   d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:14000,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
-  man:['Forrajero de pastoreo directo para el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
+  man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Para pastoreo, buscá 300–350 mil plantas/ha: más hoja y menos tallo.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'img/fan475.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:13000,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
-  man:['BMR: menos lignina y más digestibilidad, ideal para tambo y recría.','Primer pastoreo con 60 a 80 cm de altura.','Pastoreo rotativo con descansos de 25 a 30 días.']},
+  man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.','En INTA Bordenave, BMR diferido con 5 kg de maíz dio 1,04 kg/día por novillito, aun en sequía.']},
  {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:2.75,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
-  man:['Ciclo largo con calidad BMR: volumen y digestibilidad todo el verano.','Primer pastoreo con 60 a 80 cm de altura.','No pastorear después de una helada hasta que la planta se seque.']},
+  man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.','En INTA Bordenave, BMR diferido con 5 kg de maíz dio 1,04 kg/día por novillito, aun en sequía.']},
  {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
   d:{dens:20,precio:0.76,lab:55,fert:50,quim:30,rinde:7000,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Siembra de noviembre a enero, con el suelo caliente: ciclo corto de 70 a 90 días.','Para heno de calidad, cortar al inicio del panojamiento.','Tolera sequía y se adapta a suelos de baja fertilidad.']},
+  man:['Sembrá después de la última helada, con el suelo a unos 18 °C durante 3 días seguidos.','Usá 18–20 kg/ha en siembra convencional y hasta 30 kg/ha en directa, sobre cama limpia.','Para rollos, cortá entre inicio de panojamiento y grano lechoso.','Se pastorea a los 30–40 días, pero su raíz es superficial y sufre con el pisoteo.']},
  {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
   d:{dens:15,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:9000,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
-  man:['Siembra de otoño temprana, en marzo o abril, con buena humedad.','Primer pastoreo liviano cuando las plantas no se arrancan al tirarlas.','Entrar con 15 a 20 cm y salir con 5 a 7 cm.','Nitrógeno a fin de invierno para potenciar el pico de primavera.']},
+  man:['Sembrá 7–10 kg/ha pura o 3–5 kg/ha consociada, a no más de 2 cm, con semilla analizada por festucosis.','Adelantá la siembra: sembrada el 10/3 dio 3.400 kg MS/ha más que la del 25/4 y persistió mejor.','Entrá con ~2,5 hojas verdes por macollo y sacá la hacienda con la pastura a 5–6 cm.','Pastoreá fuerte en agosto para frenar el encañado: la toxina de la festucosis se concentra en panojas.']},
  {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos salinos',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
   d:{dens:20,precio:3.47,lab:60,fert:70,quim:40,mant:30,rinde:6500,efic:60,conv:16},perfil:'agro',s:[2,3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
-  man:['Para bajos alcalino-sódicos y con drenaje deficiente.','No dejar encañar: en primavera pierde calidad rápido.','Pastoreos frecuentes en primavera y descanso en verano.']},
+  man:['Sembrá en marzo–abril 20–25 kg/ha a ~1,5 cm; buscá más de 100 plantas/m².','Es el recurso para bajos salinos o sódicos: los tolera mejor que festuca y cebadillas.','Rotativo: entrá con 3 hojas verdes (unos 20 cm) y dejá un remanente de 5–8 cm.','Pastoreo intenso del 15/10 al 15/11 para que no encañe: la caña larga baja la calidad.']},
  {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Facón y Oberon',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
   d:{dens:10,precio:6.25,lab:70,fert:100,quim:60,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,8,9],usa:R(3,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
-  man:['Tolera sombra y sequía mejor que la festuca en suelos sueltos.','Remanente de 5 a 7 cm: no soporta pastoreos rasantes.','Muy buena compañera de alfalfa y trébol blanco.']},
+  man:['Sembralo bien superficial: el logro cae de 33 % a 0,6 cm a solo 7 % a 3,8 cm de profundidad.','Apuntá a 150–200 plantas/m²: es de implantación lenta y su semilla es chica.','Ponelo en lomas sin encharcamiento: aguanta sequía moderada pero no inundación ni salinidad.','Elegí el cultivar por sanidad de hoja; resiste bien el sombreado.']},
  {id:'cebadilla',fam:'gram',nom:'Cebadilla criolla Fierro Plus',tipo:'Gramínea perenne de otoño e invierno',img:'media/gramineas.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.8],
   d:{dens:25,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
-  man:['Muy buena producción de otoño e invierno.','Dejarla semillar cada tanto para que se resiembre.','Responde muy bien al nitrógeno.']},
+  man:['Sembrá en otoño lo más temprano posible: 6–10 kg/ha en mezcla o 15–25 kg/ha pura, a 1,5 cm o menos.','Curá la semilla contra el carbón de la panoja: así cuidás la resiembra futura.','Rotativo con menos de 5 días de ocupación, remanente de 5–8 cm y 3 a 6 semanas de descanso.','Cerrá el potrero en primavera para que semille: su resiembra natural sostiene la pastura.']},
  {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/verdeos.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
   d:{dens:20,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
-  man:['Alta calidad y palatabilidad para tambo y recría.','Pide buena fertilidad y humedad.','Pastoreos frecuentes, sin bajar de 5 cm de remanente.']},
+  man:['Es la gramínea que mejor aguanta pastoreos frecuentes e intensos, y se implanta rápido.','Reservalo para ambientes húmedos y fértiles: no soporta sequía, inundación ni alcalinidad.','Rara vez pasa de 3 hojas vivas por macollo: pastorealo seguido para no perder pasto.','Consultá si el cultivar trae endófito: hay materiales con alto nivel, bajo nivel o libres del hongo.']},
  {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:22,precio:1.45,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
-  man:['Más macollos, más tolerancia al pisoteo y al frío.','Primer pastoreo a los 45 a 60 días, con 15 a 20 cm.','Nitrógeno después de cada pastoreo en invierno.']},
+  man:['Semilla chica: sembrala a no más de 1 cm, con rueda compactadora y cama firme.','Macolla más que el tetraploide, con hoja fina; es más rústico y de ciclo corto a intermedio.','Sembrado en la 1.ª quincena de marzo con buena fertilidad, se pastorea a fines de abril.','Pastoreá con 2½–3 hojas por macollo; si lo dejás semillar, la resiembra rebrota en febrero.']},
  {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:28,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
-  man:['Hoja más ancha, más azúcares y palatabilidad.','Pide mejor ambiente y fertilidad que el diploide.','Primer pastoreo a los 45 a 60 días, con 15 a 20 cm.']},
+  man:['Hoja ancha, más palatable y de ciclo más largo; rinde más con buena humedad y fertilidad.','Exigí semilla pesada (más de 3,5 g las 1000) para descartar mezcla con raigrás diploide.','Sembrá de fin de febrero a mediados de marzo, 20 kg/ha a 1 cm o menos; nunca mezcles urea con la semilla.','Fertilizá con N a la siembra y en agosto; para silo, cortá antes del 10 de octubre.']},
  {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'FU15 y U16',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:90,precio:0.53,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
-  man:['Siembras de febrero y marzo adelantan el primer pastoreo para el bache de otoño.','Entrar con 20 a 25 cm y salir con 7 a 8 cm.','De 80 a 100 kg por hectárea en cultivo puro.']},
+  man:['Sembrá en febrero–marzo con 80–120 kg/ha; a inicios de marzo, primer pastoreo a los 40–45 días.','No la uses como acompañante de pasturas: compite aun a 10 kg/ha.','Entrá con 25–30 cm y planta bien anclada; sacá los animales a 8–10 cm (ley del puño).','En inviernos húmedos ojo con la hipomagnesemia, y monitoreá roya: puede quitar hasta 32 % del pasto.']},
  {id:'tricepiro',fam:'verdeos',nom:'Tricepiro',tipo:'Verdeo de invierno',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:100,precio:0.7,lab:55,fert:80,quim:25,rinde:7000,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
-  man:['Rústico y de buen rebrote, con producción hasta la primavera.','Primer pastoreo con 20 a 25 cm.','Tolera suelos más pobres que la avena.']},
+  man:['Es el más tardío de los verdeos: encaña tarde, macolla bien y rebrota excelente.','Va bien en campos difíciles: tolera salinidad moderada, frío y sequía.','Su punto débil es el pulgón verde: monitorealo seguido en el lote.','Densidad según fecha: 180 plantas/m² temprano, 200 intermedio y 250 tardío.']},
  {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:90,precio:.7,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
-  man:['Secar entre 30 y 60 días antes de sembrar el cultivo de verano.','Mucho rastrojo: compite con rama negra y yuyo colorado.','Admite un pastoreo liviano en invierno sin perder la cobertura.']},
+  man:['Como cultivo de servicio dio 12.546 kg MS/ha al secado, el más alto de 5 especies en INTA Villegas.','Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
  {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:70,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
-  man:['Muy rústico: crecimiento inicial rápido y tolerancia al frío y la sequía.','Consume los excesos de agua del otoño.','Ideal en suelos arenosos y lotes de siembra directa.']},
+  man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
   d:{dens:30,precio:1.96,lab:30,fert:0,quim:20,bio:5000,n:110,ahorro:15},s:[3,4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
-  man:['Inocular con el rizobio específico.','Consociada con centeno o triticale: 15 a 20 kg de vicia y 30 a 40 kg de gramínea.','Secar en floración temprana para aprovechar al máximo el nitrógeno.']},
+  man:['Como cultivo de servicio, sembrala a fines de abril: el óptimo fue de 30 a 40 plantas/m².','Secada a fin de octubre dio 4.200–6.200 kg MS/ha con cerca de 2 % de N: más biomasa, más N.','Usa unos 300 mm, 100 más que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
  {id:'alfalfa-monarca',fam:'leg',nom:'Alfalfa Monarca',tipo:'Alfalfa grupo 8, latencia baja',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
   d:{dens:18,precio:7.8,lab:80,fert:120,quim:90,mant:80,rinde:15000,efic:65,conv:13},perfil:'alf8',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
-  man:['Suelos profundos y bien drenados.','Pastorear o cortar con 10 % de floración o rebrote basal de 3 a 5 cm.','Descansos de 35 a 42 días en primavera y verano.','Riesgo de empaste: ofrecer fibra antes de entrar y usar antiempastante.']},
+  man:['Sembrá 6 a 8 kg/ha: más no sirve, después del primer año el stand se estabiliza en 120–170 plantas/m².','No la entierres: hasta 1,5 cm en suelos franco-arcillosos y hasta 2,5 cm en franco-arenosos.','Usala con 10 % de floración; en otoño-invierno, cuando el rebrote de corona tenga 3 a 5 cm.','Pastoreo rotativo, nunca continuo, dejando 6 a 10 cm de remanente para que la pastura persista.']},
  {id:'alfalfa-victoria',fam:'leg',nom:'Alfalfa Victoria',tipo:'Alfalfa',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
   d:{dens:18,precio:7.48,lab:80,fert:120,quim:90,mant:80,rinde:14500,efic:65,conv:13},perfil:'alf7',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
-  man:['Suelos profundos y bien drenados.','Pastorear o cortar con 10 % de floración o rebrote basal de 3 a 5 cm.','Riesgo de empaste: ofrecer fibra antes de entrar.']},
+  man:['Sembrá 6 a 8 kg/ha: más no sirve, después del primer año el stand se estabiliza en 120–170 plantas/m².','No la entierres: hasta 1,5 cm en suelos franco-arcillosos y hasta 2,5 cm en franco-arenosos.','Usala con 10 % de floración; en otoño-invierno, cuando el rebrote de corona tenga 3 a 5 cm.','Pastoreo rotativo, nunca continuo, dejando 6 a 10 cm de remanente para que la pastura persista.']},
  {id:'alfalfa-aurora',fam:'leg',nom:'Alfalfa Aurora',tipo:'Alfalfa grupo 6, reposo intermedio',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.85,.7],
   d:{dens:18,precio:7.48,lab:80,fert:120,quim:90,mant:80,rinde:14000,efic:65,conv:13},perfil:'alf6',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv','todo']},
-  man:['Alta relación hoja y tallo: excelente calidad para heno y henolaje.','Ideal consociada con gramíneas.','Alta resistencia a enfermedades de corona y raíz.']},
+  man:['Sembrá 6 a 8 kg/ha: más no sirve, después del primer año el stand se estabiliza en 120–170 plantas/m².','No la entierres: hasta 1,5 cm en suelos franco-arcillosos y hasta 2,5 cm en franco-arenosos.','Usala con 10 % de floración; en otoño-invierno, cuando el rebrote de corona tenga 3 a 5 cm.','Pastoreo rotativo, nunca continuo, dejando 6 a 10 cm de remanente para que la pastura persista.']},
  {id:'trebol-blanco-zapican',fam:'leg',nom:'Trébol blanco Zapicán',tipo:'Trébol blanco estolonífero',img:'media/trebol.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
   d:{dens:3,precio:7.28,lab:50,fert:80,quim:40,mant:40,rinde:7000,efic:65,conv:13},perfil:'tb',s:[3,4,5],usa:R(3,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['todo']},
-  man:['En mezcla con festuca u ovillo, de 2 a 3 kg por hectárea.','Pastoreos frecuentes y no muy altos favorecen los estolones.','Riesgo de empaste: ofrecer fibra.']},
+  man:['En mezclas se usan de 0,3 a 1,5 kg/ha; puro, unos 2 kg/ha.','Semilla muy chica: su óptimo es 0,8 cm; a 2,5 cm el logro baja a 28 % y a 3,75 cm, casi a cero.','En siembra directa es la leguminosa más sensible a morir por desecación en marzo: mejor abril.','Apuntá a 30 % de trébol y 70 % de gramíneas en la pastura.']},
  {id:'trebol-rojo',fam:'leg',nom:'Trébol rojo',tipo:'Trébol de vida corta',img:'media/trebol.jpg',m:['forraje'],u:'kg',vida:[.7,1,.6],
   d:{dens:9,precio:6.32,lab:60,fert:90,quim:50,mant:40,rinde:9000,efic:65,conv:13},perfil:'tr',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Dos a tres años de alta producción: ideal en rotaciones cortas.','Excelente para heno y henolaje.','Riesgo de empaste: ofrecer fibra.']},
+  man:['Sembralo a 1,25–2,5 cm: con 3,75 cm la implantación cae del 56–62 % al 22 %.','Puro, de 12 a 20 kg/ha; en mezcla con gramíneas o cereal, menos de 10 kg/ha.','Planificalo como pradera corta: vive 2 a 3 años y su raíz poco profunda lo hace sensible a sequía.','Usalo con 25 % de floración o 25–30 cm, en rotativo y con gramínea: solo puede empastar.']},
  {id:'lotus-tenuis',fam:'leg',nom:'Lotus tenuis',tipo:'Leguminosa para bajos',img:'media/lotus.jpg',m:['forraje'],u:'kg',vida:[.3,.8,1,1,.9,.9],
   d:{dens:7,precio:8.48,lab:50,fert:60,quim:30,mant:20,rinde:6000,efic:60,conv:14},perfil:'lot',s:[3,4,5],usa:[1,2,3,4,11,12],t:{obj:['pasto'],amb:['bajo','salino'],ep:['pv']},
-  man:['Para bajos anegables y suelos salino-alcalinos de la Pampa Deprimida.','Implantación lenta: no pastorear el primer otoño.','No produce empaste.']},
+  man:['Es la leguminosa para bajos: tolera encharcamiento, salinidad y alcalinidad, y se resiembra sola.','Para promoverlo, limpiá el lote en junio–julio: nace a fines de agosto.','Al voleo se implantó con 2 kg/ha de semilla escarificada, inoculada y peleteada.','Pastoreos intensos con descanso, como la alfalfa: el pastoreo continuo no favorece su persistencia.']},
  {id:'lotus-corniculatus',fam:'leg',nom:'Lotus corniculatus',tipo:'Leguminosa perenne',img:'media/lotus.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,.9,.8],
   d:{dens:8,precio:7.64,lab:60,fert:80,quim:40,mant:30,rinde:7000,efic:62,conv:14},perfil:'lot',s:[3,4,8,9],usa:[1,2,3,4,10,11,12],t:{obj:['pasto'],amb:['loma','media'],ep:['pv']},
-  man:['Para lomas y medias lomas.','No produce empaste.','Dejar semillar o dar descansos largos para que persista.']}
+  man:['Sembrá entre el 15 de marzo y el 15 de abril, con 5 a 12 kg/ha.','En líneas, a no más de 2 cm: semilla muy chica. Al voleo, tapala con rastra de cadenas.','Inoculá y curá con un fungicida que no afecte al inoculante (a base de metalaxil).','Pastoreos poco intensos y cuidado en otoño: acumula pocas reservas. A favor: no produce meteorismo.']}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0];
