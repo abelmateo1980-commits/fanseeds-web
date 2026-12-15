@@ -752,7 +752,7 @@ const CAT=[
   ['Manejo',[['Densidad pura (plantas/m²)','220','220','200','200','80','70','80','150','100'],['Peso de mil semillas (g)','21','21','35','35','28','10','5','2,2','2'],['Densidad pura (kg/ha)','63','63','95','95','30','10','5','5','5'],['Consociado (plantas/m²)','110','110','100','100','40','35','40','75','50'],['Consociado (kg/ha)','31','31','48','48','15','5','3','2','1'],['Distanciamiento (cm)','15–23','15–23','15–23','15–23','15–23','15–23','15–23','15–23','15–23'],['Compatibilidad con otras especies','Alta','Alta','Alta','Alta','Alta','Alta','Alta','Alta','Alta']]]],
   nota:'E excelente · MB muy bueno · B bueno · M medio · P pobre. Tolerancia: más estrellas, más tolerante.'}
 ];
-const val=v=>/^\*+$/.test(v)?`<span class="est" title="${v.length} de 4">${'★'.repeat(v.length)}</span>`:/^(E|MB|B|M|P)$/.test(v)?`<span class="ap ap-${v}">${v}</span>`:v;
+const val=v=>/^\*+$/.test(v)?`<span class="est" title="${v.length} estrellas">${'★'.repeat(v.length)}</span>`:/^(E|MB|B|M|P)$/.test(v)?`<span class="ap ap-${v}">${v}</span>`:v;
 const tablaCat=(c,soloPid)=>{const ix=c.cols.map((x,i)=>i).filter(i=>!soloPid||c.cols[i][1]===soloPid);return `<div class="ft-scroll"><table class="ft"><thead><tr><th></th>${ix.map(i=>`<th>${c.cols[i][0]}</th>`).join('')}</tr></thead>${c.secs.map(([s,rows])=>`<tbody><tr class="ft-sec"><th colspan="${ix.length+1}">${s}</th></tr>${rows.map(r=>`<tr><th>${r[0]}</th>${ix.map(i=>`<td>${val(r[i+1])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table></div><p class="ft-nota">${c.nota}</p>`;};
 const fichaDe=p=>{const c=CAT.find(c=>c.cols.some(x=>x[1]===p.id));const amb=AMB.filter(a=>a[2].includes(p.id)).map(a=>a[0]);
  if(!c&&!amb.length)return '';
