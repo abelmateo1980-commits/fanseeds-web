@@ -344,6 +344,38 @@ html{scroll-padding-top:86px}
 #biblioteca{background:var(--trigo)}
 .ofi-galeria{display:block!important;max-width:920px;margin-inline:auto}
 .ofi-galeria .g1 img{height:auto;aspect-ratio:1600/1131;object-position:center}
+.mvv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:1000px){.mvv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mvv{grid-template-columns:minmax(0,1fr)}}
+.mvv article{background:#fff;border:1px solid var(--linea);border-top:4px solid #007046;border-radius:18px;padding:20px 22px}
+.mvv h3{font-size:20px;color:var(--titulo);margin-bottom:8px}
+.mvv p,.mvv li{color:var(--soft);font-size:15px}
+.mvv ul{margin:0;padding-left:18px}.mvv li::marker{color:#F8A828}
+.fichas{background:var(--bg)}
+.fichas-sub{font-size:20px;color:var(--titulo);margin:26px 0 12px}
+.fichas-amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.fichas-amb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fichas-amb{grid-template-columns:minmax(0,1fr)}}
+.fichas-amb article{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 18px;border-left:4px solid #F8B828}
+.fichas-amb h3{font-size:18px;color:#231F20}.fichas-amb small{display:block;color:#007046;font-weight:600;font-size:12.5px;margin:2px 0 6px}
+.fichas-amb p{color:var(--soft);font-size:14.5px}
+.fichas-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 14px}
+.fichas-tabs button{font:600 15px Outfit,system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:1px solid var(--linea);background:#fff;color:#231F20;cursor:pointer}
+.fichas-tabs button[aria-selected="true"]{background:#007046;border-color:#007046;color:#fff}
+.ft-scroll{overflow-x:auto;background:#fff;border:1px solid var(--linea);border-radius:16px}
+.ft{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.ft th,.ft td{padding:7px 12px;text-align:center;border-top:1px solid #EBEFF2;white-space:nowrap}
+.ft tbody th{text-align:left;font-weight:500;color:#50565c}
+.ft thead th{background:#007046;color:#fff;font:600 14px Outfit,system-ui,sans-serif;border:0;white-space:normal;vertical-align:bottom}
+.ft thead th:first-child{background:#fff}
+.ft .ft-sec th{background:#EBEFF2;color:#007046;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.ft td{color:#231F20}
+.est{color:#F8A828;letter-spacing:1px}
+.ap{display:inline-block;min-width:30px;border-radius:6px;font-weight:700;font-size:12.5px;padding:1px 6px}
+.ap-E{background:#007046;color:#fff}.ap-MB{background:#cfe6dc;color:#00502f}.ap-B{background:#EBEFF2;color:#231F20}.ap-M{background:#fdf0d2;color:#7a5200}.ap-P{background:#f3e4e4;color:#8a2b2b}
+.ft-nota{color:var(--soft);font-size:13px;margin-top:8px}
+.ft-amb{margin:6px 0 12px}
+#ficha .ft{min-width:0}
 </style>
 </head>
 <body>
@@ -396,6 +428,12 @@ html{scroll-padding-top:86px}
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="16" cy="14" r="3"/></svg><b>Planta en Chacabuco</b><span>Base y planta en el corazón de la región pampeana.</span></li>
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M9 23v-8M15 23V9M21 23v-5"/></svg><b>Decisiones con números</b><span>Costo de implantación, producción mes a mes y calendario de cada producto.</span></li>
   </ul>
+  <div class="mvv">
+    <article><h3>Nuestra mirada</h3><p>Desde 2016 trabajamos como semillero en nuevas alternativas para el sector agropecuario. Con una visión sustentable e integrada, ofrecemos más de 25 especies para dar soluciones a productores agrícolas y ganaderos.</p></article>
+    <article><h3>Misión</h3><p>Trabajar en el mercado de semillas buscando a diario la excelencia en genética, calidad y transferencia de conocimientos, apoyados en alianzas estratégicas con referentes del sector.</p></article>
+    <article><h3>Visión</h3><p>Ser una empresa líder en el mercado de semillas basada en la innovación tecnológica, con los más altos estándares de calidad, compromiso y responsabilidad social en cada proceso.</p></article>
+    <article><h3>Valores</h3><ul><li>Liderazgo de los equipos de trabajo</li><li>Responsabilidad</li><li>Integridad profesional</li><li>Ética</li><li>Cordialidad</li><li>Celeridad</li><li>Pasión por el trabajo</li></ul></article>
+  </div>
 </div></section>
 <section class="band" id="linea"><div class="wrap">
   <h2 class="sec" data-e="Productos">Nuestros productos</h2>
@@ -444,6 +482,7 @@ html{scroll-padding-top:86px}
       <div class="bloque" id="vida"></div>
       <div class="bloque" id="comp"></div>
       <div class="bloque"><h3>Manejo</h3><ul class="manejo" id="manejo"></ul></div>
+      <div class="bloque" id="ficha"></div>
     </div>
   </div>
   <p class="nota">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
@@ -461,6 +500,14 @@ html{scroll-padding-top:86px}
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
 
+<section class="band fichas" id="fichas"><div class="wrap">
+  <h2 class="sec" data-e="Catálogo 2024">Ficha técnica de la línea</h2>
+  <p class="lead">Las características de cada híbrido y variedad tal como figuran en el Catálogo FAN Seeds 2024: descripción, sanidad y manejo.</p>
+  <h3 class="fichas-sub">Forrajeras templadas: qué sembrar en cada ambiente</h3>
+  <div class="fichas-amb" id="fichas-amb"></div>
+  <div class="fichas-tabs" id="fichas-tabs" role="tablist" aria-label="Fichas por cultivo"></div>
+  <div id="fichas-tabla"></div>
+</div></section>
 <section class="band red" id="red"><div class="wrap">
   <h2 class="sec" data-e="Red comercial">Cerca de cada lote</h2>
   <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote con una red de distribuidores y agentes comerciales que conocen la zona, y con presencia en Uruguay, Paraguay y Brasil.</p>
@@ -561,7 +608,7 @@ const FAM=[
  {id:'maiz',nom:'Maíz',img:'media/maiz.jpg',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
  {id:'sorgos',nom:'Sorgo',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
  {id:'moha',nom:'Moha',img:'media/sorgos.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
- {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Triticale Barbor, centeno y vicia villosa: cubren el suelo, frenan malezas, guardan agua y aportan nitrógeno.'}
+ {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Centeno, triticale, avena strigosa, vicia villosa, melilotus, trébol encarnado, rábano y mostaza: cubren el suelo, frenan malezas, descompactan, guardan agua y aportan nitrógeno.'}
 ];
 const grupos=f=>f.sub||[{id:f.id,nom:''}];
 // Valores comunes de referencia (US$/ha salvo indicación)
@@ -621,14 +668,14 @@ const P=[
  {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:28,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
   man:['Hoja ancha, más palatable y de ciclo más largo; rinde más con buena humedad y fertilidad.','Exigí semilla pesada (más de 3,5 g las 1000) para descartar mezcla con raigrás diploide.','Sembrá de fin de febrero a mediados de marzo, 20 kg/ha a 1 cm o menos; nunca mezcles urea con la semilla.','Fertilizá con N a la siembra y en agosto; para silo, cortá antes del 10 de octubre.']},
- {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'FU15 y U16',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
+ {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'U16, FU15 y Calprose Soberana',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:90,precio:0.53,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Sembrá en febrero–marzo con 80–120 kg/ha; a inicios de marzo, primer pastoreo a los 40–45 días.','No la uses como acompañante de pasturas: compite aun a 10 kg/ha.','Entrá con 25–30 cm y planta bien anclada; sacá los animales a 8–10 cm (ley del puño).','En inviernos húmedos ojo con la hipomagnesemia, y monitoreá roya: puede quitar hasta 32 % del pasto.']},
  {id:'tricepiro',fam:'verdeos',nom:'Tricepiro',tipo:'Verdeo de invierno',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:100,precio:0.7,lab:55,fert:80,quim:25,rinde:7000,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más tardío de los verdeos: encaña tarde, macolla bien y rebrota excelente.','Va bien en campos difíciles: tolera salinidad moderada, frío y sequía.','Su punto débil es el pulgón verde: monitorealo seguido en el lote.','Densidad según fecha: 180 plantas/m² temprano, 200 intermedio y 250 tardío.']},
  {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
-  d:{dens:90,precio:.7,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
+  d:{dens:90,precio:.825,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Como cultivo de servicio dio 12.546 kg MS/ha al secado, el más alto de 5 especies en INTA Villegas.','Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
  {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:70,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
@@ -636,6 +683,21 @@ const P=[
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
   d:{dens:30,precio:1.96,lab:30,fert:0,quim:20,bio:5000,n:110,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Como cultivo de servicio, sembrala a fines de abril: el óptimo fue de 30 a 40 plantas/m².','Secada a fin de octubre dio 4.200–6.200 kg MS/ha con cerca de 2 % de N: más biomasa, más N.','Usa unos 300 mm, 100 más que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
+ {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'media/servicio.jpg',conf:1,m:['servicio'],u:'kg',
+  d:{dens:95,precio:.6,lab:30,fert:0,quim:15,bio:5500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  man:['Pura, 200 plantas/m² (unos 95 kg/ha); consociada, 100 plantas/m² con 48 kg/ha.','Excelente para controlar y ahogar malezas, con muy buena alelopatía.','Rinde de 4 a 7 t de materia seca por hectárea; ciclo intermedio y porte erecto.','Muy buena contra la erosión y para capturar nitrógeno; tolera sequía y anegamiento temporario.']},
+ {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'media/servicio.jpg',conf:1,m:['servicio'],u:'kg',
+  d:{dens:10,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  man:['Puro, 70 plantas/m² (unos 10 kg/ha); consociado, 35 plantas/m² con 5 kg/ha.','Su raíz descompacta el suelo: tiene el mejor puntaje del catálogo en descompactación.','Excelente para capturar nitrógeno y para controlar y ahogar malezas.','Muy buena sanidad, pero es más sensible a sequía, anegamiento y frío que los cereales.']},
+ {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'media/servicio.jpg',conf:1,m:['servicio'],u:'kg',
+  d:{dens:5,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  man:['Pura, 80 plantas/m² (unos 5 kg/ha); consociada, 40 plantas/m² con 3 kg/ha.','Ciclo corto: se seca antes y deja más tiempo para recargar agua en el perfil.','Excelente para ahogar malezas y muy buena contra la erosión.','Rinde de 3 a 5 t de materia seca por hectárea, con muy buena sanidad.']},
+ {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'media/vicia.jpg',conf:1,m:['servicio'],u:'kg',
+  d:{dens:5,precio:3,lab:30,fert:0,quim:15,bio:9000,n:150,ahorro:15},s:[3,4],usa:[9,10,11],t:{obj:['suelo','pasto'],amb:['media','bajo'],ep:['oi']},
+  man:['Puro, 150 plantas/m² (unos 5 kg/ha); consociado, 75 plantas/m² con 2 kg/ha.','Excelente fijador de nitrógeno y mejorador de suelo; rinde de 8 a 10 t de materia seca.','La mejor tolerancia a sequía del catálogo; va en bajos alcalinos con lotus tenuis y agropiro.','Muy buena aptitud para pastoreo y contra la erosión.']},
+ {id:'trebol-encarnado',fam:'serv',nom:'Trébol encarnado',tipo:'Leguminosa anual de cobertura',img:'media/trebol.jpg',conf:1,m:['servicio'],u:'kg',
+  d:{dens:5,precio:4,lab:30,fert:0,quim:15,bio:4000,n:90,ahorro:20},s:[3,4],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
+  man:['Puro, 100 plantas/m² (unos 5 kg/ha); consociado, 50 plantas/m² con 1 kg/ha.','Excelente fijador de nitrógeno y excelente para controlar malezas.','Rinde de 3 a 5 t de materia seca por hectárea; buena tolerancia a sequía.','Muy buena aptitud para pastoreo y buena plasticidad.']},
  {id:'alfalfa-monarca',fam:'leg',nom:'Alfalfa Monarca',tipo:'Alfalfa grupo 8, latencia baja',img:'media/leguminosas.jpg',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
   d:{dens:18,precio:7.8,lab:80,fert:120,quim:90,mant:80,rinde:15000,efic:65,conv:13},perfil:'alf8',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma'],ep:['pv','todo']},
   man:['Sembrá 6 a 8 kg/ha: más no sirve, después del primer año el stand se estabiliza en 120–170 plantas/m².','No la entierres: hasta 1,5 cm en suelos franco-arcillosos y hasta 2,5 cm en franco-arenosos.','Usala con 10 % de floración; en otoño-invierno, cuando el rebrote de corona tenga 3 a 5 cm.','Pastoreo rotativo, nunca continuo, dejando 6 a 10 cm de remanente para que la pastura persista.']},
@@ -663,6 +725,44 @@ const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0
 const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
+// fichas técnicas del Catálogo FAN Seeds 2024
+const AMB=[['Loma','pH 6 · Argiudol / Hapludol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','trebol-rojo','raigras-perenne','pasto-ovillo','festuca'],'Alfalfa, cebadilla, trébol rojo, raigrás perenne, pasto ovillo, phalaris y festuca'],['Media loma','pH 7 a 7,5 · Natralbol / Natracuol',['cebadilla','pasto-ovillo','raigras-perenne','trebol-rojo','festuca','trebol-blanco-zapican','lotus-corniculatus'],'Cebadilla, pasto ovillo, raigrás perenne, trébol rojo, festuca, trébol blanco y lotus corniculatus'],['Bajo alcalino','pH más de 7,8 · Natracualf',['lotus-tenuis','agropiro','melilotus'],'Lotus tenuis, agropiro y melilotus'],['Bajo dulce','pH 6,5 a 7,2 · Argialbol / Argiacuol',['festuca','trebol-blanco-zapican','lotus-corniculatus','lotus-tenuis'],'Festuca, trébol blanco, lotus corniculatus y lotus tenuis']];
+const CAT=[
+ {id:'sorgo',tit:'Sorgos',cols:[['FAN 470','fan-470'],['FAN 475 BMR','fan-475-bmr'],['FAN 4120 FS','fan-4120-fs'],['FAN 274 DP','fan-274-dp'],['FAN 173 AT SP*','fan-173'],['FAN 276 DP SP*','fan-276'],['FAN 379 S*','fan-379-s']],secs:[
+  ['Tipo',[['Tipo','Forrajero','Forrajero','Forrajero','Doble propósito','Granífero','Doble propósito','Silero'],['Tecnología','Convencional','Convencional','Convencional','Convencional','Shield PAS','Shield PAS','Convencional']]],
+  ['Descripción del híbrido',[['Nervadura central marrón','No','No','No','No','No','No','No'],['Baja lignina en tallo','No','Sí','No','No','No','No','No'],['Azúcar en tallo','No','No','No','No','No','No','Sí'],['Fotosensitivo','No','No','Sí','No','No','No','No'],['Taninos','Sí','No','Sí','Sí','Sí','Sí','Sí'],['Velocidad de rebrote','Muy alta','Alta','Alta','Baja','Baja','Baja','Baja'],['Tipo de panoja','Laxa','Semilaxa','Semilaxa','Compacta','Compacta','Compacta','Semilaxa'],['Color de grano','Marrón','Marrón','Marrón','Marrón claro','Marrón','Marrón','Marrón'],['Excersión (cm)','–','–','–','25','25','20','20'],['Altura de planta (cm)','320','300','330','180','160','190','280'],['Ciclo','Semitardío','Semitardío','Largo','Semitardío','Semitardío','Semitardío','Semitardío'],['Días a floración','70','75','120','74','72','75','80'],['Días a picado','–','–','–','125','–','135','135'],['Días a cosecha','–','–','–','155','150','160','–'],['Vuelco','***','***','***','****','***','***','***'],['Tolerancia a pájaros','***','***','***','****','****','****','****']]],
+  ['Comportamiento sanitario',[['Roya','***','***','***','***','***','***','***'],['Pulgón amarillo','**','*','***','****','Tolerante','Tolerante','**'],['Downy mildew','****','****','****','****','****','****','****'],['Virus MDMV','****','****','****','****','****','****','****'],['Antracnosis','***','***','***','****','***','***','***']]],
+  ['Manejo',[['Plantas a cosecha por ha','300.000–800.000','300.000–800.000','300.000–800.000','140.000–180.000','150.000–180.000','140.000–180.000','130.000–160.000'],['Distanciamiento (cm)','17,5–21','17,5–21','17,5–21','35–52','35–52','35–52','35–52'],['Densidad (kg/ha)','15–20','15–20','15–20','6–10','–','–','6–10']]]],
+  nota:'* Inscripción en trámite. Días a floración tomados en zona núcleo. Escala: ★ susceptible · ★★ medianamente susceptible · ★★★ tolerante · ★★★★ resistente.'},
+ {id:'maiz',tit:'Maíz',cols:[['FAN 6125 PLUS*','fan-6125-plus']],secs:[
+  ['Descripción',[['Eventos','Bt11 · Ga21 · Mir162'],['Cruzamiento','Simple'],['Ciclo','Intermedio'],['Madurez relativa','125'],['Días a floración','80'],['Tipo y color de grano','Semidentado · amarillo'],['Altura de planta (m)','2,50'],['Inserción de la espiga (cm)','110'],['Número de hileras','16/18'],['Peso de mil semillas (g)','310']]],
+  ['Comportamiento sanitario',[['Mal de Río IV','****'],['Roya','****'],['Enfermedades de espiga','****'],['Tizón','***']]],
+  ['Comportamiento agronómico',[['Green snap','****'],['Vuelco','***'],['Quebrado','****'],['Prolificidad','Media'],['Aptitud silera','Muy buena']]],
+  ['Manejo',[['Fecha de siembra','Temprana o tardía']]]],
+  nota:'* En trámite de inscripción. Escala: ★★★ tolerante · ★★★★ resistente.'},
+ {id:'avena',tit:'Avenas',cols:[['U16','avenas'],['FU15','avenas'],['Calprose Soberana','avenas']],secs:[
+  ['Descripción',[['Ciclo','Corto','Corto','Intermedio'],['Porte','Erecto','Erecto','Semierecto'],['Altura (m)','1,6','1,5','1,4'],['Macollaje','Alto','Alto','Alto']]],
+  ['Comportamiento sanitario',[['Roya amarilla','***','***','***'],['Roya anaranjada','****','****','****'],['Roya del tallo','***','***','***'],['Septoria de la hoja','***','***','***'],['Mancha amarilla','****','****','****'],['Fusarium de la espiga','***','***','***']]],
+  ['Manejo',[['Densidad pura (plantas/m²)','200','200','200'],['Peso de mil semillas (g)','37','37','34'],['Densidad (kg/ha)','101','101','93']]]],
+  nota:'Densidades para la región húmeda: en la semiárida, bajalas un 20 %. Escala: ★★★ tolerante · ★★★★ resistente.'},
+ {id:'serv',tit:'Cultivos de servicio',cols:[['Centeno Don Ewald INTA','centeno'],['Centeno Don Emilio INTA','centeno'],['Triticale Ona INTA','triticale'],['Avena strigosa','avena-strigosa'],['Vicia villosa Ascasubi INTA','vicia-villosa'],['Rábano CC779','rabano'],['Mostaza Delfina INTA','mostaza'],['Melilotus','melilotus'],['Trébol encarnado','trebol-encarnado']],secs:[
+  ['Descripción',[['Ciclo','Corto','Largo','Largo','Intermedio','Intermedio','Intermedio','Corto','Intermedio','Intermedio'],['Porte','Erecto','Erecto','Erecto','Erecto','Rastrero','Erecto','Erecto','Erecto','Erecto'],['Materia seca (t/ha)','4–6','4–6','3–6','4–7','4–6','–','3–5','8–10','3–5']]],
+  ['Aptitudes',[['Vuelco','E','E','MB','MB','B','MB','E','MB','MB'],['Fijador de N atmosférico','P','P','P','P','E','P','P','E','E'],['Capturador de N','E','E','MB','MB','MB','E','B','M','M'],['Mejorador de suelo','E','E','MB','B','MB','MB','MB','E','MB'],['Control de erosión','E','E','MB','MB','B','E','MB','MB','MB'],['Control de malezas','E','E','MB','E','B','E','MB','MB','E'],['Alelopatía','E','E','M','MB','B','E','MB','M','B'],['Ahogo de malezas','E','E','MB','E','MB','E','E','B','B'],['Aptitud para pastoreo','B','B','MB','B','B','B','P','MB','MB'],['Descompactación','P','P','P','P','P','E','P','B','B'],['Plasticidad','MB','MB','B','MB','B','B','B','MB','MB']]],
+  ['Tolerancia',[['Enfermedades','***','***','**','**','*****','*****','*****','*****','**'],['Sequía','****','****','***','***','***','**','***','*****','****'],['Anegamiento temporario','***','***','**','***','**','**','**','**','**'],['Frío','****','****','***','***','****','**','**','***','***']]],
+  ['Manejo',[['Densidad pura (plantas/m²)','220','220','200','200','80','70','80','150','100'],['Peso de mil semillas (g)','21','21','35','35','28','10','5','2,2','2'],['Densidad pura (kg/ha)','63','63','95','95','30','10','5','5','5'],['Consociado (plantas/m²)','110','110','100','100','40','35','40','75','50'],['Consociado (kg/ha)','31','31','48','48','15','5','3','2','1'],['Distanciamiento (cm)','15–23','15–23','15–23','15–23','15–23','15–23','15–23','15–23','15–23'],['Compatibilidad con otras especies','Alta','Alta','Alta','Alta','Alta','Alta','Alta','Alta','Alta']]]],
+  nota:'E excelente · MB muy bueno · B bueno · M medio · P pobre. Tolerancia: más estrellas, más tolerante.'}
+];
+const val=v=>/^\*+$/.test(v)?`<span class="est" title="${v.length} de 4">${'★'.repeat(v.length)}</span>`:/^(E|MB|B|M|P)$/.test(v)?`<span class="ap ap-${v}">${v}</span>`:v;
+const tablaCat=(c,soloPid)=>{const ix=c.cols.map((x,i)=>i).filter(i=>!soloPid||c.cols[i][1]===soloPid);return `<div class="ft-scroll"><table class="ft"><thead><tr><th></th>${ix.map(i=>`<th>${c.cols[i][0]}</th>`).join('')}</tr></thead>${c.secs.map(([s,rows])=>`<tbody><tr class="ft-sec"><th colspan="${ix.length+1}">${s}</th></tr>${rows.map(r=>`<tr><th>${r[0]}</th>${ix.map(i=>`<td>${val(r[i+1])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table></div><p class="ft-nota">${c.nota}</p>`;};
+const fichaDe=p=>{const c=CAT.find(c=>c.cols.some(x=>x[1]===p.id));const amb=AMB.filter(a=>a[2].includes(p.id)).map(a=>a[0]);
+ if(!c&&!amb.length)return '';
+ return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?tablaCat(c,p.id):'<p class="ft-nota">Del Catálogo FAN Seeds 2024.</p>'}`;};
+if($('fichas-tabs')){
+ $('fichas-amb').innerHTML=AMB.map(a=>`<article><h3>${a[0]}</h3><small>${a[1]}</small><p>${a[3]}</p></article>`).join('');
+ $('fichas-tabs').innerHTML=CAT.map((c,i)=>`<button type="button" data-t="${c.id}" aria-selected="${i?'false':'true'}">${c.tit}</button>`).join('');
+ const ver=id=>{$('fichas-tabla').innerHTML=tablaCat(CAT.find(c=>c.id===id));$('fichas-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));};
+ $('fichas-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(b.dataset.t);});ver(CAT[0].id);
+}
 
 // estado guardado en este dispositivo
 let S={sel:'alfalfa-monarca',fam:'leg',ha:50,ov:{},modo:{}};
@@ -796,6 +896,7 @@ function pintarRes(p,m,r){
  $('comp').innerHTML=fam.length>1?`<h3>Comparado con su familia</h3><p>Implantación por hectárea y el resultado de cada uno con los valores que cargaste.</p><div class="filas">${fam.map(({x,r})=>`<div class="fila"><span><a href="#${x.id}">${x.nom}</a></span><div class="pista"><i class="${x.id===p.id?'oro':''}" style="width:${r.impl/mi*100}%"></i></div><b>${usd(r.impl)} · ${r.claveTxt}</b></div>`).join('')}</div>`:'';
 
  $('manejo').innerHTML=p.man.map(t=>`<li>${t}</li>`).join('');
+ $('ficha').innerHTML=fichaDe(p);$('ficha').hidden=!$('ficha').innerHTML;
 
  // lectura de la portada
 if($('lectura'))$('lectura').innerHTML=`<small>Planificando ahora</small><b>${p.nom} · ${nf(ha)} ha</b><span class="num">${m==='grano'?usd(r.margen):m==='servicio'?usd(r.costoT,0):usd(r.costoKg,3)}</span> <span class="u">${m==='grano'?'de margen por ha':m==='servicio'?'por t de cobertura':'por kg de pasto'}</span>
