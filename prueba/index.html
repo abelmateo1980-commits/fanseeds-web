@@ -428,6 +428,16 @@ html{scroll-padding-top:86px}
 .sem-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding-block:40px}
 .sem-cta p{font:700 clamp(22px,2.2vw,28px)/1.25 Outfit,system-ui,sans-serif;max-width:40ch}
 @media(max-width:560px){.sem-cta .boton{flex:1 1 100%;justify-content:center}}
+.obj2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 22px 44px -30px rgba(11,61,38,.55)}
+.obj2 picture{display:block;min-height:100%}
+.obj2 img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
+.obj2-txt{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(28px,4.5vw,64px)}
+.obj2-txt h2{font:800 clamp(32px,3.6vw,48px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;color:#0b3d26;margin:0;text-wrap:balance}
+.obj2-txt>p:not(.eyebrow){font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#4a5250;max-width:46ch;margin:0}
+.obj2 .sem-todo{margin-top:4px}
+.objetivo .pilares{border-top:0;gap:18px}
+.objetivo .pilares li{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 30px -24px rgba(11,61,38,.5)}
+@media(max-width:820px){.obj2{grid-template-columns:minmax(0,1fr)}.obj2 img{min-height:0;aspect-ratio:16/9}}
 /* equipo: familias como tarjetas con foto */
 picture{display:contents}
 .fams{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:28px}
@@ -536,12 +546,14 @@ picture{display:contents}
 </div></section>
 
 <section class="band objetivo" id="objetivo"><div class="wrap">
-  <div class="obj-ed">
-    <div>
+  <div class="obj2">
+    <picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el aire" width="960" height="540" loading="lazy" decoding="async"></picture>
+    <div class="obj2-txt">
       <p class="eyebrow">Nuestro objetivo</p>
-      <p class="obj-frase">Que cada productor siembre la semilla justa para su lote y saque el máximo de cada hectárea, con genética probada y un equipo técnico que lo acompaña de la siembra al aprovechamiento.</p>
+      <h2>La semilla justa para cada lote</h2>
+      <p>Que cada productor saque el máximo de cada hectárea, con genética probada a campo y un equipo técnico que lo acompaña de la siembra al aprovechamiento.</p>
+      <a class="sem-todo" href="#red">Hablá con un asesor de tu zona →</a>
     </div>
-    <picture><source type="image/webp" srcset="media/trebol.webp"><img src="media/trebol.jpg" alt="Pastura de trébol en floración" width="1200" height="900" loading="lazy" decoding="async"></picture>
   </div>
   <ul class="pilares">
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 14c0-6 4-9 10-9 0 6-4 9-10 9zM16 18c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg><b>Genética seleccionada</b><span>Maíz, sorgos, pasturas y verdeos elegidos para cada ambiente, de la loma al bajo.</span></li>
