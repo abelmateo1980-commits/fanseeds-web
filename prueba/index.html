@@ -438,6 +438,61 @@ html{scroll-padding-top:86px}
 .objetivo .pilares{border-top:0;gap:18px}
 .objetivo .pilares li{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 30px -24px rgba(11,61,38,.5)}
 @media(max-width:820px){.obj2{grid-template-columns:minmax(0,1fr)}.obj2 img{min-height:0;aspect-ratio:16/9}}
+/* guía de siembra */
+.guia{background:#F3F6F2}
+.gu-pasos{list-style:none;margin:28px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.gu-pasos button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #cfd9d3;background:#fff;font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;color:#4a5250;cursor:pointer}
+.gu-pasos button span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6ece8;color:#0b3d26;font-weight:700}
+.gu-pasos button[aria-current]{background:#0b3d26;border-color:#0b3d26;color:#fff}.gu-pasos button[aria-current] span{background:var(--oro);color:#1b1400}
+.gu-pasos button:disabled{opacity:.5;cursor:not-allowed}
+.gu-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.gu-q{border:0;margin:0;padding:20px;background:#fff;border-radius:18px;box-shadow:0 12px 28px -24px rgba(11,61,38,.5);min-width:0}
+.gu-q legend{float:left;width:100%;font:700 19px/1.25 Outfit,system-ui,sans-serif;color:#0b3d26;margin-bottom:12px}
+.gu-ops{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.gu-ops label{position:relative;cursor:pointer}
+.gu-ops input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.gu-ops span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #cfd9d3;background:#fff;font-weight:600;font-size:15px;color:#231F20}
+.gu-ops input:checked+span{background:#007046;border-color:#007046;color:#fff}
+.gu-ops input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
+.gu-q select,.gu-q input[type=text]{clear:both;display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1.5px solid #cfd9d3;border-radius:12px;font:500 16px "Plus Jakarta Sans",system-ui,sans-serif;background:#fff;color:#231F20}
+.gu-q input[type=text]{margin-top:10px}
+.gu-ayuda{clear:both;color:#4a5250;font-size:14px;margin:0 0 10px}
+.gu-nav{grid-column:1/-1;display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.gu-form>.gu-ayuda{grid-column:1/-1;text-align:right}
+.boton:disabled{opacity:.45;cursor:not-allowed}
+.boton-sec{background:#fff;color:#0b3d26;box-shadow:inset 0 0 0 2px #0b3d26}
+a.boton-sec::after,.gu-edit .boton::after,.gu-nav .boton-sec::after{display:none}
+.gu-res{margin-top:22px;display:grid;gap:16px}
+.gu-lote{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:18px;padding:18px 20px}
+.gu-lote h3,.gu-diag h3,.gu-falta h3,.gu-tecnico h3{font:700 18px Outfit,system-ui,sans-serif;color:#0b3d26;margin:0 0 8px}
+.gu-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.gu-chips li{padding:5px 12px;border-radius:999px;background:#e6efe9;color:#0b3d26;font-size:14px;font-weight:600}
+.gu-edit{display:flex;gap:8px;flex-wrap:wrap}.gu-edit .boton{min-height:44px;font-size:15px}
+.gu-alerta{margin:0;padding:12px 14px;border-radius:12px;background:#fff6e0;color:#5a3d00;font-size:15px;border:1px solid #f3d27a}
+.gu-alerta.alto{background:#fdecea;color:#7a1712;border-color:#f1b0aa;font-weight:600}
+.gu-diag{background:#0b3d26;color:#fff;border-radius:18px;padding:18px 20px}.gu-diag h3{color:var(--oro)}
+.gu-diag ul,.gu-falta ul{margin:0;padding-left:20px}
+.gu-falta{background:#fff;border-radius:18px;padding:16px 20px;border:1px dashed #b9c8bf}.gu-falta p{margin:0;color:#4a5250}
+.gu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.gu-card{background:#fff;border-radius:20px;padding:20px;display:grid;gap:10px;box-shadow:0 18px 36px -28px rgba(11,61,38,.6);border-top:5px solid #007046}
+.gu-card small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#007046}
+.gu-card h3{font:700 22px/1.15 Outfit,system-ui,sans-serif;color:#0b3d26;margin:4px 0 0}
+.gu-card h4{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a5250;margin:6px 0 0}
+.gu-card ul{margin:0;padding-left:18px;font-size:15px}.gu-card li{margin-top:3px}
+.gu-card ul.lim li::marker{color:#c0392b}.gu-card ul.ver li::marker{color:#e09a00}
+.gu-aporta{margin:0;font-size:16px}
+.gu-prod{margin:4px 0 0;font-size:14px;color:#4a5250}
+.gu-acc{display:flex;gap:10px;flex-wrap:wrap}
+.gu-card details,.gu-fuera{font-size:14px;color:#4a5250}.gu-card summary,.gu-fuera summary{cursor:pointer;font-weight:700;color:#007046;min-height:32px}
+.gu-card details ul{padding-left:18px}
+.gu-fuera{background:#fff;border-radius:16px;padding:12px 18px}
+.gu-tecnico{background:#fff;border-radius:18px;padding:20px}.gu-tecnico p{margin:0 0 10px;color:#4a5250}
+.gu-tecnico textarea{width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;border:1px solid #cfd9d3;border-radius:12px;padding:12px;margin-bottom:12px;resize:vertical;background:#fafcfb;color:#231F20}
+.gu-pie{font-size:13px;color:#4a5250;margin:0}
+@media(max-width:960px){.gu-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.gu-form{grid-template-columns:minmax(0,1fr)}.gu-nav .boton{flex:1 1 auto;justify-content:center}.gu-pasos button{padding-right:12px;font-size:14px}}
+.gu-form[hidden],.gu-res[hidden]{display:none}
+@media(max-width:480px){.gu-pasos{flex-wrap:nowrap;gap:6px}.gu-pasos li{flex:1 1 0;min-width:0}.gu-pasos button{width:100%;justify-content:center;padding:6px 8px;font-size:13px;gap:6px}.gu-pasos button span{width:24px;height:24px;flex:none}}
 /* equipo: familias como tarjetas con foto */
 picture{display:contents}
 .fams{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:28px}
@@ -541,8 +596,8 @@ picture{display:contents}
 </div></section>
 
 <section class="sem-cta"><div class="wrap">
-  <p>¿No sabés qué sembrar? Contanos tu zona, fecha y objetivo, y armamos el plan con vos.</p>
-  <a class="boton" href="#planificador">Planificar mi lote</a>
+  <p>¿No sabés qué sembrar? Respondé unas preguntas y te mostramos qué alternativas evaluar en tu lote.</p>
+  <a class="boton" href="#guia">Usar la guía de siembra</a>
 </div></section>
 
 <section class="band objetivo" id="objetivo"><div class="wrap">
@@ -576,29 +631,13 @@ picture{display:contents}
   <div class="prods" id="prods"></div>
 </div></section>
 
-<section class="band asesor" id="asesor"><div class="wrap">
-  <h2 class="sec" data-e="Asesor de lote">Recomendación para tu lote</h2>
-  <p class="lead">Tres preguntas y te sugerimos con qué empezar. Después lo afinás con un técnico de FAN Seeds.</p>
-  <form class="preg" id="preg">
-    <fieldset><legend>¿Qué buscás?</legend>
-      <label><input type="radio" name="obj" value="pasto" checked> Pasto para carne o leche</label>
-      <label><input type="radio" name="obj" value="silo"> Reservas: silo o heno</label>
-      <label><input type="radio" name="obj" value="grano"> Cosechar grano</label>
-      <label><input type="radio" name="obj" value="suelo"> Cubrir y mejorar el suelo</label>
-    </fieldset>
-    <fieldset><legend>¿Cómo es el lote?</legend>
-      <label><input type="radio" name="amb" value="loma" checked> Loma agrícola</label>
-      <label><input type="radio" name="amb" value="media"> Media loma</label>
-      <label><input type="radio" name="amb" value="bajo"> Bajo dulce o anegable</label>
-      <label><input type="radio" name="amb" value="salino"> Bajo salino o alcalino</label>
-    </fieldset>
-    <fieldset><legend>¿Cuándo lo necesitás?</legend>
-      <label><input type="radio" name="ep" value="oi" checked> Otoño e invierno</label>
-      <label><input type="radio" name="ep" value="pv"> Primavera y verano</label>
-      <label><input type="radio" name="ep" value="todo"> Todo el año, varios años</label>
-    </fieldset>
-  </form>
-  <div class="recs" id="recs"></div>
+<section class="band guia" id="guia"><div class="wrap">
+  <span id="asesor"></span>
+  <h2 class="sec" data-e="Guía de siembra">Qué sembrar en tu lote</h2>
+  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar. Los números los trabajás después en el planificador.</p>
+  <ol class="gu-pasos" id="gu-pasos" aria-label="Pasos de la guía"></ol>
+  <form class="gu-form" id="gu-form" novalidate></form>
+  <div class="gu-res" id="gu-res" hidden></div>
 </div></section>
 
 <section class="band" id="planificador"><div class="wrap">
@@ -736,6 +775,7 @@ picture{display:contents}
   <span>© 2026 FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires</span>
 </div></footer>
 
+<script src="guia-reglas.js"></script>
 <script>
 {
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -982,19 +1022,124 @@ function elegir(id,ir){
  if(ir)$('planificador').scrollIntoView();
 }
 
-// asesor
-const ETQ={pasto:'pasto',silo:'reservas',grano:'grano',suelo:'cobertura',loma:'loma',media:'media loma',bajo:'bajo',salino:'bajo salino',oi:'otoño e invierno',pv:'primavera y verano',todo:'varios años'};
-function asesor(){
- const fd=new FormData($('preg')), o=fd.get('obj'), a=fd.get('amb'), ep=fd.get('ep');
- const lista=P.map(p=>{let s=0;if(p.t.obj.includes(o))s+=4;if(p.t.amb.includes(a))s+=2;if(p.t.ep.includes(ep))s+=1;return{p,s}})
-  .filter(x=>x.p.t.obj.includes(o)).sort((x,y)=>y.s-x.s).slice(0,3);
- $('recs').innerHTML=lista.length?lista.map(({p})=>{
-  const por=[o,a,ep].filter(k=>p.t.obj.includes(k)||p.t.amb.includes(k)||p.t.ep.includes(k)).map(k=>ETQ[k]).join(', ');
-  return `<div class="rec"><b>${p.nom}</b><span>${p.tipo}</span><span>Encaja por: ${por}.</span><button class="boton" type="button" data-p="${p.id}">Planificar</button></div>`}).join('')
-  :'<p>No tenemos una sugerencia para esa combinación: escribinos y lo vemos con un técnico.</p>';
+// guía de siembra y aprovechamiento (las reglas viven en guia-reglas.js)
+const GR=window.GUIA_REGLAS;
+const GQ=[
+ {k:'obj',paso:0,t:'¿Para qué querés el lote?',o:[['pastoreo','Pastoreo'],['silaje','Silaje'],['heno','Heno'],['grano','Cosecha de grano'],['cobertura','Cobertura o mejora del suelo']],sin:1},
+ {k:'epoca',paso:0,t:'¿En qué época necesitás el pasto?',si:c=>c.obj==='pastoreo',o:[['oi','Otoño e invierno'],['pv','Primavera y verano'],['todo','Todo el año'],['nose','No sé']]},
+ {k:'dur',paso:0,t:'¿Buscás un verdeo o una pastura de varios años?',si:c=>c.obj==='pastoreo',o:[['verdeo','Verdeo de una estación'],['perenne','Pastura de varios años'],['nose','No sé']]},
+ {k:'cultivo',paso:0,t:'¿Qué cultivo querés evaluar?',si:c=>c.obj==='silaje'||c.obj==='grano',o:[['maiz','Maíz'],['sorgo','Sorgo'],['comparar','Comparar los dos'],['nose','No sé']]},
+ {k:'servicio',paso:0,t:'¿Qué servicio priorizás?',si:c=>c.obj==='cobertura',o:[['suelo','Cubrir el suelo y frenar malezas'],['nitrogeno','Aportar nitrógeno'],['descompactar','Descompactar'],['nose','No sé']]},
+ {k:'sucesor',paso:0,t:'¿Qué cultivo viene después?',si:c=>c.obj==='cobertura',o:[['maiz','Maíz'],['sorgo','Sorgo'],['soja','Soja'],['otro','Otro'],['nose','No sé']]},
+ {k:'region',paso:1,t:'¿Dónde está el lote?',sel:[['','Elegí la región'],['nbsas','Norte de Buenos Aires'],['obsas','Oeste de Buenos Aires'],['salado','Cuenca del Salado'],['sebsas','Sudeste de Buenos Aires'],['sobsas','Sudoeste de Buenos Aires'],['sfe','Santa Fe'],['cba','Córdoba'],['lpampa','La Pampa'],['er','Entre Ríos'],['otra','Otra región'],['nose','No sé']],loc:1},
+ {k:'mes',paso:1,t:'¿En qué mes pensás sembrar?',sel:[['','Elegí el mes']].concat(MES.map((m,i)=>[String(i+1),['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][i]]),[['nose','No sé todavía']])},
+ {k:'amb',paso:1,t:'¿Cómo es el ambiente?',o:[['loma','Loma'],['media','Media loma'],['bajo','Bajo dulce'],['salino','Bajo salino o alcalino'],['nose','No sé']]},
+ {k:'drenaje',paso:1,t:'¿Se anega?',si:c=>c.amb!=='loma'||c.obj==='pastoreo',o:[['bueno','No, drena bien'],['aveces','A veces, en años lluviosos'],['seguido','Seguido o por semanas'],['nose','No sé']]},
+ {k:'sal',paso:1,t:'¿Tiene sales o manchas blancas?',si:c=>c.amb==='bajo'||c.amb==='nose',o:[['no','No'],['si','Sí'],['nose','No sé']]},
+ {k:'agua',paso:1,t:'¿Cómo viene el agua del perfil?',si:c=>['silaje','grano','cobertura'].includes(c.obj)||(c.obj==='pastoreo'&&c.epoca!=='oi'&&c.dur!=='perenne'),o:[['buena','Buena'],['limitada','Limitada o año seco'],['nose','No sé']]},
+ {k:'antecesor',paso:1,t:'¿Qué hubo antes en el lote?',si:c=>c.obj==='grano'||c.obj==='cobertura',o:[['maiz','Maíz'],['sorgo','Sorgo'],['soja','Soja'],['trigo','Trigo'],['pastura','Pastura'],['otro','Otro'],['nose','No sé']]},
+ {k:'estres',paso:1,t:'¿Hubo helada, sequía o granizo reciente?',ayuda:'Importa si el sorgo es para la hacienda.',si:c=>(c.obj==='pastoreo'&&c.epoca!=='oi'&&c.dur!=='perenne')||(c.obj==='silaje'&&c.cultivo!=='maiz'),o:[['no','No'],['si','Sí'],['nose','No sé']]}
+];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const GPASOS=['Objetivo','Tu lote','Alternativas'];
+const GAMB={loma:'Loma',media:'Media loma',bajo:'Bajo dulce',salino:'Bajo alcalino'};
+let GU={paso:0,r:{},loc:''};
+try{GU=Object.assign(GU,JSON.parse(localStorage.getItem('fs-guia-1')||'{}'))}catch(e){}
+const guGuardar=()=>{try{localStorage.setItem('fs-guia-1',JSON.stringify(GU))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const guVis=q=>!q.si||q.si(GU.r);
+const guEtq=(q,v)=>{const l=(q.o||q.sel).find(x=>x[0]===v);return l?l[1]:''};
+function guCtx(){const c={};GQ.forEach(q=>{if(guVis(q))c[q.k]=GU.r[q.k]||'nose'});return c}
+function guPintar(){
+ $('gu-pasos').innerHTML=GPASOS.map((n,i)=>`<li><button type="button" data-paso="${i}" ${i===GU.paso?'aria-current="step"':''} ${i>0&&!GU.r.obj?'disabled':''}><span>${i+1}</span>${n}</button></li>`).join('');
+ const res=GU.paso===2;$('gu-form').hidden=res;$('gu-res').hidden=!res;
+ if(res){guResultado();return}
+ const qs=GQ.filter(q=>q.paso===GU.paso&&guVis(q));
+ $('gu-form').innerHTML=qs.map(q=>{
+  const v=GU.r[q.k]||'';
+  const ctl=q.sel?`<select name="${q.k}" id="gq-${q.k}" aria-label="${esc(q.t)}">${q.sel.map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`+(q.loc?`<input type="text" id="gq-loc" placeholder="Localidad (opcional)" aria-label="Localidad" value="${esc(GU.loc||'')}" maxlength="60">`:'')
+   :`<div class="gu-ops">${q.o.map(([a,b])=>`<label><input type="radio" name="${q.k}" value="${a}" ${a===v?'checked':''}><span>${b}</span></label>`).join('')}</div>`;
+  return `<fieldset class="gu-q"><legend>${q.t}</legend>${q.ayuda?`<p class="gu-ayuda">${q.ayuda}</p>`:''}${ctl}</fieldset>`}).join('')
+  +`<div class="gu-nav">${GU.paso>0?'<button type="button" class="boton boton-sec" data-ir="-1">Volver</button>':''}<button type="button" class="boton" data-ir="1" ${!GU.r.obj?'disabled':''}>${GU.paso===1?'Ver alternativas':'Seguir'}</button></div>`
+  +(GU.paso===1?'<p class="gu-ayuda">Si no sabés algún dato, elegí «No sé»: lo vas a ver en «Falta confirmar».</p>':'');
 }
-$('preg').addEventListener('change',asesor);
-$('recs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)elegir(b.dataset.p,true)});
+$('gu-form').addEventListener('change',e=>{
+ const t=e.target;if(t.id==='gq-loc'){GU.loc=t.value.trim();guGuardar();return}
+ if(!t.name)return;GU.r[t.name]=t.value;guGuardar();
+ if(t.name==='obj'||t.name==='epoca'||t.name==='amb'||t.name==='cultivo')guPintar();
+});
+$('gu-form').addEventListener('input',e=>{if(e.target.id==='gq-loc'){GU.loc=e.target.value.trim();guGuardar()}});
+$('gu-form').addEventListener('click',e=>{const b=e.target.closest('button[data-ir]');if(!b)return;GU.paso=Math.max(0,Math.min(2,GU.paso+Number(b.dataset.ir)));guGuardar();guPintar();$('guia').scrollIntoView()});
+$('gu-pasos').addEventListener('click',e=>{const b=e.target.closest('button[data-paso]');if(!b||b.disabled)return;GU.paso=Number(b.dataset.paso);guGuardar();guPintar()});
+const guCoincide=(cu,c)=>Object.keys(cu).every(k=>cu[k].includes(String(c[k]===undefined?'—':c[k])));
+function guEvaluar(c){
+ const glob={alerta:[],diag:[],verif:[],reglas:[]};
+ const alts=GR.alternativas.filter(a=>a.obj.includes(c.obj)&&(c.obj!=='pastoreo'||((!a.epoca||a.epoca.includes(c.epoca))&&(!a.dur||a.dur.includes(c.dur))))&&(a.cultivo?a.cultivo.includes(c.cultivo):!(c.cultivo&&c.cultivo!=='nose')));
+ GR.reglas.filter(r=>r.alt==='*'&&guCoincide(r.cuando,c)).forEach(r=>{const f=r.efecto;if(f.alerta)glob.alerta.push({t:f.alerta,n:f.nivel});if(f.diagnostico)glob.diag.push(f.diagnostico);if(f.verificar)glob.verif.push(f.verificar);glob.reglas.push(r)});
+ const out=alts.map(a=>{
+  const x={a,s:a.base||0,por:[],lim:[],ver:[],ale:[],reg:[],fuera:null};
+  GR.reglas.filter(r=>(r.alt===a.id||(r.alt==='sorgoGanado'&&a.sorgoGanado))&&guCoincide(r.cuando,c)).forEach(r=>{
+   const f=r.efecto;x.reg.push(r);
+   if(f.excluir)x.fuera=r.texto;
+   if(f.sumar)x.s+=f.sumar;if(f.porque)x.por.push(f.porque);if(f.limita)x.lim.push(f.limita);if(f.verificar)x.ver.push(f.verificar);if(f.alerta)x.ale.push({t:f.alerta,n:f.nivel});
+  });
+  const prods=a.productos.filter(id=>byId[id]&&CAT.some(k=>k.cols.some(z=>z[1]===id)));x.prods=prods;
+  const amb=GAMB[c.amb];
+  if(amb&&prods.length){const ok=AMB.find(z=>z[0]===amb);if(ok&&prods.some(id=>ok[2].includes(id))){x.s+=1;x.por.push(`El catálogo FAN la ubica en ${amb.toLowerCase()}.`)}}
+  const vent=[...new Set((prods.length?prods:[a.planificador]).filter(id=>byId[id]).flatMap(id=>byId[id].s||[]))].sort((p,q)=>p-q);
+  if(c.mes&&c.mes!=='nose'&&vent.length){const m=Number(c.mes);
+   if(vent.includes(m))x.por.push(`Se siembra en ${MESL[m-1]} según el calendario FAN.`);
+   else{x.s-=2;x.lim.push(`El mes elegido queda fuera de la época de siembra del calendario FAN (${vent.map(v=>MESL[v-1]).join(', ')}).`)}}
+  if(c.mes==='nose'&&vent.length)x.ver.push(`Época de siembra según el calendario FAN: ${vent.map(v=>MESL[v-1]).join(', ')}.`);
+  return x});
+ const vivas=out.filter(x=>!x.fuera).sort((p,q)=>q.s-p.s);
+ return {top:vivas.slice(0,3),fuera:out.filter(x=>x.fuera),glob};
+}
+const guFuente=id=>{const f=GR.fuentes[id];return f?`${f.titulo}. ${f.autor}, ${f.anio}. ${f.region}.${f.verificado?'':' <em>Cita a verificar.</em>'}`:id};
+function guResumenTxt(c,ev){
+ const l=['Consulta desde la Guía de siembra de FAN Seeds',''];
+ GQ.forEach(q=>{if(q.k in c){const v=c[q.k];l.push(`${q.t.replace(/[¿?]/g,'')}: ${v==='nose'?'No sé':guEtq(q,v)}`)}});
+ if(GU.loc)l.push(`Localidad: ${GU.loc}`);
+ l.push('','Alternativas que mostró la guía:');ev.top.forEach((x,i)=>l.push(`${i+1}. ${x.a.nombre}`));
+ const f=guFaltan(c);if(f.length)l.push('','Falta confirmar: '+f.join('; '));
+ if(ev.glob.diag.length)l.push('','Para el diagnóstico: '+ev.glob.diag.join(' '));
+ return l.join('\n');
+}
+const guFaltan=c=>GQ.filter(q=>q.k in c&&c[q.k]==='nose').map(q=>q.t.replace(/[¿?]/g,'').toLowerCase());
+function guResultado(){
+ const c=guCtx(),ev=guEvaluar(c),falt=guFaltan(c);
+ const chips=GQ.filter(q=>q.k in c&&c[q.k]!=='nose').map(q=>`<li>${q.k==='sal'?'Sales: ':q.k==='estres'?'Helada o estrés: ':q.k==='drenaje'?'Anegamiento: ':q.k==='agua'?'Agua: ':''}${esc(guEtq(q,c[q.k]))}</li>`).join('')+(GU.loc?`<li>${esc(GU.loc)}</li>`:'');
+ const card=(x,i)=>{const a=x.a,al=x.ale.sort((p,q)=>(q.n==='alto')-(p.n==='alto'));
+  const prod=x.prods.length?`<p class="gu-prod"><b>Con ficha FAN:</b> ${[...new Set(x.prods.map(id=>byId[id].nom))].join(' · ')}</p>`:`<p class="gu-prod">Sin ficha FAN vigente: se muestra la especie.</p>`;
+  const plan=x.prods[0]||a.planificador;
+  return `<article class="gu-card"><header><small>${i+1} · ${a.grupo}</small><h3>${a.nombre}</h3></header>
+  ${al.map(z=>`<p class="gu-alerta ${z.n==='alto'?'alto':''}" role="note">${z.t}</p>`).join('')}
+  <p class="gu-aporta">${a.aporta}</p>
+  ${x.por.length?`<h4>Por qué encaja</h4><ul>${x.por.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+  ${x.lim.length?`<h4>Qué la puede limitar</h4><ul class="lim">${x.lim.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+  ${x.ver.length?`<h4>Verificá antes de sembrar</h4><ul class="ver">${x.ver.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+  ${prod}
+  <div class="gu-acc">${plan&&byId[plan]?`<button type="button" class="boton" data-plan="${plan}">Abrir en el planificador</button>`:''}</div>
+  <details><summary>Fuentes y reglas</summary><ul>${[a.fuente,...x.reg.map(r=>r.fuente)].filter((v,j,s)=>s.indexOf(v)===j).map(f=>`<li>${guFuente(f)}</li>`).join('')}</ul><p>Reglas aplicadas: ${x.reg.map(r=>r.id).join(', ')||'—'} · revisión ${GR.revisado}</p></details></article>`};
+ const txt=guResumenTxt(c,ev);
+ $('gu-res').innerHTML=`<div class="gu-lote"><div><h3>Tu lote</h3><ul class="gu-chips">${chips||'<li>Sin datos</li>'}</ul></div><div class="gu-edit"><button type="button" class="boton boton-sec" data-paso="0">Editar objetivo</button><button type="button" class="boton boton-sec" data-paso="1">Editar lote</button></div></div>
+ ${ev.glob.alerta.map(z=>`<p class="gu-alerta ${z.n==='alto'?'alto':''}" role="note">${z.t}</p>`).join('')}
+ ${ev.glob.diag.length?`<div class="gu-diag"><h3>Antes de elegir, el técnico necesita</h3><ul>${ev.glob.diag.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+ ${falt.length?`<div class="gu-falta"><h3>Falta confirmar</h3><p>${falt.map(t=>t.charAt(0).toUpperCase()+t.slice(1)).join(' · ')}</p></div>`:''}
+ <div class="gu-cards">${ev.top.length?ev.top.map(card).join(''):'<p>No encontramos una alternativa para esta combinación: consultalo con un técnico.</p>'}</div>
+ ${ev.fuera.length?`<details class="gu-fuera"><summary>Opciones descartadas para este lote (${ev.fuera.length})</summary><ul>${ev.fuera.map(x=>`<li><b>${x.a.nombre}:</b> ${x.fuera}</li>`).join('')}</ul></details>`:''}
+ ${ev.glob.verif.length?`<div class="gu-falta"><h3>Para cualquier alternativa</h3><ul>${ev.glob.verif.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+ <div class="gu-tecnico"><h3>Consultar a un técnico</h3><p>Este resumen ya tiene los datos de tu lote. Copialo o mandalo por correo a FAN Seeds.</p>
+ <textarea id="gu-txt" readonly rows="8" aria-label="Resumen del lote">${esc(txt)}</textarea>
+ <div class="gu-acc"><button type="button" class="boton" id="gu-copiar">Copiar resumen</button><a class="boton boton-sec" href="mailto:info@fanseeds.com?subject=${encodeURIComponent('Consulta desde la Guía de siembra')}&body=${encodeURIComponent(txt)}">Enviar por correo</a></div></div>
+ <p class="gu-pie">Orientación general: no reemplaza el diagnóstico del lote. Reglas en revisión agronómica (${GR.version}).</p>`;
+}
+$('gu-res').addEventListener('click',async e=>{
+ const p=e.target.closest('button[data-plan]');if(p){elegir(p.dataset.plan,true);return}
+ const s=e.target.closest('button[data-paso]');if(s){GU.paso=Number(s.dataset.paso);guGuardar();guPintar();$('guia').scrollIntoView();return}
+ if(e.target.id==='gu-copiar'){const b=e.target;try{await navigator.clipboard.writeText($('gu-txt').value);b.textContent='Copiado'}catch(er){$('gu-txt').select();b.textContent='Seleccionado: copialo'}setTimeout(()=>b.textContent='Copiar resumen',1800)}
+});
+guPintar();
 
 // planificador
 function campos(p,m){
@@ -1111,7 +1256,7 @@ const barra=$('barra');addEventListener('scroll',()=>barra.classList.toggle('sol
 const vid=$('vid');if(vid&&matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
 
 {const top=$('barra'),mb=$('menu-btn');const cerrar=()=>{top.classList.remove('abierto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir el menú')};mb.addEventListener('click',()=>{const a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a);mb.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')});$('menu').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('abierto')){cerrar();mb.focus()}});}
-pintarFams();pintarPlan();asesor();
+pintarFams();pintarPlan();
 if(byId[decodeURIComponent(location.hash.slice(1))])ruta();
 }
 </script>
