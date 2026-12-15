@@ -424,6 +424,9 @@ picture{display:contents}
 .hj-card dt{font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#231F20}
 .hj-card dd{margin:0;text-align:right;text-transform:uppercase;color:#3c4246;font-weight:600}
 .hj-nota{column-span:all;background:#ebeef0;border-radius:4px;padding:10px 14px;font-size:12.5px;color:#50565c;line-height:1.5}
+/* logo sin deformar aunque la barra se apriete */
+.top a[href="#inicio"]{flex:none}
+.top a[href="#inicio"] img{width:auto;max-width:none;object-fit:contain}
 </style>
 </head>
 <body>
@@ -432,8 +435,6 @@ picture{display:contents}
   <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-color.png" alt="FAN Seeds" width="591" height="160"></a>
   <nav aria-label="Secciones" id="menu">
     <a href="#linea" class="corto">Productos</a>
-    <a href="#asesor" class="opc opc2">Asesor de lote</a>
-    <a href="#planificador">Planificador</a>
     <a href="#calendario" class="opc opc2">Calendario</a>
     <a href="#fichas" class="opc opc2">Fichas técnicas</a>
     <a href="#red" class="opc">Red comercial</a>
