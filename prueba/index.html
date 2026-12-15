@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="media/portada-movil-720.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/portada-1600.webp" media="(min-width: 761px)" fetchpriority="high">
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0b1214);--ink:light-dark(#231F20,#eef1f3);--soft:light-dark(#50565c,#aab4bb);--verde:#007046;--hondo:#2A5059;--oro:#FDBA2D;--oro-g:linear-gradient(90deg,#F8C828,#F8A828);--negro:#231F20;--panel:light-dark(#EBEFF2,#16252a);--linea:light-dark(#D9DDE0,#2c3d44);--link:light-dark(#007046,#7fd3a6);--titulo:light-dark(#007046,#7fd3a6);--neg:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -296,14 +298,14 @@ footer{background:#000}
 .obj-ed img,.famcab img,.ofi-galeria figure{background:#fff;padding:8px;border:1px solid var(--linea);border-radius:20px;box-shadow:0 1px 2px rgba(35,31,32,.05),0 10px 26px -16px rgba(35,31,32,.28)}
 .obj-ed img,.famcab img{border-radius:20px;object-fit:cover}
 .ofi-galeria img{border-radius:13px}
-.obj-ed>img,.famcab>img{max-width:520px;justify-self:end}
+.obj-ed>img,.famcab img{max-width:520px;justify-self:end}
 .marco-det{position:relative}
 .obj-ed,.famcab{position:relative}
 .ofi-galeria figure{position:relative;overflow:visible}
 .ofi-galeria figure::after,.obj-ed::after{content:"";position:absolute;width:38px;height:38px;border-top:3px solid #F8B828;border-right:3px solid #F8B828;border-top-right-radius:14px;pointer-events:none}
 .ofi-galeria figure::after{top:-7px;right:-7px}
 .obj-ed::after{top:-7px;right:-7px}
-@media(max-width:820px){.obj-ed::after{display:none}.obj-ed>img,.famcab>img{max-width:none;justify-self:stretch}}
+@media(max-width:820px){.obj-ed::after{display:none}.obj-ed>img,.famcab img{max-width:none;justify-self:stretch}}
 .ofi-galeria{max-width:1040px;margin-inline:auto;grid-template-rows:repeat(3,clamp(120px,11vw,160px))!important;gap:18px}
 .famcab img{aspect-ratio:16/9}
 .prod{padding:0}
@@ -391,6 +393,18 @@ html{scroll-padding-top:86px}
  .top nav a.pill{justify-content:center;margin-top:12px;border-radius:999px;border-bottom:0}
 }
 @media(max-width:480px){.paises{display:none}.hero .acciones .boton{flex:1 1 100%;justify-content:center}}
+/* equipo: familias como tarjetas con foto */
+picture{display:contents}
+.fams{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:28px}
+@media(max-width:760px){.fams{grid-auto-columns:62%}}
+.fams button{display:grid;grid-template-rows:auto auto auto;align-content:start;text-align:left;gap:2px;padding:8px 8px 14px;min-height:0;border-radius:18px;border:1px solid var(--linea);background:#fff;color:#231F20;box-shadow:0 10px 24px -18px rgba(35,31,32,.35);scroll-snap-align:start;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.fams button:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(35,31,32,.45)}
+.fams button img{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.fams button b{font:700 18px/1.15 Outfit,system-ui,sans-serif;padding:0 6px}
+.fams button small{color:#50565c;font-size:13.5px;font-weight:600;padding:0 6px}
+.fams button[aria-pressed=true]{background:#fff;color:#231F20;border-color:#007046;box-shadow:0 0 0 2px #007046,0 16px 30px -18px rgba(0,112,70,.5)}
+.fams button[aria-pressed=true] b{color:#007046}
+.prod img{width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -418,10 +432,11 @@ html{scroll-padding-top:86px}
 
 <section class="hero" id="inicio">
   <div class="fondo">
-    <video id="vid" autoplay muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-hidden="true">
+    <video id="vid" autoplay muted loop playsinline preload="metadata" poster="media/portada-1600.webp" aria-hidden="true">
       <source src="media/hero2-movil.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="media/hero2.mp4" type="video/mp4">
     </video>
+    <script>if(matchMedia('(max-width: 760px)').matches)document.getElementById('vid').poster='media/portada-movil-720.webp'</script>
   </div>
   <div class="wrap band">
     <div>
@@ -438,7 +453,7 @@ html{scroll-padding-top:86px}
       <p class="eyebrow">Nuestro objetivo</p>
       <p class="obj-frase">Que cada productor siembre la semilla justa para su lote y saque el máximo de cada hectárea, con genética probada y un equipo técnico que lo acompaña de la siembra al aprovechamiento.</p>
     </div>
-    <img src="media/trebol.jpg" alt="Pastura de trébol en floración" loading="lazy">
+    <picture><source type="image/webp" srcset="media/trebol.webp"><img src="media/trebol.jpg" alt="Pastura de trébol en floración" width="1200" height="900" loading="lazy" decoding="async"></picture>
   </div>
   <ul class="pilares">
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 14c0-6 4-9 10-9 0 6-4 9-10 9zM16 18c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg><b>Genética seleccionada</b><span>Maíz, sorgos, pasturas y verdeos elegidos para cada ambiente, de la loma al bajo.</span></li>
@@ -507,7 +522,7 @@ html{scroll-padding-top:86px}
 </div></section>
 
 <section class="franja">
-  <img src="media/franja.jpg" alt="Lote de pasturas visto desde el aire" loading="lazy">
+  <picture><source type="image/webp" srcset="media/franja.webp"><img src="media/franja.jpg" alt="Parcelas de ensayo de FAN Seeds vistas desde el aire" width="2000" height="1125" loading="lazy" decoding="async"></picture>
   <div class="wrap band"><p>Genética propia, producida y probada en Chacabuco.</p></div>
 </section>
 
@@ -548,7 +563,7 @@ html{scroll-padding-top:86px}
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
   <p class="lead">Los ensayos a campo, los números de cada lote y, siempre, un mate.</p>
   <div class="ofi-galeria">
-    <figure class="g1"><img src="media/oficina-mate.jpg" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></figure>
+    <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></picture></figure>
   </div>
   <p class="ofi-nota">Imagen del manual de marca de FAN Seeds.</p>
 </div></section>
@@ -605,7 +620,7 @@ html{scroll-padding-top:86px}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <img src="img/logo-blanco.png" alt="FAN Seeds">
+  <img src="img/logo-blanco.png" alt="FAN Seeds" width="900" height="247" loading="lazy">
   <span>© 2026 FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires</span>
 </div></footer>
 
@@ -622,11 +637,11 @@ const PERFIL={
  serv:[0,0,0,5,8,8,10,22,30,17,0,0], moha:[35,40,20,0,0,0,0,0,0,0,0,5], picaFeb:[0,100,0,0,0,0,0,0,0,0,0,0], picaMar:[0,0,100,0,0,0,0,0,0,0,0,0]
 };
 const FAM=[
- {id:'templ',nom:'Forrajeras templadas',img:'media/leguminosas.jpg',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
- {id:'maiz',nom:'Maíz',img:'media/maiz.jpg',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
- {id:'sorgos',nom:'Sorgo',img:'media/sorgos.jpg',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
+ {id:'templ',nom:'Forrajeras templadas',img:'media/fam-templadas',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
+ {id:'maiz',nom:'Maíz',img:'media/fam-maiz',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
+ {id:'sorgos',nom:'Sorgo',img:'media/fam-sorgos',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
  {id:'moha',nom:'Moha',img:'media/sorgos.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
- {id:'serv',nom:'Cultivos de servicio',img:'media/servicio.jpg',txt:'Centeno, triticale, avena strigosa, vicia villosa, melilotus, trébol encarnado, rábano y mostaza: cubren el suelo, frenan malezas, descompactan, guardan agua y aportan nitrógeno.'}
+ {id:'serv',nom:'Cultivos de servicio',img:'media/fam-servicio',txt:'Centeno, triticale, avena strigosa, vicia villosa, melilotus, trébol encarnado, rábano y mostaza: cubren el suelo, frenan malezas, descompactan, guardan agua y aportan nitrógeno.'}
 ];
 const grupos=f=>f.sub||[{id:f.id,nom:''}];
 // Valores comunes de referencia (US$/ha salvo indicación)
@@ -743,6 +758,7 @@ const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0
 const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
+const pic=(src,alt,w,h,sizes='(max-width: 760px) 92vw, 520px',lazy=true)=>{const at=`alt="${alt}" width="${w}" height="${h}"${lazy?' loading="lazy" decoding="async"':''}`;if(!/\.(jpe?g|png)$/.test(src)){const ss=t=>[480,960,1440].map(x=>`${src}-${x}.${t} ${x}w`).join(', ');return `<picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}"><img src="${src}-960.jpg" ${at}></picture>`}return /\.jpe?g$/.test(src)?`<picture><source type="image/webp" srcset="${src.replace(/\.jpe?g$/,'.webp')}"><img src="${src}" ${at}></picture>`:`<img src="${src}" ${at}>`};
 // fichas técnicas del Catálogo FAN Seeds 2024
 const AMB=[['Loma','pH 6 · Argiudol / Hapludol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','trebol-rojo','raigras-perenne','pasto-ovillo','festuca'],'Alfalfa, cebadilla, trébol rojo, raigrás perenne, pasto ovillo, phalaris y festuca'],['Media loma','pH 7 a 7,5 · Natralbol / Natracuol',['cebadilla','pasto-ovillo','raigras-perenne','trebol-rojo','festuca','trebol-blanco-zapican','lotus-corniculatus'],'Cebadilla, pasto ovillo, raigrás perenne, trébol rojo, festuca, trébol blanco y lotus corniculatus'],['Bajo alcalino','pH más de 7,8 · Natracualf',['lotus-tenuis','agropiro','melilotus'],'Lotus tenuis, agropiro y melilotus'],['Bajo dulce','pH 6,5 a 7,2 · Argialbol / Argiacuol',['festuca','trebol-blanco-zapican','lotus-corniculatus','lotus-tenuis'],'Festuca, trébol blanco, lotus corniculatus y lotus tenuis']];
 const CAT=[
@@ -820,10 +836,10 @@ function calc(p,m){
 // familias y productos
 function pintarFams(){
  if(!FAM.some(f=>f.id===S.fam))S.fam=famOf(S.fam).id;
- $('fams').innerHTML=FAM.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${f.nom}</button>`).join('');
+ $('fams').innerHTML=FAM.map(f=>{const k=P.filter(p=>famOf(p.fam).id===f.id).length;return `<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${pic(f.img,'',480,320,'(max-width: 760px) 60vw, 240px')}<b>${f.nom}</b><small>${k} ${k===1?'producto':'productos'}</small></button>`}).join('');
  const f=famOf(S.fam);
- $('famcab').innerHTML=`<img src="${f.img}" alt="${f.nom}"><div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
- const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}"><img src="${p.img}" alt="" loading="lazy"><div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ $('famcab').innerHTML=`${pic(f.img,f.nom,960,640)}<div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
+ const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${pic(p.img,'',400,300,'160px')}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
  $('prods').innerHTML=grupos(f).map(g=>(g.nom?`<h4 class="subt">${g.nom}</h4>`:'')+tarj(P.filter(p=>p.fam===g.id))).join('');
 }
 $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f;guardar();pintarFams()});
