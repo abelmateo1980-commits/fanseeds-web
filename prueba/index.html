@@ -369,7 +369,6 @@ html{scroll-padding-top:86px}
         <a class="boton" href="#planificador">Planificar mi lote</a>
       </div>
     </div>
-    <aside class="lectura" aria-live="polite" id="lectura"></aside>
   </div>
 </section>
 
@@ -766,7 +765,7 @@ function pintarRes(p,m,r){
  $('manejo').innerHTML=p.man.map(t=>`<li>${t}</li>`).join('');
 
  // lectura de la portada
- $('lectura').innerHTML=`<small>Planificando ahora</small><b>${p.nom} · ${nf(ha)} ha</b><span class="num">${m==='grano'?usd(r.margen):m==='servicio'?usd(r.costoT,0):usd(r.costoKg,3)}</span> <span class="u">${m==='grano'?'de margen por ha':m==='servicio'?'por t de cobertura':'por kg de pasto'}</span>
+if($('lectura'))$('lectura').innerHTML=`<small>Planificando ahora</small><b>${p.nom} · ${nf(ha)} ha</b><span class="num">${m==='grano'?usd(r.margen):m==='servicio'?usd(r.costoT,0):usd(r.costoKg,3)}</span> <span class="u">${m==='grano'?'de margen por ha':m==='servicio'?'por t de cobertura':'por kg de pasto'}</span>
   <div class="lf"><span>Implantación</span><b>${usd(r.impl)} /ha</b></div><div class="lf"><span>Siembra</span><b>${p.s.map(x=>MES[x-1]).join(', ')}</b></div>`;
 }
 $('datos').addEventListener('input',e=>{
