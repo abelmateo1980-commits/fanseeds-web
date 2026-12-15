@@ -405,6 +405,25 @@ picture{display:contents}
 .fams button[aria-pressed=true]{background:#fff;color:#231F20;border-color:#007046;box-shadow:0 0 0 2px #007046,0 16px 30px -18px rgba(0,112,70,.5)}
 .fams button[aria-pressed=true] b{color:#007046}
 .prod img{width:100%;height:auto}
+/* ficha con el formato de las fichas técnicas impresas */
+.hoja{border-radius:18px;overflow:hidden;border:1px solid var(--linea);background:#fff;color:#231F20;box-shadow:0 14px 30px -22px rgba(35,31,32,.45);margin-top:10px}
+.hj-cab{position:relative;background:linear-gradient(120deg,#0b3d26,#007046 70%);color:#fff;padding:20px 22px 18px;border-bottom:5px solid #FDBA2D}
+.hj-cab small{display:block;font:800 15px/1 Outfit,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FDBA2D}
+.hj-cab h4{font:800 clamp(28px,3.4vw,38px)/1.05 Outfit,system-ui,sans-serif;margin:6px 0 10px;color:#fff;letter-spacing:-.01em}
+.hj-cab p{margin:0;font:700 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#e6f2ec}
+.hj-cab p b{color:#FDBA2D;font-weight:800}
+.hj-cuerpo{columns:2;column-gap:14px;padding:16px}
+.hj-card{break-inside:avoid;margin-bottom:14px}
+@media(max-width:600px){.hj-cuerpo{columns:1}}
+.hj-card{border-radius:4px;overflow:hidden;background:#f1f4f2}
+.hj-card h5{margin:0;padding:9px 14px;font:800 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:#0b6a3f}
+.hj-c1 h5{background:#6a9a3c}
+.hj-c2 h5{background:#FDBA2D;color:#231F20}
+.hj-card dl{margin:0;padding:0 14px 6px}
+.hj-card dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #c9d8cf;font-size:13.5px}
+.hj-card dt{font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#231F20}
+.hj-card dd{margin:0;text-align:right;text-transform:uppercase;color:#3c4246;font-weight:600}
+.hj-nota{column-span:all;background:#ebeef0;border-radius:4px;padding:10px 14px;font-size:12.5px;color:#50565c;line-height:1.5}
 </style>
 </head>
 <body>
@@ -788,9 +807,13 @@ const CAT=[
 ];
 const val=v=>/^\*+$/.test(v)?`<span class="est" title="${v.length} estrellas">${'★'.repeat(v.length)}</span>`:/^(E|MB|B|M|P)$/.test(v)?`<span class="ap ap-${v}">${v}</span>`:v;
 const tablaCat=(c,soloPid)=>{const ix=c.cols.map((x,i)=>i).filter(i=>!soloPid||c.cols[i][1]===soloPid);return `<div class="ft-scroll"><table class="ft"><thead><tr><th></th>${ix.map(i=>`<th>${c.cols[i][0]}</th>`).join('')}</tr></thead>${c.secs.map(([s,rows])=>`<tbody><tr class="ft-sec"><th colspan="${ix.length+1}">${s}</th></tr>${rows.map(r=>`<tr><th>${r[0]}</th>${ix.map(i=>`<td>${val(r[i+1])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table></div><p class="ft-nota">${c.nota}</p>`;};
+const hojaDe=(c,i)=>{const tipo=c.secs.find(s=>s[0]==='Tipo'),fam={sorgo:'Sorgo',maiz:'Maíz',avena:'Avena',serv:'Cultivo de servicio'}[c.id]||c.tit;
+ const tt=tipo?tipo[1].map(r=>`<p><b>${r[0]}:</b> ${r[i+1]}</p>`).join(''):'';
+ const cards=c.secs.filter(s=>s!==tipo).map(([s,rows],k)=>`<section class="hj-card hj-c${Math.min(k,2)}"><h5>${s}</h5><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${val(r[i+1])}</dd></div>`).join('')}</dl></section>`).join('');
+ return `<article class="hoja"><header class="hj-cab"><small>${fam}</small><h4>${c.cols[i][0]}</h4>${tt}</header><div class="hj-cuerpo">${cards}<aside class="hj-nota">${c.nota}</aside></div></article>`;};
 const fichaDe=p=>{const c=CAT.find(c=>c.cols.some(x=>x[1]===p.id));const amb=AMB.filter(a=>a[2].includes(p.id)).map(a=>a[0]);
  if(!c&&!amb.length)return '';
- return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?tablaCat(c,p.id):'<p class="ft-nota">Del Catálogo FAN Seeds 2024.</p>'}`;};
+ return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?hojaDe(c,c.cols.findIndex(x=>x[1]===p.id)):'<p class="ft-nota">Del Catálogo FAN Seeds 2024.</p>'}`;};
 if($('fichas-tabs')){
  $('fichas-amb').innerHTML=AMB.map(a=>`<article><h3>${a[0]}</h3><small>${a[1]}</small><p>${a[3]}</p></article>`).join('');
  $('fichas-tabs').innerHTML=CAT.map((c,i)=>`<button type="button" role="tab" id="tab-${c.id}" aria-controls="fichas-tabla" tabindex="${i?-1:0}" data-t="${c.id}" aria-selected="${i?'false':'true'}">${c.tit}</button>`).join('');
