@@ -752,7 +752,7 @@ const FAM=[
  {id:'templ',nom:'Forrajeras templadas',img:'media/fam-templadas',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
  {id:'maiz',nom:'Maíz',img:'media/fam-maiz',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
  {id:'sorgos',nom:'Sorgo',img:'media/fam-sorgos',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
- {id:'moha',nom:'Moha',img:'media/sorgos.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
+ {id:'moha',nom:'Moha',img:'media/campo/moha.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 70 a 90 días, con poca agua y baja fertilidad.'},
  {id:'serv',nom:'Cultivos de servicio',img:'media/fam-servicio',txt:'Centeno, triticale, avena strigosa, vicia villosa, melilotus, trébol encarnado, rábano y mostaza: cubren el suelo, frenan malezas, descompactan, guardan agua y aportan nitrógeno.'}
 ];
 const grupos=f=>f.sub||[{id:f.id,nom:''}];
@@ -789,7 +789,7 @@ const P=[
  {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:2.75,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.','En INTA Bordenave, BMR diferido con 5 kg de maíz dio 1,04 kg/día por novillito, aun en sequía.']},
- {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
+ {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/campo/moha.jpg',m:['forraje'],u:'kg',
   d:{dens:20,precio:0.76,lab:55,fert:50,quim:30,rinde:7000,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá después de la última helada, con el suelo a unos 18 °C durante 3 días seguidos.','Usá 18–20 kg/ha en siembra convencional y hasta 30 kg/ha en directa, sobre cama limpia.','Para rollos, cortá entre inicio de panojamiento y grano lechoso.','Se pastorea a los 30–40 días, pero su raíz es superficial y sufre con el pisoteo.']},
  {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/campo/gramineas-1.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
