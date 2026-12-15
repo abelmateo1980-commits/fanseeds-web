@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRUEBA · Planificador FAN Seeds</title>
+<title>PRUEBA · FAN Seeds · Un universo de semillas</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="Planificador interactivo de la línea de semillas FAN Seeds: maíz, sorgos, gramíneas templadas, verdeos de invierno, cultivos de servicio y leguminosas. El productor elige un producto y calcula costo de implantación, amortización, costo por kilo de materia seca o margen de grano, y ve la curva de producción, el calendario de siembra y aprovechamiento y las pautas de manejo. Portada con video aéreo de dron sobre lotes de sorgo, ensayos y pasturas, verde y oro de la marca; incluye un asesor de lote y el calendario de toda la línea.">
-<meta name="description" content="Toda la línea FAN Seeds con los números de tu lote: implantación, amortización, costo por kilo de pasto, curvas de producción, calendario y manejo.">
+<meta name="claude:search" content="Sitio de FAN Seeds: línea de semillas (maíz, sorgos, gramíneas templadas, verdeos de invierno, cultivos de servicio y leguminosas), guía de siembra, calendario, fichas técnicas y red comercial.">
+<meta name="description" content="Toda la línea FAN Seeds: guía de siembra por objetivo y ambiente, calendario, fichas técnicas y manejo.">
 <meta name="theme-color" content="#007046">
 <link rel="icon" type="image/png" href="img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,6 +502,8 @@ body[data-v=inicio] [data-vista=herr],body[data-v=herr] [data-vista=inicio]{disp
 .herr-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .herr-nav a:hover{border-color:var(--verde);color:var(--verde)}
 body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
+#planificador #datos,#planificador #kpis,#planificador #curva,#planificador #vida,#planificador #comp,#planificador #modos,#planificador .plan-precios{display:none}
+#planificador .plan{display:block;max-width:900px}
 @media(max-width:480px){.gu-pasos{flex-wrap:nowrap;gap:6px}.gu-pasos li{flex:1 1 0;min-width:0}.gu-pasos button{width:100%;justify-content:center;padding:6px 8px;font-size:13px;gap:6px}.gu-pasos button span{width:24px;height:24px;flex:none}}
 /* equipo: familias como tarjetas con foto */
 picture{display:contents}
@@ -558,7 +560,7 @@ picture{display:contents}
     <a href="#red" class="opc" data-v="inicio">Red comercial</a>
     <a href="#contacto" class="corto2 pill">Contacto</a>
   </nav>
-  <a href="#planificador" class="plan-top">Planificar<span class="larga"> mi lote</span></a>
+  <a href="#guia" class="plan-top">Qué sembrar<span class="larga"> en mi lote</span></a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span></button>
       <ul class="paises" aria-label="Argentina, Uruguay, Paraguay y Brasil">
         <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg></li>
@@ -582,7 +584,7 @@ picture{display:contents}
       <p class="kicker">Genética y asesoramiento técnico</p>
       <h1>Un universo de semillas</h1>
       <p>Elegí qué sembrar según tu zona, fecha y objetivo productivo.</p>
-      <div class="acciones"><a class="boton" href="#planificador">Planificar mi lote</a><a class="boton boton-claro" href="#semillas">Ver catálogo</a></div>
+      <div class="acciones"><a class="boton" href="#guia">Qué sembrar en mi lote</a><a class="boton boton-claro" href="#semillas">Ver catálogo</a></div>
     </div>
   </div>
 </section>
@@ -634,13 +636,13 @@ picture{display:contents}
 <section class="band herr-cab" id="herramientas" data-vista="herr"><div class="wrap">
   <a class="herr-volver" href="#inicio">← Volver al inicio</a>
   <h1>Productos y herramientas</h1>
-  <p class="lead">El catálogo completo y todo lo que necesitás para decidir qué sembrar y hacer los números de tu lote.</p>
-  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#planificador">Planificador</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Biblioteca</a></nav>
+  <p class="lead">El catálogo completo y todo lo que necesitás para decidir qué sembrar en tu lote.</p>
+  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Biblioteca</a></nav>
 </div></section>
 
 <section class="band" id="linea" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Productos">Nuestros productos</h2>
-  <p class="lead">Elegí una familia y tocá un producto: el planificador se carga con sus valores para que los ajustes a tu campo.</p>
+  <p class="lead">Elegí una familia y tocá un producto para ver su descripción, manejo y ficha técnica.</p>
   <div class="fams" id="fams" role="group" aria-label="Familias"></div>
   <div class="famcab" id="famcab"></div>
   <div class="prods" id="prods"></div>
@@ -649,7 +651,7 @@ picture{display:contents}
 <section class="band guia" id="guia" data-vista="herr"><div class="wrap">
   <span id="asesor"></span>
   <h2 class="sec" data-e="Guía de siembra">Qué sembrar en tu lote</h2>
-  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar. Los números los trabajás después en el planificador.</p>
+  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar.</p>
   <ol class="gu-pasos" id="gu-pasos" aria-label="Pasos de la guía"></ol>
   <form class="gu-form" id="gu-form" novalidate></form>
   <div class="gu-res" id="gu-res" hidden></div>
@@ -672,7 +674,7 @@ picture{display:contents}
       <div class="bloque" id="ficha"></div>
     </div>
   </div>
-  <p class="nota">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
+  <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
 </div></section>
 
 <section class="franja" data-vista="herr">
@@ -682,7 +684,7 @@ picture{display:contents}
 
 <section class="band" id="calendario" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Calendario">Calendario de toda la línea</h2>
-  <p class="lead">Siembra en oro y aprovechamiento en verde, de enero a diciembre. Tocá un nombre para abrirlo en el planificador.</p>
+  <p class="lead">Siembra en oro y aprovechamiento en verde, de enero a diciembre. Tocá un nombre para ver el producto.</p>
   <div class="calrot"><span style="--c:var(--oro)">Siembra</span><span style="--c:var(--verde)">Pastoreo, corte o cosecha</span></div>
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
@@ -1134,7 +1136,7 @@ function guResultado(){
   ${x.lim.length?`<h4>Qué la puede limitar</h4><ul class="lim">${x.lim.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
   ${x.ver.length?`<h4>Verificá antes de sembrar</h4><ul class="ver">${x.ver.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
   ${prod}
-  <div class="gu-acc">${plan&&byId[plan]?`<button type="button" class="boton" data-plan="${plan}">Abrir en el planificador</button>`:''}</div>
+  <div class="gu-acc">${plan&&byId[plan]?`<button type="button" class="boton" data-plan="${plan}">Ver el producto</button>`:''}</div>
   <details><summary>Fuentes y reglas</summary><ul>${[a.fuente,...x.reg.map(r=>r.fuente)].filter((v,j,s)=>s.indexOf(v)===j).map(f=>`<li>${guFuente(f)}</li>`).join('')}</ul><p>Reglas aplicadas: ${x.reg.map(r=>r.id).join(', ')||'—'} · revisión ${GR.revisado}</p></details></article>`};
  const txt=guResumenTxt(c,ev);
  $('gu-res').innerHTML=`<div class="gu-lote"><div><h3>Tu lote</h3><ul class="gu-chips">${chips||'<li>Sin datos</li>'}</ul></div><div class="gu-edit"><button type="button" class="boton boton-sec" data-paso="0">Editar objetivo</button><button type="button" class="boton boton-sec" data-paso="1">Editar lote</button></div></div>
