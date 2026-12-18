@@ -1101,7 +1101,7 @@ const P=[
  {id:'trebol-blanco-zapican',fam:'leg',nom:'Trébol blanco Estanzuela Zapicán',tipo:'Trébol blanco estolonífero',img:'',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
   d:{dens:1.25,precio:7.28,lab:50,fert:80,quim:40,mant:40,rinde:null,efic:65,conv:13},perfil:'tb',s:[3,4,5],usa:R(3,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['todo']},
   man:['En mezcla, 0,5–2 kg/ha (INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001); en la mezcla con alfalfa y gramíneas, 1 kg/ha (INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006).','Semilla muy chica: sembrala bien superficial.','En siembra directa es la leguminosa más sensible a morir por desecación en marzo: mejor abril.','Apuntá a 30 % de trébol y 70 % de gramíneas en la pastura.']},
- {id:'trebol-rojo',fam:'leg',nom:'Trébol rojo',tipo:'Trébol de vida corta',img:'',m:['forraje'],u:'kg',vida:[.7,1,.6],
+ {id:'trebol-rojo',fam:'leg',nom:'Trébol rojo',tipo:'Trébol de vida corta',img:'media/producto/trebol-rojo-800.jpg',alt:'Planta de trébol rojo en estado vegetativo',m:['forraje'],u:'kg',vida:[.7,1,.6],
   d:{dens:3,precio:6.32,lab:60,fert:90,quim:50,mant:40,rinde:null,efic:65,conv:13},perfil:'tr',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Sembralo bien superficial.','En mezcla, 2–4 kg/ha (INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001).','Planificalo como pradera corta: vive 2 a 3 años y su raíz poco profunda lo hace sensible a sequía.','Usalo con 25 % de floración o 25–30 cm, en rotativo y con gramínea: solo puede empastar.']},
  {id:'lotus-tenuis',fam:'leg',nom:'Lotus tenuis',tipo:'Leguminosa para bajos',img:'',m:['forraje'],u:'kg',vida:[.3,.8,1,1,.9,.9],
@@ -1220,7 +1220,7 @@ function pintarFams(){
  $('fams').innerHTML=FAM.map(f=>{const k=P.filter(p=>famOf(p.fam).id===f.id).length;return `<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${pic(f.img,'',480,320,'(max-width: 760px) 60vw, 240px')}<b>${f.nom}</b><small>${k} ${k===1?'producto':'productos'}</small></button>`}).join('');
  const f=famOf(S.fam);
  $('famcab').innerHTML=`${pic(f.img,f.alt||f.nom,960,640)}<div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
- const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${p.img?pic(p.img,'',400,300,'(max-width: 760px) 45vw, 300px'):'<span class="prod-sin-foto" aria-hidden="true"></span>'}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${p.img?pic(p.img,p.alt||'',400,300,'(max-width: 760px) 45vw, 300px'):'<span class="prod-sin-foto" aria-hidden="true"></span>'}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
  $('prods').innerHTML=grupos(f).map(g=>(g.nom?`<h4 class="subt">${g.nom}</h4>`:'')+tarj(P.filter(p=>p.fam===g.id))).join('');
 }
 $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f;guardar();pintarFams()});
