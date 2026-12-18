@@ -16,14 +16,14 @@
 <meta property="og:image" content="https://www.fanseeds.com/prueba/media/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lote recién implantado en líneas, con el casco y la arboleda al fondo">
+<meta property="og:image:alt" content="Vista aérea de franjas de sorgo bajo cielo nublado">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#007046">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="media/portada/hero-movil.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/portada/hero-movil.jpg" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="media/portada/hero-800.webp 800w, media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0b1214);--ink:light-dark(#231F20,#eef1f3);--soft:light-dark(#50565c,#aab4bb);--verde:#007046;--hondo:#2A5059;--oro:#FDBA2D;--oro-g:linear-gradient(90deg,#F8C828,#F8A828);--negro:#231F20;--panel:light-dark(#EBEFF2,#16252a);--linea:light-dark(#D9DDE0,#2c3d44);--link:light-dark(#007046,#7fd3a6);--titulo:light-dark(#007046,#7fd3a6);--neg:light-dark(#b3261e,#ff8a80)}
@@ -61,6 +61,7 @@ p{margin:0}
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;color:#fff;background:var(--hondo);overflow:hidden}
 .hero .fondo{position:absolute;inset:0}
 .hero .fondo img,.hero .fondo video{width:100%;height:100%;object-fit:cover}
+.hero .fondo .hero-vid{position:absolute;inset:0;opacity:0;transition:opacity .8s}.hero .fondo .hero-vid.on{opacity:1}
 .hero .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.86) 100%)}
 .hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:120px}
 .hero h1{font-size:clamp(40px,6.2vw,86px);font-weight:700;line-height:1;letter-spacing:-.025em}
@@ -454,7 +455,7 @@ html{scroll-padding-top:86px}
 .gu-q legend{float:left;width:100%;font:700 19px/1.25 Outfit,system-ui,sans-serif;color:#0b3d26;margin-bottom:12px}
 .gu-ops{clear:both;display:flex;flex-wrap:wrap;gap:8px}
 .gu-ops label{position:relative;cursor:pointer}
-.gu-ops input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.gu-ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:44px;margin:0;cursor:pointer}
 .gu-ops span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #cfd9d3;background:#fff;font-weight:600;font-size:15px;color:#231F20}
 .gu-ops input:checked+span{background:#007046;border-color:#007046;color:#fff}
 .gu-ops input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
@@ -723,10 +724,9 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 <section class="hero hero-u" id="inicio" data-vista="inicio">
   <div class="fondo">
     <picture>
-      <source media="(max-width: 760px)" type="image/webp" srcset="media/portada/hero-movil.webp">
       <source media="(max-width: 760px)" srcset="media/portada/hero-movil.jpg">
       <source type="image/webp" srcset="media/portada/hero-800.webp 800w, media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" sizes="100vw">
-      <img src="media/portada/hero-1920.jpg" alt="Lote recién implantado en líneas, con el casco y la arboleda al fondo" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <img src="media/portada/hero-1920.jpg" alt="Vista aérea de franjas de sorgo bajo cielo nublado" width="1920" height="1080" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="wrap band">
@@ -995,7 +995,7 @@ const PERFIL={
  serv:[0,0,0,5,8,8,10,22,30,17,0,0], moha:[35,40,20,0,0,0,0,0,0,0,0,5], picaFeb:[0,100,0,0,0,0,0,0,0,0,0,0], picaMar:[0,0,100,0,0,0,0,0,0,0,0,0]
 };
 const FAM=[
- {id:'templ',nom:'Forrajeras templadas',img:'media/fam-templadas',alt:'Lote de forrajeras templadas en implantación',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
+ {id:'templ',nom:'Forrajeras templadas',img:'media/fam-templadas',alt:'Parcela de festuca y cebadilla en implantación, en líneas, con árboles al fondo',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
  {id:'maiz',nom:'Maíz',img:'media/portada/maiz.jpg',alt:'Espigas de maíz maduras en la planta',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silo de planta entera.'},
  {id:'sorgos',nom:'Sorgo',img:'media/fam-sorgos',txt:'Graníferos, doble propósito y forrajeros, con BMR para máxima digestibilidad. Pasto en pleno verano y grano con taninos.'},
  {id:'moha',nom:'Moha',img:'media/campo/moha.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 55–70 días, con poca agua y baja fertilidad.'},
@@ -1012,11 +1012,11 @@ const P=[
  {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'',m:['grano'],u:'kg',
   d:{dens:null,precio:7.86,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá con el suelo a 18 °C o más, medido a 5 cm de profundidad durante 3 días: con menos, la emergencia es lenta y despareja.','Densidad: ver ficha técnica o consultá al técnico.','Grano con taninos y panoja compacta te protegen del daño de pájaros.','Para la hacienda, dalo partido o molido: entero, hasta el 50 % sale sin digerir.']},
- {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'',m:['grano','silo'],u:'kg',
+ {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'media/producto/fan-274-dp-800.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15},silo:{rinde:null,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Densidad: ver ficha técnica o consultá al técnico.','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.']},
- {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',m:['grano','silo'],u:'kg',
+ {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/producto/fan-276-800.jpg',m:['grano','silo'],u:'kg',
   d:{dens:null,precio:8.07,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15},silo:{rinde:null,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Densidad: ver ficha técnica o consultá al técnico.','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.']},
@@ -1032,25 +1032,25 @@ const P=[
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:null,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['El gen BMR baja la lignina del forraje.','Si lo diferís, usalo temprano: más tarde aumentan las pérdidas por vuelco.']},
- {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',conf:1,noPlan:1,
+ {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/producto/fan-4220-fs-bmr-800.jpg',m:['forraje'],u:'kg',conf:1,noPlan:1,
   d:{dens:null,precio:2.75,lab:55,fert:60,quim:40,rinde:null,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['El gen BMR baja la lignina del forraje.','Si lo diferís, usalo temprano: más tarde aumentan las pérdidas por vuelco.']},
- {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'',m:['forraje'],u:'kg',
+ {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/producto/moha-800.jpg',m:['forraje'],u:'kg',
   d:{dens:19,precio:0.76,lab:55,fert:50,quim:30,rinde:null,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Dosis: 18–20 kg/ha, bajo riego. Dato del Valle Inferior del Río Negro, no de la pampa húmeda. Fuente: INTA Valle Inferior del Río Negro, Murray, Gallego, Miñón y Barbarossa, «Verdeos de verano para pastoreo o henificado: una alternativa forrajera de rápido crecimiento», Comunicaciones n.º 63, 2010, p. 19. Para tu zona, consultá al técnico de FAN Seeds.','Sembrá después de la última helada, con el suelo a unos 18 °C durante 3 días seguidos.','Sembrala sobre cama limpia.','Para rollos, cortá entre inicio de panojamiento y grano lechoso.','Se pastorea a los 30–40 días, pero su raíz es superficial y sufre con el pisoteo.']},
- {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/campo/gramineas-1.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
+ {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/producto/festuca-800.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
   d:{dens:10,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:null,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
   man:['Con leguminosas, 10 kg/ha (INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001); pura en bajos, 15 kg/ha (INTA EEA Balcarce · Agnusdei y otros, «Pasturas perennes en suelos bajos. Guía práctica», s/f). Sembrala a no más de 2 cm, con semilla analizada por festucosis.','Adelantá la siembra: sembrada el 10/3 dio 3.400 kg MS/ha más que la del 25/4 y persistió mejor.','Entrá con unas 2,5 hojas verdes por macollo y sacá la hacienda con la pastura a 5–6 cm.','Pastoreá fuerte en agosto para frenar el encañado: la toxina de la festucosis se concentra en panojas.']},
- {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos salinos',img:'media/campo/gramineas-2.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
+ {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos salinos',img:'media/producto/agropiro-800.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
   d:{dens:25,precio:3.47,lab:60,fert:70,quim:40,mant:30,rinde:null,efic:60,conv:16},perfil:'agro',s:[3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
   man:['Sembrá de fines de febrero a mediados de marzo: 20–25 kg/ha en zona semiárida (INTA EEA Anguil · Kent y Ruiz, «Agropiros», en Forrajeras cultivadas para la provincia de La Pampa, 2019) y 25–35 kg/ha en la Pampa Deprimida (INTA EEA Cuenca del Salado · Borrajo, «Agropiro para la Cuenca del Salado», s/f (25 kg/ha); e INTA EEA Balcarce · Agnusdei y otros, «Pasturas perennes en suelos bajos», s/f (30–35 kg/ha)).','Es el recurso para bajos salinos o sódicos: los tolera mejor que festuca y cebadillas.','Rotativo: entrá con 3 hojas verdes (unos 20 cm) y, al salir, dejá hojas verdes.','Pastoreo intenso del 15/10 al 15/11 para que no encañe: la caña larga baja la calidad.']},
- {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Oberon',img:'media/campo/gramineas-3.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
+ {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Oberon',img:'',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
   d:{dens:null,precio:6.25,lab:70,fert:100,quim:60,mant:50,rinde:null,efic:65,conv:15},perfil:'ovi',s:[3,4,8,9],usa:R(3,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Sembralo bien superficial.','En mezcla, 4–6 kg/ha con alfalfa y 4–5 kg/ha sin alfalfa. Fuente: INTA Balcarce, Castaño, 2001. Puro, consultá al técnico de FAN Seeds. Es de implantación lenta y su semilla es chica.','Ponelo en lomas sin encharcamiento: aguanta sequía moderada pero no inundación ni salinidad.','Elegí el cultivar por sanidad de hoja; resiste bien el sombreado.']},
- {id:'cebadilla',fam:'gram',nom:'Cebadilla criolla Fierro Plus',tipo:'Gramínea perenne de otoño e invierno',img:'',m:['forraje'],u:'kg',vida:[.6,1,1,.8],
+ {id:'cebadilla',fam:'gram',nom:'Cebadilla criolla Fierro Plus',tipo:'Gramínea perenne de otoño e invierno',img:'media/producto/cebadilla-800.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.8],
   d:{dens:20,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:null,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Sembrá en otoño lo más temprano posible, a 1,5 cm o menos: 5 kg/ha en mezcla con alfalfa (INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006) o 15–25 kg/ha pura (INTA EEA Anguil · Ruiz y Cabo, «Cebadillas», en Forrajeras cultivadas para la provincia de La Pampa, 2019).','Curá la semilla contra el carbón de la panoja: así cuidás la resiembra futura.','Rotativo con menos de 5 días de ocupación, remanente de 5–8 cm y 3 a 6 semanas de descanso.','Cerrá el potrero en primavera para que semille: su resiembra natural sostiene la pastura.']},
- {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/campo/raigras-espiga.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
+ {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/producto/raigras-perenne-800.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
   d:{dens:null,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:null,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma'],ep:['oi','todo']},
   man:['Es la gramínea que mejor aguanta pastoreos frecuentes e intensos, y se implanta rápido.','Reservalo para ambientes húmedos y fértiles: no soporta sequía, inundación ni alcalinidad.','Rara vez pasa de 3 hojas vivas por macollo: pastorealo seguido para no perder pasto.','Consultá si el cultivar trae endófito: hay materiales con alto nivel, bajo nivel o libres del hongo.','También puede ir en media loma.']},
  {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'',m:['forraje'],u:'kg',
@@ -1068,19 +1068,19 @@ const P=[
  {id:'triticale',fam:'serv',nom:'Triticale',tipo:'Ona INTA y Barbol INTA · cobertura y doble propósito',img:'',m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
   d:{dens:null,precio:.825,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
- {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique INTA y Don Ewald INTA',img:'',m:['servicio'],u:'kg',
+ {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique INTA y Don Ewald INTA',img:'media/producto/centeno-800.jpg',m:['servicio'],u:'kg',
   d:{dens:60,precio:0.53,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Puro, 60 kg/ha (INTA EEA Anguil · Uhaldegaray y otros, «Cultivos de cobertura en sistemas ganaderos», Semiárida 35(1), 2025).','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
- {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa Ascasubi INTA',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
+ {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa Ascasubi INTA',tipo:'Leguminosa de cobertura',img:'media/producto/vicia-villosa-800.jpg',m:['servicio'],u:'kg',
   d:{dens:25,precio:1.96,lab:30,fert:0,quim:20,bio:null,n:null,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Pura, 20–30 kg/ha (INTA AER San Antonio de Areco · Jecke y otros, Revista RED n.º 2, 2023); con avena, 20 kg/ha de vicia y 20 de avena (INTA EEA Balcarce · Edwards Molina y otros, «Ensayo de protección foliar de Vicia villosa», Visión Rural 27(136), 2021).','Aporte de nitrógeno: ≈90–110 kg N/ha. Fuente: INTA–UNS, de Sá Pereira, Galantini y Quiroga, Ciencia del Suelo 35(2), 2017; INTA Marcos Juárez, Defagot, 2024.','Consume más agua que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
- {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'',conf:1,m:['servicio'],u:'kg',
+ {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'media/producto/avena-strigosa-800.jpg',conf:1,m:['servicio'],u:'kg',
   d:{dens:70,precio:.6,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Dosis: 60–80 kg/ha. Dato de Corrientes (noreste argentino), no de la pampa húmeda. Fuente: INTA Corrientes, Pereira y Gandara, «Alternativas para superar el invierno en sistemas ganaderos del noroeste de Corrientes: Avena strigosa», 2013. Para tu zona, consultá al técnico de FAN Seeds.','Excelente para controlar y ahogar malezas, con muy buena alelopatía.','Rinde de 4 a 7 t de materia seca por hectárea; ciclo intermedio y porte erecto.','Muy buena contra la erosión y para capturar nitrógeno; tolera sequía y anegamiento temporario.']},
  {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
   d:{dens:null,precio:3,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Densidad: consultá al técnico.','Su raíz descompacta el suelo: tiene el mejor puntaje del catálogo en descompactación.','Excelente para capturar nitrógeno y para controlar y ahogar malezas.','Muy buena sanidad, pero es más sensible a sequía, anegamiento y frío que los cereales.']},
- {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'',conf:1,m:['servicio'],u:'kg',
+ {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'media/producto/mostaza-800.jpg',conf:1,m:['servicio'],u:'kg',
   d:{dens:8,precio:3,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Dosis: 8 kg/ha. Fuente: INTA Pergamino (AER Chacabuco), Oyenard, «Experiencia en el cultivo de mostaza en Chacabuco. Campaña 2023», 2023, p. 6.','Ciclo corto: se seca antes y deja más tiempo para recargar agua en el perfil.','Excelente para ahogar malezas y muy buena contra la erosión.','Rinde de 3 a 5 t de materia seca por hectárea, con muy buena sanidad.']},
  {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'',conf:1,m:['servicio'],u:'kg',
@@ -1107,7 +1107,7 @@ const P=[
  {id:'lotus-tenuis',fam:'leg',nom:'Lotus tenuis',tipo:'Leguminosa para bajos',img:'',m:['forraje'],u:'kg',vida:[.3,.8,1,1,.9,.9],
   d:{dens:8,precio:8.48,lab:50,fert:60,quim:30,mant:20,rinde:null,efic:60,conv:14},perfil:'lot',s:[3,4,5],usa:[1,2,3,4,11,12],t:{obj:['pasto'],amb:['bajo','salino'],ep:['pv']},
   man:['Es la leguminosa para bajos: tolera encharcamiento, salinidad y alcalinidad, y se resiembra sola.','Para promoverlo, limpiá el lote en junio–julio: nace a fines de agosto.','Puro, 8 kg/ha; en mezcla, 2–4 kg/ha (INTA EEA Cuenca del Salado · Criado, «Lotus "Pampa" INTA», Publicación Técnica, 2014).','Pastoreos intensos con descanso, como la alfalfa: el pastoreo continuo no favorece su persistencia.']},
- {id:'lotus-corniculatus',fam:'leg',nom:'Lotus corniculatus',tipo:'Leguminosa perenne',img:'media/campo/lotus-flor.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,.9,.8],
+ {id:'lotus-corniculatus',fam:'leg',nom:'Lotus corniculatus',tipo:'Leguminosa perenne',img:'media/producto/lotus-corniculatus-800.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,.9,.8],
   d:{dens:null,precio:7.64,lab:60,fert:80,quim:40,mant:30,rinde:null,efic:62,conv:14},perfil:'lot',s:[3,4],usa:[1,2,3,4,10,11,12],t:{obj:['pasto'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá del 15/3 al 15/4. Densidad: consultá al técnico.','En líneas, a no más de 2 cm: semilla muy chica. Al voleo, tapala con rastra de cadenas.','Inoculá y curá con un fungicida que no afecte al inoculante (a base de metalaxil).','Pastoreos poco intensos y cuidado en otoño: acumula pocas reservas. A favor: no produce meteorismo.']}
 ];
@@ -1116,8 +1116,8 @@ const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0
 const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
-const SINW=['media/campo/fan470-lote.jpg','media/campo/avena-pastoreo.jpg','media/sorgo-276.jpg','media/sorgos.jpg'];/* fotos sin versión .webp */
-const pic=(src,alt,w,h,sizes='(max-width: 760px) 92vw, 520px',lazy=true)=>{const at=`alt="${alt}" width="${w}" height="${h}"${lazy?' loading="lazy" decoding="async"':''}`;if(!/\.(jpe?g|png)$/.test(src)){const ss=t=>[480,960,1440].map(x=>`${src}-${x}.${t} ${x}w`).join(', ');return `<picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}"><img src="${src}-960.jpg" ${at}></picture>`}return /\.jpe?g$/.test(src)&&!SINW.includes(src)?`<picture><source type="image/webp" srcset="${src.replace(/\.jpe?g$/,'.webp')}"><img src="${src}" ${at}></picture>`:`<img src="${src}" ${at}>`};
+const SINW=['media/campo/fan470-lote.jpg','media/campo/avena-pastoreo.jpg','media/producto/avena-strigosa-800.jpg','media/producto/cebadilla-800.jpg','media/producto/moha-800.jpg','media/producto/mostaza-800.jpg','media/producto/festuca-800.jpg','media/producto/raigras-perenne-800.jpg','media/producto/fan-276-800.jpg','media/producto/fan-4220-fs-bmr-800.jpg'];/* fotos sin versión .webp */
+const pic=(src,alt,w,h,sizes='(max-width: 760px) 92vw, 520px',lazy=true)=>{const at=`alt="${alt}" width="${w}" height="${h}"${lazy?' loading="lazy" decoding="async"':''}`;if(!/\.(jpe?g|png)$/.test(src)){const W=/fam-templadas$/.test(src)?[480,960,1328]:[480,960,1440];const ss=t=>W.map(x=>`${src}-${x}.${t} ${x}w`).join(', ');return `<picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}"><img src="${src}-960.jpg" ${at}></picture>`}if(/-800\.jpe?g$/.test(src)){const b=src.replace(/-800\.jpe?g$/,''),sz=` sizes="${sizes}"`,js=`srcset="${b}-480.jpg 480w, ${src} 800w"${sz}`;return SINW.includes(src)?`<img src="${src}" ${js} ${at}>`:`<picture><source type="image/webp" srcset="${b}-480.webp 480w, ${b}-800.webp 800w"${sz}><img src="${src}" ${js} ${at}></picture>`}return /\.jpe?g$/.test(src)&&!SINW.includes(src)?`<picture><source type="image/webp" srcset="${src.replace(/\.jpe?g$/,'.webp')}"><img src="${src}" ${at}></picture>`:`<img src="${src}" ${at}>`};
 // fichas técnicas del Catálogo FAN Seeds
 const AMB=[['Loma','pH 6 · Argiudol / Hapludol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','trebol-rojo','raigras-perenne','pasto-ovillo','festuca'],'Alfalfa, cebadilla, trébol rojo, raigrás perenne, pasto ovillo, phalaris y festuca'],['Media loma','pH 7–7,5 · Natralbol / Natracuol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','pasto-ovillo','trebol-rojo','festuca','trebol-blanco-zapican','lotus-corniculatus'],'Alfalfa, cebadilla, pasto ovillo, trébol rojo, festuca, trébol blanco y Lotus corniculatus'],['Bajo alcalino','pH mayor de 7,8 · Natracualf',['lotus-tenuis','agropiro','melilotus'],'Lotus tenuis, agropiro y melilotus'],['Bajo dulce','pH 6,5–7,2 · Argialbol / Argiacuol',['festuca','trebol-blanco-zapican','lotus-corniculatus','lotus-tenuis'],'Festuca, trébol blanco, lotus corniculatus y lotus tenuis']];
 const CAT=[
@@ -1220,7 +1220,7 @@ function pintarFams(){
  $('fams').innerHTML=FAM.map(f=>{const k=P.filter(p=>famOf(p.fam).id===f.id).length;return `<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${pic(f.img,'',480,320,'(max-width: 760px) 60vw, 240px')}<b>${f.nom}</b><small>${k} ${k===1?'producto':'productos'}</small></button>`}).join('');
  const f=famOf(S.fam);
  $('famcab').innerHTML=`${pic(f.img,f.alt||f.nom,960,640)}<div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
- const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${p.img?pic(p.img,'',400,300,'160px'):'<span class="prod-sin-foto" aria-hidden="true"></span>'}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${p.img?pic(p.img,'',400,300,'(max-width: 760px) 45vw, 300px'):'<span class="prod-sin-foto" aria-hidden="true"></span>'}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
  $('prods').innerHTML=grupos(f).map(g=>(g.nom?`<h4 class="subt">${g.nom}</h4>`:'')+tarj(P.filter(p=>p.fam===g.id))).join('');
 }
 $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f;guardar();pintarFams()});
@@ -1569,7 +1569,8 @@ document.querySelectorAll('.sem-card[data-fam]').forEach(a=>a.addEventListener('
 
 // barra sólida al bajar; video quieto si se pide menos movimiento
 const barra=$('barra');addEventListener('scroll',()=>barra.classList.toggle('solida',scrollY>40),{passive:true});
-const vid=$('vid');if(vid&&matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
+/* Video de portada (cielo-sorgo): solo en computadora; no se carga con movimiento reducido, ahorro de datos ni 2G. En el celular queda la foto fija. */
+(()=>{const f=document.querySelector('#inicio .fondo'),c=navigator.connection;if(!f||!matchMedia('(min-width: 761px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&(c.saveData||/2g/.test(c.effectiveType||''))))return;const v=document.createElement('video');v.className='hero-vid';v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='metadata';v.poster='media/portada/hero-1920.webp';['muted','playsinline','loop','autoplay'].forEach(a=>v.setAttribute(a,''));v.setAttribute('aria-hidden','true');v.innerHTML='<source src="media/dron/cielo-sorgo.webm" type=\'video/webm; codecs="av01.0.08M.08"\'><source src="media/dron/cielo-sorgo.mp4" type="video/mp4">';v.addEventListener('playing',()=>v.classList.add('on'));f.appendChild(v);if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(f);else v.play().catch(()=>{})})();
 
 {const top=$('barra'),mb=$('menu-btn');const cerrar=()=>{top.classList.remove('abierto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir el menú')};mb.addEventListener('click',()=>{const a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a);mb.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')});$('menu').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('abierto')){cerrar();mb.focus()}});}
 pintarFams();pintarPlan();
