@@ -1,6 +1,6 @@
 /* Mezclas recomendadas: borrador para que lo revise el equipo técnico.
    Cada componente lleva la dosis EN MEZCLA (kg/ha) solo si figura en el catálogo o en la ficha;
-   si no hay dato, dosis:null y la pantalla pide cargarla («a definir con el técnico»).
+   si no hay dato, dosis:null y la pantalla pide cargarla («consultá al técnico»).
    amb: Loma, Media loma, Bajo dulce, Bajo alcalino (tabla de ambientes del catálogo), o Verdeo / Cobertura.
    Las recomendaciones técnicas salen del manejo de cada producto del sitio. */
 window.FS_MEZCLAS = {
@@ -22,7 +22,7 @@ window.FS_MEZCLAS = {
      base:'Catálogo, «Mezclas recomendadas» de Pasto ovillo Facón, y tabla de ambientes (Loma y Media loma)',
      recs:['Sembrá en otoño temprano para que las gramíneas se implanten antes del frío.','Semillas chicas: no más de 1,5 a 2 cm de profundidad.','Inoculá los tréboles con su rizobio.']},
     {id:'bajo-dulce', nom:'Festuca alta con trébol blanco y lotus', amb:['Bajo dulce','Media loma'], uso:'Pastura persistente para bajos sin sales',
-     comp:[{p:'festuca',dosis:10,fuente:'Equipo técnico FAN Seeds (15/12/2026): 10 kg/ha en mezcla con alfalfa; confirmar para bajos'},
+     comp:[{p:'festuca',dosis:null,fuente:'Dosis para bajos: consultá al técnico'},
            {p:'trebol-blanco-zapican',dosis:1,fuente:'Equipo técnico FAN Seeds (15/12/2026): 1 kg/ha en mezcla'},
            {p:'lotus-tenuis',dosis:null,fuente:'Sin dato de dosis en mezcla'}],
      base:'Catálogo, «Mezclas recomendadas» de Festuca alta Balerón, y tabla de ambientes (Bajo dulce)',

@@ -18,7 +18,7 @@ window.FS_PRECIOS = {
     {cod:'024', id:'fan-470', nom:'FAN 470', bolsa:'Bolsa de 20 kg', kg:20, precio:22},
     {cod:'025', id:'fan-475-bmr', nom:'FAN 475 BMR', bolsa:'Bolsa de 20 kg', kg:20, precio:37},
     {cod:'013', id:'moha', nom:'Moha identificada', bolsa:'Bolsa de 25 kg', kg:25, precio:19},
-    {cod:'008', id:'festuca', nom:'Festuca alta Balerón (pelleteada)', bolsa:'Bolsa de 20 kg', kg:20, precio:118},
+    {cod:'008', id:'festuca', nom:'Festuca alta Balerón (peleteada)', bolsa:'Bolsa de 20 kg', kg:20, precio:118},
     {cod:'007', id:'festuca', nom:'Festuca alta Baguala INTA', bolsa:'Bolsa de 20 kg', kg:20, precio:120},
     {cod:'001', id:'agropiro', nom:'Agropiro alargado', bolsa:'Bolsa de 15 kg', kg:15, precio:52},
     {cod:'014', id:'pasto-ovillo', nom:'Pasto ovillo Facón', bolsa:'Bolsa de 20 kg', kg:20, precio:125},
@@ -39,9 +39,9 @@ window.FS_PRECIOS = {
     {cod:'002', id:'alfalfa-aurora', nom:'Alfalfa Aurora (G6)', bolsa:'Bolsa de 25 kg', kg:25, precio:202},
     {cod:'003', id:'alfalfa-victoria', nom:'Alfalfa Victoria (G6)', bolsa:'Bolsa de 25 kg', kg:25, precio:216},
     {cod:'035', id:null, nom:'Alfalfa AR370 (G10)', bolsa:'Bolsa de 25 kg', kg:25, precio:216},
-    {cod:'026', id:'trebol-blanco-zapican', nom:'Trébol blanco Zapicán (pelleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:182},
-    {cod:'027', id:'trebol-rojo', nom:'Trébol rojo (pelleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:158},
-    {cod:'009', id:'lotus-corniculatus', nom:'Lotus corniculatus (pelleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:191},
-    {cod:'010', id:'lotus-tenuis', nom:'Lotus tenuis (pelleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:212}
+    {cod:'026', id:'trebol-blanco-zapican', nom:'Trébol blanco Zapicán (peleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:182},
+    {cod:'027', id:'trebol-rojo', nom:'Trébol rojo (peleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:158},
+    {cod:'009', id:'lotus-corniculatus', nom:'Lotus corniculatus (peleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:191},
+    {cod:'010', id:'lotus-tenuis', nom:'Lotus tenuis (peleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:212}
   ]
 };

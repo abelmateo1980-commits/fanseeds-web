@@ -343,6 +343,7 @@ html{scroll-padding-top:86px}
 .claves-grupos b{display:flex;gap:10px;align-items:baseline;font:700 17px Outfit,system-ui,sans-serif;color:#231F20}
 .claves-grupos b::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--oro-g);transform:translateY(-1px)}
 .claves-grupos p{color:var(--soft);font-size:15px;margin-top:4px;padding-left:19px}
+.claves-grupos .clave-fuente{display:block;padding-left:19px;margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--soft);opacity:.85}
 .claves-grupos small{display:block;color:#007046;font-size:12.5px;font-weight:600;letter-spacing:.02em;margin-top:4px;padding-left:19px}
 #biblioteca{background:var(--trigo)}
 .ofi-galeria{display:block!important;max-width:920px;margin-inline:auto}
@@ -579,7 +580,7 @@ picture{display:contents}
 /* tanda de prolijidad para el lanzamiento */
 .top nav a{flex:none}
 @media(max-width:1180px) and (min-width:861px){.top .paises{display:none}}
-@media(max-width:1060px) and (min-width:861px){.top .plan-top .larga{display:none}.top a[href="#inicio"] img{height:48px}.top .wrap{gap:4px 14px}}
+@media(max-width:1060px) and (min-width:861px){.top .plan-top .larga{display:none}.top .plan-top .corta{display:inline}.top a[href="#inicio"] img{height:48px}.top .wrap{gap:4px 14px}}
 .prod img{width:calc(100% - 12px)}
 #linea{padding-bottom:clamp(24px,3vw,40px)}
 body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
@@ -636,11 +637,17 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .red-dist{margin-top:22px;color:var(--soft)}
 .red-dist a{font-weight:700}
 .obj-cta{font-weight:600;color:var(--ink)}
+.sec-cta{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:22px 26px;border:1px solid var(--linea);border-radius:20px;background:#fff}
+.sec-cta p{margin:0;font-weight:600;color:var(--ink);max-width:52ch}
+.sec-cta .acciones{margin:0}
+.sec-cta a[href^="https://wa.me"]::after{display:none}
+@media(max-width:760px){.red-mail a{display:inline-flex;align-items:center;min-height:44px}}
 .hero-todo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-weight:700;text-decoration:none}
 .hero-todo:hover{text-decoration:underline}
 .valores li b{color:var(--ink)}
-.plan-top .corta{display:none}
-@media(max-width:440px){.top .wrap>a.plan-top{padding:0 14px;font-size:14px}.plan-top .larga{display:none!important}.plan-top .corta{display:inline}}
+.top .plan-top .corta{display:none}
+@media(max-width:1060px) and (min-width:861px){.top .plan-top .corta{display:inline}}
+@media(max-width:440px){.top .wrap>a.plan-top{padding:0 14px;font-size:14px}.plan-top .larga{display:none!important}.top .plan-top .corta{display:inline}}
 @media(max-width:760px){footer a,.contacto li a{display:inline-flex;align-items:center;min-height:44px}}
 .red-mail{margin-top:12px;color:var(--soft)}
 .red-mail a{font-weight:700}
@@ -677,6 +684,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .pasos b{font:700 20px/1.2 Outfit,system-ui,sans-serif;color:var(--titulo)}
 .pasos span{color:var(--soft);font-size:15px}
 .como-acc a[href^="https://wa.me"]::after{display:none}
+.contacto .borrar-plan{font-size:13.5px;margin-top:18px}
+.contacto .borrar-plan .chico{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;min-height:44px;padding:8px 14px;border-radius:999px;font:600 13.5px Outfit,system-ui,sans-serif;cursor:pointer;margin-left:4px}
+.contacto .borrar-plan .chico:hover{background:rgba(255,255,255,.12)}
+.dens-vacia{display:block;grid-column:1/-1;font-size:12.5px;color:var(--soft);margin-top:4px}
 </style>
 </head>
 <body>
@@ -740,7 +751,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
       <p class="eyebrow">Quiénes somos</p>
       <h2>Un semillero de Chacabuco, cerca del productor</h2>
       <p>Queremos que cada hectárea rinda lo que puede dar. Para eso elegimos las semillas para cada ambiente y te acompañamos con un equipo técnico, de la siembra al aprovechamiento.</p>
-      <p class="obj-cta">Contanos qué necesitás de tu lote y lo vemos juntos.</p><a class="sem-todo" href="mailto:info@fanseeds.com?subject=Consulta%20al%20equipo%20t%C3%A9cnico%20desde%20la%20web">Hablá con un técnico →</a>
+      <p class="obj-cta">Contanos qué necesitás de tu lote y lo vemos juntos.</p><a class="sem-todo" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20consultar%20a%20un%20t%C3%A9cnico" target="_blank" rel="noopener">Hablá con un técnico →</a>
     </div>
   </div>
   <div class="razones-cab"><p class="eyebrow">Por qué FAN Seeds</p><h3 class="razones-tit">Cinco razones para elegirnos</h3></div>
@@ -751,10 +762,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M9 23v-8M15 23V9M21 23v-5"/></svg><b>Números a la vista</b><span>Armá tu mezcla y mirá cuánto cuesta con la lista Productor vigente, en esta web.</span></li>
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h20v14H13l-6 5v-5H6z"/></svg><b>Un canal directo</b><span>Escribinos por WhatsApp o llamanos y te ayudamos a conseguir la semilla.</span></li>
   </ul>
-  <div class="acciones razones-acc"><a class="boton" href="#contacto">Pedí presupuesto</a><a class="sem-todo" href="mailto:info@fanseeds.com?subject=Consulta%20al%20equipo%20t%C3%A9cnico%20desde%20la%20web">Hablá con un técnico →</a></div>
+  <div class="acciones razones-acc"><a class="boton" href="#contacto">Pedí presupuesto</a><a class="sem-todo" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20consultar%20a%20un%20t%C3%A9cnico" target="_blank" rel="noopener">Hablá con un técnico →</a></div>
   <details class="mvv-plegado"><summary>Ver misión, visión y valores</summary>
   <div class="mvv">
-    <article><h3>Nuestra mirada</h3><p>Desde 2016 trabajamos como semillero en nuevas alternativas para el sector agropecuario. Con una visión sustentable e integrada, ofrecemos más de 25 especies para dar soluciones a productores agrícolas y ganaderos.</p></article>
+    <article><h3>Nuestra mirada</h3><p>Somos semillero desde 2016. Buscamos alternativas nuevas para el campo, con una mirada sustentable. Hoy ofrecemos más de 25 especies para productores agrícolas y ganaderos.</p></article>
     <article><h3>Misión</h3><p>Ofrecer semillas de calidad y compartir lo que sabemos para que cada productor siembre mejor. Lo hacemos junto a referentes del sector.</p></article>
     <article><h3>Visión</h3><p>Ser un semillero de referencia, por la innovación, la calidad y la responsabilidad con la que trabajamos en cada proceso.</p></article>
     <article><h3>Valores</h3><ul class="valores"><li><b>Responsabilidad.</b> Cumplimos lo que acordamos.</li><li><b>Integridad.</b> Recomendamos lo que le sirve a tu lote.</li><li><b>Cercanía.</b> Atendemos con buen trato y de cerca.</li><li><b>Rapidez.</b> Respondemos rápido.</li><li><b>Pasión por el campo.</b> Nos gusta lo que hacemos.</li></ul></article>
@@ -856,7 +867,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 </div></section>
 <section class="band campo" id="campo" data-vista="inicio"><div class="wrap">
   <h2 class="sec" data-e="En el campo">Nuestro trabajo, lote por lote</h2>
-  <p class="lead">Ensayos y pasturas de la línea FAN Seeds en la región pampeana.</p>
+  <p class="lead">Semillas y pasturas de la línea FAN Seeds en la región pampeana.</p>
   <div class="campo-grilla">
 <figure><picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el dron" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Ensayos de sorgo</figcaption></figure>
 <figure><picture><source type="image/webp" srcset="media/campo/sorgo-panojas.webp"><img src="media/campo/sorgo-panojas.jpg" alt="Lote de sorgo con panojas rojas, visto desde el dron" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Sorgo en madurez</figcaption></figure>
@@ -865,13 +876,14 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 <figure><picture><source type="image/webp" srcset="media/campo/andanas.webp"><img src="media/campo/andanas.jpg" alt="Pastura cortada en andanas" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Pasturas en andanas</figcaption></figure>
 <figure><picture><source type="image/webp" srcset="media/campo/molino.webp"><img src="media/campo/molino.jpg" alt="Molino de campo al amanecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
   </div>
+  <div class="sec-cta"><p>¿Querés saber cómo se comporta cada producto en tu zona? Preguntale al equipo técnico.</p><div class="acciones"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20saber%20c%C3%B3mo%20se%20comporta%20un%20producto%20en%20mi%20zona" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton boton-sec" href="#contacto">Pedí presupuesto</a></div></div>
 </div></section>
 <section class="band como" id="como-comprar" data-vista="inicio"><div class="wrap">
   <h2 class="sec" data-e="Cómo comprar">Tu semilla en tres pasos</h2>
   <ol class="pasos">
     <li><b>Contanos tu lote</b><span>Usá la guía de siembra o armá tu mezcla en la web. Si preferís, escribinos directamente.</span></li>
     <li><b>Te armamos el presupuesto</b><span>Con tu zona, las hectáreas y lo que querés sembrar, te lo pasamos.</span></li>
-    <li><b>Coordinamos la compra y la entrega</b><span>Te conectamos con quien te atiende y coordinamos la entrega.</span></li>
+    <li><b>Coordinamos la compra y la entrega</b><span>Te conectamos con quien te atiende.</span></li>
   </ol>
   <div class="acciones como-acc"><a class="boton" href="#contacto">Pedí presupuesto</a><a class="boton claro" href="https://wa.me/5492352525552?text=Hola%2C%20quiero%20consultar%20por%20semillas%20FAN%20Seeds.%20Mi%20zona%20es%3A%20" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>
 </div></section>
@@ -884,37 +896,38 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 </div></section>
 <section class="band oficina" id="oficina" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
-  <p class="lead">Los ensayos, los números de cada lote y, siempre, un mate.</p>
+  <p class="lead">Los números de cada lote, la planificación de la campaña y, siempre, un mate.</p>
   <div class="ofi-galeria">
     <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></picture></figure>
   </div>
 </div></section>
 <section class="band claves" id="claves" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Saber técnico">Claves técnicas</h2>
-  <p class="lead">Consejos prácticos de nuestro equipo técnico para usar en el lote. Si tenés una duda puntual, consultanos.</p>
+  <p class="lead">Consejos prácticos de nuestro equipo técnico para usar en el lote. Donde hay un número, va con su fuente. Si tenés una duda puntual, consultanos.</p>
   <div class="claves-grupos">
     <section><h3>Implantación</h3>
       <article><b>Cama firme, semilla superficial</b><p>La semilla forrajera es chica: si queda muy enterrada, nacen menos plantas. Prepará una cama firme y sembrá superficial.</p></article>
       <article><b>Sembrá temprano</b><p>Sembrá con el suelo templado y con humedad. Cada atraso demora el primer pastoreo y deja la pastura más expuesta a malezas y heladas.</p></article>
-      <article><b>Inoculá siempre la leguminosa</b><p>Cada leguminosa necesita su rizobio para fijar nitrógeno. Si sembrás al voleo, la semilla peleteada queda más protegida.</p></article>
-      <article><b>Pastura limpia al arranque</b><p>En los primeros meses, las malezas compiten fuerte con la pastura. Recorré el lote desde la emergencia y controlá a tiempo.</p></article>
+      <article><b>Inoculá la leguminosa</b><p>Cada leguminosa necesita su rizobio para fijar nitrógeno. Si sembrás al voleo, la semilla peleteada queda más protegida.</p></article>
+      <article><b>Malezas en alfalfa</b><p>En pasturas de alfalfa de la región semiárida, con presión baja de malezas la pérdida de rendimiento puede alcanzar el 70 %. Recorré el lote desde la emergencia y controlá a tiempo.</p><small class="clave-fuente">Fuente: INTA EEA Anguil · N. M. Rodríguez, J. C. Montoya y J. A. Caviglia, <i>Malezas en pasturas perennes en base a alfalfa; alternativas de manejo y su análisis económico</i>, 2002.</small></article>
     </section>
     <section><h3>Nutrición</h3>
-      <article><b>Fósforo: medilo antes de sembrar</b><p>Hacé un análisis de suelo antes de sembrar. Con fósforo bajo, conviene fertilizar.</p></article>
-      <article><b>Nitrógeno, siempre con fósforo</b><p>Los verdeos y las gramíneas usan mucho nitrógeno para crecer. Fertilizá con nitrógeno sin descuidar el fósforo.</p></article>
+      <article><b>Fósforo: medilo antes de sembrar</b><p>Hacé un análisis de suelo antes de sembrar. Con menos de 12 ppm de P Bray es muy probable que la pastura responda a la fertilización. La alfalfa alcanza sus máximos rendimientos con más de 25 ppm.</p><small class="clave-fuente">Fuente: UNER, Facultad de Ciencias Agropecuarias · C. E. Quintero y N. G. Boschetti, <i>Manejo del fósforo en pasturas</i>, 2005.</small></article>
+      <article><b>Nitrógeno con fósforo</b><p>Los verdeos y las gramíneas usan mucho nitrógeno para crecer. Fertilizá con nitrógeno sin descuidar el fósforo.</p></article>
     </section>
     <section><h3>Pastoreo</h3>
-      <article><b>Pastoreá en el momento justo</b><p>Cada macollo mantiene pocas hojas vivas a la vez: si esperás de más, las primeras se secan y se pierde pasto. Entrá antes de que eso pase.</p></article>
+      <article><b>Regla de las 3 hojas</b><p>En la mayoría de las gramíneas forrajeras templadas, cada macollo puede sostener tres hojas vivas. Con tres hojas, la pastura intercepta toda la luz: tenelo en cuenta para planificar el pastoreo.</p><small class="clave-fuente">Fuente: Unidad Integrada FCA (UNMdP)-INTA Balcarce · M. A. Marino, <i>Vuelven las pasturas: manejo y fertilización para nuevos modelos ganaderos</i>, Actas del Simposio Fertilidad 2017.</small></article>
       <article><b>Empaste: prevenilo con manejo</b><p>Alfalfa y tréboles pueden empastar. No entres con hacienda hambreada, cambiá de parcela con el pasto oreado y usá mezclas con gramíneas.</p></article>
-      <article><b>Cianhídrico en sorgo</b><p>Hay más riesgo en plantas jóvenes, en rebrotes, después de una helada o con sequía. Nunca entres con hacienda hambreada. Ante la duda, consultá a tu veterinario o al técnico.</p></article>
+      <article><b>Cianhídrico en sorgo</b><p>Hay más riesgo en plantas jóvenes, en rebrotes, después de una helada o con sequía. En general se recomienda pastorear cuando las plantas tienen más de 60 cm de altura. Nunca entres con hacienda hambreada y, ante la duda, consultá a tu veterinario o al técnico.</p><small class="clave-fuente">Fuente: INTA EEA Valle Inferior · F. Murray, J. J. Gallego, D. P. Miñón y R. A. Barbarossa, <i>Verdeos de verano para pastoreo o henificado</i>, Comunicaciones n.° 63, 2010.</small></article>
     </section>
     <section><h3>Semilla y reservas</h3>
       <article><b>Valor cultural</b><p>La pureza y el poder germinativo te dicen cuánta semilla viva hay en la bolsa. Con ese dato se ajustan los kilos por hectárea.</p></article>
-      <article><b>Semilla con rótulo oficial</b><p>El rótulo oficial informa variedad, poder germinativo y pureza. Pedilo siempre: es tu respaldo.</p></article>
+      <article><b>Semilla con rótulo oficial</b><p>El rótulo oficial informa variedad, poder germinativo y pureza. Pedilo: es tu respaldo.</p></article>
       <article><b>Picá en su punto</b><p>Para el silaje de maíz o sorgo, el momento de picado define la calidad. Consultá al técnico cuándo entrar con la picadora.</p></article>
     </section>
   </div>
   <p class="claves-firma">Equipo técnico FAN Seeds</p>
+  <div class="sec-cta"><p>¿Tenés una duda de manejo en tu lote? Escribile al equipo técnico.</p><div class="acciones"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20tengo%20una%20duda%20de%20manejo%20en%20mi%20lote" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton boton-sec" href="#contacto">Pedí presupuesto</a></div></div>
 </div></section>
 <section class="band" id="biblioteca" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Biblioteca">Biblioteca técnica</h2>
@@ -929,12 +942,14 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <article><h3>Malezas y protección</h3><ul><li>Modos de acción de los herbicidas</li><li>Control químico en pasturas</li><li>Control de malezas en Lotus tenuis</li><li>Tarjeta para el monitoreo de plagas</li></ul></article>
     <article><h3>Forrajes conservados</h3><ul><li>Forrajes conservados: manual técnico</li><li>Rollos: no todos son iguales</li><li>Silaje de maíz más energético</li><li>Tecnologías de henificación</li></ul></article>
   </div>
+  <div class="sec-cta"><p>¿No encontrás lo que buscás? Pedíselo al equipo técnico.</p><div class="acciones"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20pedir%20un%20material%20t%C3%A9cnico" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton boton-sec" href="#contacto">Pedí presupuesto</a></div></div>
 </div></section>
 <section class="band contacto" id="contacto" data-vista="inicio"><div class="wrap">
   <div>
     <h2 class="sec" data-e="Contacto">Hablemos de tu campo</h2>
     <p>Contanos tu zona, las hectáreas y para qué querés el lote. Un técnico te responde con la recomendación y el presupuesto.</p>
     <div class="acciones"><a class="boton" id="contacto-mail" href="mailto:info@fanseeds.com?subject=Pedido%20de%20presupuesto%20desde%20la%20web">Pedí presupuesto</a><a class="boton boton-sec" href="tel:+5492352525552">Llamanos</a><a class="boton boton-sec" id="contacto-wa" href="https://wa.me/5492352525552?text=Hola%2C%20quiero%20consultar%20por%20semillas%20FAN%20Seeds.%20Mi%20zona%20es%3A%20" target="_blank" rel="noopener">Escribinos por WhatsApp</a><button class="boton boton-sec" type="button" id="copiar2">Copiar el resumen de mi lote</button></div>
+  <p class="borrar-plan">Tu presupuesto, tu guía y tu planificación quedan guardados solo en este aparato. <button type="button" class="chico" id="borrar-plan">Borrar mi planificación</button></p>
   </div>
   <ul>
     <li><span>Correo</span><a href="mailto:info@fanseeds.com">info@fanseeds.com</a></li>
@@ -949,8 +964,8 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 </div></footer>
 
 <script src="guia-reglas.js?v=3"></script>
-<script src="precios-productor.js?v=3"></script>
-<script src="mezclas.js?v=3"></script>
+<script src="precios-productor.js?v=4"></script>
+<script src="mezclas.js?v=4"></script>
 <script>
 {
 try{document.getElementById("anio").textContent=Math.max(2027,new Date().getFullYear())}catch(e){}
@@ -978,47 +993,47 @@ const P=[
  {id:'fan-6125-plus',fam:'maiz',nom:'FAN 6125 PLUS',tipo:'Maíz híbrido simple · Bt11, Ga21, Mir162',img:'img/fan6125.jpg',m:['grano','silo'],u:'bolsa',ul:'bolsas de 80.000 semillas',
   d:{dens:1,precio:125,lab:70,fert:130,quim:75,rindeG:9,precioG:175,mant:25},silo:{rinde:15000,efic:85,aprov:190,conv:12,perfil:'picaFeb',usa:[1,2,3,4]},
   s:[9,10,12],usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Sembrá con el suelo a 10–12 °C o más y planificá que la floración no caiga en enero seco y caluroso.','Cuidá el agua del período crítico: 20 días antes y 20 después de la floración se define el rinde.','Ajustá la densidad al ambiente: de 25 mil pl/ha en lotes con limitantes a más de 60 mil en los mejores.','Para silo, picá con el grano en 3/4 de la línea de leche, cerca del 33 % de materia seca.']},
+  man:['Sembrá con el suelo a 10–12 °C o más y planificá que la floración no caiga en enero seco y caluroso.','Cuidá el agua del período crítico: 20 días antes y 20 después de la floración se define el rinde.','Ajustá la densidad al ambiente: de 25 mil pl/ha en lotes con limitantes a más de 60 mil en los mejores.','Para silaje, picá con el grano en 3/4 de la línea de leche, cerca del 33 % de materia seca.']},
  {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'media/campo/sorgo-panojas.jpg',m:['grano'],u:'kg',
   d:{dens:8,precio:7.86,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá con el suelo a 18 °C o más a 5 cm por 3 días: con menos, la emergencia es lenta y despareja.','Apuntá a 150–250 mil plantas logradas/ha según ambiente.','Grano con taninos y panoja compacta te protegen del daño de pájaros.','Para la hacienda, dalo partido o molido: entero, hasta el 50 % sale sin digerir.']},
  {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'img/fan274.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Para silo, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
+  man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
  {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:8.07,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
-  man:['Para silo, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
+  man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
  {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Para pastoreo, buscá 300–350 mil plantas/ha: más hoja y menos tallo.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-379-s',fam:'sorgos',nom:'FAN 379 S',tipo:'Sorgo silero con azúcar en tallo',img:'media/sorgo-276.jpg',m:['silo'],u:'kg',
   d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:15000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[2,3,4],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
-  man:['Para silo, la densidad va de 120 a 250 mil plantas/ha, según el ambiente.','Con hileras a 42–52 cm se cosecha hasta 50 % más forraje que sembrando a 70 cm.','Picalo con el grano lechoso-pastoso: sumás volumen sin resignar energía.','El silo de sorgo es pobre en proteína: en recría suplementá con expeller, harinas o urea.']},
+  man:['Para silaje, la densidad va de 120 a 250 mil plantas/ha, según el ambiente.','Con hileras a 42–52 cm se cosecha hasta 50 % más forraje que sembrando a 70 cm.','Picalo con el grano lechoso-pastoso: sumás volumen sin resignar energía.','El silo de sorgo es pobre en proteína: en recría suplementá con expeller, harinas o urea.']},
  {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero de rebrote muy alto',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:14000,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Para pastoreo, buscá 300–350 mil plantas/ha: más hoja y menos tallo.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'img/fan475.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:13000,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
-  man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.','En INTA Bordenave, BMR diferido con 5 kg de maíz dio 1,04 kg/día por novillito, aun en sequía.']},
+  man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.']},
  {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',
   d:{dens:18,precio:2.75,lab:55,fert:60,quim:40,rinde:15000,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
-  man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.','En INTA Bordenave, BMR diferido con 5 kg de maíz dio 1,04 kg/día por novillito, aun en sequía.']},
+  man:['El gen BMR baja la lignina: la digestibilidad sube 5–10 % frente a otros forrajeros.','Contá con algo menos de volumen que un no BMR, sobre todo en años malos.','Si lo diferís, usalo temprano (abril–mayo): más tarde aumentan las pérdidas por vuelco.']},
  {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'media/campo/moha.jpg',m:['forraje'],u:'kg',
   d:{dens:20,precio:0.76,lab:55,fert:50,quim:30,rinde:7000,efic:65,conv:14},perfil:'moha',s:[11,12,1],usa:[1,2,3],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá después de la última helada, con el suelo a unos 18 °C durante 3 días seguidos.','Usá 18–20 kg/ha en siembra convencional y hasta 30 kg/ha en directa, sobre cama limpia.','Para rollos, cortá entre inicio de panojamiento y grano lechoso.','Se pastorea a los 30–40 días, pero su raíz es superficial y sufre con el pisoteo.']},
  {id:'festuca',fam:'gram',nom:'Festuca alta',tipo:'Baguala INTA y Balerón',img:'media/campo/gramineas-1.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.9,.8],
-  d:{dens:15,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:9000,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
+  d:{dens:null,precio:6,lab:70,fert:110,quim:60,mant:60,rinde:9000,efic:65,conv:15},perfil:'fest',s:[3,4,5,8,9],usa:R(1,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi','todo']},
   man:['En mezcla con alfalfa, 10 kg/ha, a no más de 2 cm y con semilla analizada por festucosis.','Adelantá la siembra: sembrada el 10/3 dio 3.400 kg MS/ha más que la del 25/4 y persistió mejor.','Entrá con ~2,5 hojas verdes por macollo y sacá la hacienda con la pastura a 5–6 cm.','Pastoreá fuerte en agosto para frenar el encañado: la toxina de la festucosis se concentra en panojas.']},
  {id:'agropiro',fam:'gram',nom:'Agropiro alargado',tipo:'Gramínea perenne para bajos salinos',img:'media/campo/gramineas-2.jpg',m:['forraje'],u:'kg',vida:[.4,.8,1,1,1,.9,.9],
-  d:{dens:20,precio:3.47,lab:60,fert:70,quim:40,mant:30,rinde:6500,efic:60,conv:16},perfil:'agro',s:[3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
+  d:{dens:null,precio:3.47,lab:60,fert:70,quim:40,mant:30,rinde:6500,efic:60,conv:16},perfil:'agro',s:[3,4],usa:R(4,11),t:{obj:['pasto','suelo'],amb:['salino','bajo'],ep:['oi','todo']},
   man:['Sembrá en marzo–abril 20–25 kg/ha a ~1,5 cm; buscá más de 100 plantas/m².','Es el recurso para bajos salinos o sódicos: los tolera mejor que festuca y cebadillas.','Rotativo: entrá con 3 hojas verdes (unos 20 cm) y dejá un remanente de 5–8 cm.','Pastoreo intenso del 15/10 al 15/11 para que no encañe: la caña larga baja la calidad.']},
  {id:'pasto-ovillo',fam:'gram',nom:'Pasto ovillo',tipo:'Facón y Oberon',img:'media/campo/gramineas-3.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,1,.85],
   d:{dens:10,precio:6.25,lab:70,fert:100,quim:60,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,8,9],usa:R(3,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Sembralo bien superficial: el logro cae de 33 % a 0,6 cm a solo 7 % a 3,8 cm de profundidad.','Apuntá a 150–200 plantas/m²: es de implantación lenta y su semilla es chica.','Ponelo en lomas sin encharcamiento: aguanta sequía moderada pero no inundación ni salinidad.','Elegí el cultivar por sanidad de hoja; resiste bien el sombreado.']},
  {id:'cebadilla',fam:'gram',nom:'Cebadilla criolla Fierro Plus',tipo:'Gramínea perenne de otoño e invierno',img:'media/campo/pastura-corte.jpg',m:['forraje'],u:'kg',vida:[.6,1,1,.8],
-  d:{dens:25,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
+  d:{dens:null,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Sembrá en otoño lo más temprano posible: 5 kg/ha en mezcla con alfalfa o 15–25 kg/ha pura, a 1,5 cm o menos.','Curá la semilla contra el carbón de la panoja: así cuidás la resiembra futura.','Rotativo con menos de 5 días de ocupación, remanente de 5–8 cm y 3 a 6 semanas de descanso.','Cerrá el potrero en primavera para que semille: su resiembra natural sostiene la pastura.']},
  {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/campo/raigras-espiga.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
   d:{dens:20,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
@@ -1027,7 +1042,7 @@ const P=[
   d:{dens:22,precio:1.45,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
   man:['Semilla chica: sembrala a no más de 1 cm, con rueda compactadora y cama firme.','Macolla más que el tetraploide, con hoja fina; es más rústico y de ciclo corto a intermedio.','Sembrado en la 1.ª quincena de marzo con buena fertilidad, se pastorea a fines de abril.','Pastoreá con 2½–3 hojas por macollo; si lo dejás semillar, la resiembra rebrota en febrero.']},
  {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'media/campo/verdeo-lineas.jpg',m:['forraje'],u:'kg',
-  d:{dens:28,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
+  d:{dens:null,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
   man:['Hoja ancha, más palatable y de ciclo más largo; rinde más con buena humedad y fertilidad.','Exigí semilla pesada (más de 3,5 g las 1000) para descartar mezcla con raigrás diploide.','Sembrá de fin de febrero a mediados de marzo, 20 kg/ha a 1 cm o menos; nunca mezcles urea con la semilla.','Fertilizá con N a la siembra y en agosto; para silo, cortá antes del 10 de octubre.']},
  {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'U16, FU15 y Calprose Soberana',img:'media/campo/avena-cosecha.jpg',m:['forraje'],u:'kg',
   d:{dens:90,precio:0.53,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
@@ -1037,7 +1052,7 @@ const P=[
   man:['Es el más tardío de los verdeos: encaña tarde, macolla bien y rebrota excelente.','Va bien en campos difíciles: tolera salinidad moderada, frío y sequía.','Su punto débil es el pulgón verde: monitorealo seguido en el lote.','Densidad según fecha: 180 plantas/m² temprano, 200 intermedio y 250 tardío.']},
  {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:90,precio:.825,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
-  man:['Como cultivo de servicio dio 12.546 kg MS/ha al secado, el más alto de 5 especies en INTA Villegas.','Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
+  man:['Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
  {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'media/servicio.jpg',m:['servicio'],u:'kg',
   d:{dens:70,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
@@ -1069,13 +1084,13 @@ const P=[
   d:{dens:18,precio:7.48,lab:80,fert:120,quim:90,mant:80,rinde:14000,efic:65,conv:13},perfil:'alf6',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv','todo']},
   man:['En pampa húmeda, 15 a 18 kg/ha en mezcla con 10 kg/ha de festuca, 5 de cebadilla y 1 de trébol blanco.','No la entierres: hasta 1,5 cm en suelos franco-arcillosos y hasta 2,5 cm en franco-arenosos.','Usala con 10 % de floración; en otoño-invierno, cuando el rebrote de corona tenga 3 a 5 cm.','Pastoreo rotativo, nunca continuo, dejando 6 a 10 cm de remanente para que la pastura persista.']},
  {id:'trebol-blanco-zapican',fam:'leg',nom:'Trébol blanco Zapicán',tipo:'Trébol blanco estolonífero',img:'media/trebol.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
-  d:{dens:3,precio:7.28,lab:50,fert:80,quim:40,mant:40,rinde:7000,efic:65,conv:13},perfil:'tb',s:[3,4,5],usa:R(3,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['todo']},
+  d:{dens:null,precio:7.28,lab:50,fert:80,quim:40,mant:40,rinde:7000,efic:65,conv:13},perfil:'tb',s:[3,4,5],usa:R(3,12),t:{obj:['pasto'],amb:['media','bajo'],ep:['todo']},
   man:['En la mezcla con alfalfa y gramíneas, 1 kg/ha; puro, unos 2 kg/ha.','Semilla muy chica: su óptimo es 0,8 cm; a 2,5 cm el logro baja a 28 % y a 3,75 cm, casi a cero.','En siembra directa es la leguminosa más sensible a morir por desecación en marzo: mejor abril.','Apuntá a 30 % de trébol y 70 % de gramíneas en la pastura.']},
  {id:'trebol-rojo',fam:'leg',nom:'Trébol rojo',tipo:'Trébol de vida corta',img:'media/trebol.jpg',m:['forraje'],u:'kg',vida:[.7,1,.6],
-  d:{dens:9,precio:6.32,lab:60,fert:90,quim:50,mant:40,rinde:9000,efic:65,conv:13},perfil:'tr',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
+  d:{dens:null,precio:6.32,lab:60,fert:90,quim:50,mant:40,rinde:9000,efic:65,conv:13},perfil:'tr',s:[3,4,8,9],usa:[1,2,3,4,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['Sembralo a 1,25–2,5 cm: con 3,75 cm la implantación cae del 56–62 % al 22 %.','Puro, de 12 a 20 kg/ha; en mezcla con gramíneas o cereal, menos de 10 kg/ha.','Planificalo como pradera corta: vive 2 a 3 años y su raíz poco profunda lo hace sensible a sequía.','Usalo con 25 % de floración o 25–30 cm, en rotativo y con gramínea: solo puede empastar.']},
  {id:'lotus-tenuis',fam:'leg',nom:'Lotus tenuis',tipo:'Leguminosa para bajos',img:'media/campo/lotus-lote.jpg',m:['forraje'],u:'kg',vida:[.3,.8,1,1,.9,.9],
-  d:{dens:7,precio:8.48,lab:50,fert:60,quim:30,mant:20,rinde:6000,efic:60,conv:14},perfil:'lot',s:[3,4,5],usa:[1,2,3,4,11,12],t:{obj:['pasto'],amb:['bajo','salino'],ep:['pv']},
+  d:{dens:null,precio:8.48,lab:50,fert:60,quim:30,mant:20,rinde:6000,efic:60,conv:14},perfil:'lot',s:[3,4,5],usa:[1,2,3,4,11,12],t:{obj:['pasto'],amb:['bajo','salino'],ep:['pv']},
   man:['Es la leguminosa para bajos: tolera encharcamiento, salinidad y alcalinidad, y se resiembra sola.','Para promoverlo, limpiá el lote en junio–julio: nace a fines de agosto.','Al voleo se implantó con 2 kg/ha de semilla escarificada, inoculada y peleteada.','Pastoreos intensos con descanso, como la alfalfa: el pastoreo continuo no favorece su persistencia.']},
  {id:'lotus-corniculatus',fam:'leg',nom:'Lotus corniculatus',tipo:'Leguminosa perenne',img:'media/campo/lotus-flor.jpg',m:['forraje'],u:'kg',vida:[.5,.9,1,.9,.8],
   d:{dens:8,precio:7.64,lab:60,fert:80,quim:40,mant:30,rinde:7000,efic:62,conv:14},perfil:'lot',s:[3,4],usa:[1,2,3,4,10,11,12],t:{obj:['pasto'],amb:['loma','media'],ep:['pv']},
@@ -1104,18 +1119,18 @@ const CAT=[
   nota:'* En trámite de inscripción. Escala: ★★★ tolerante · ★★★★ resistente.'},
  {id:'gram',tit:'Gramíneas',txt:1,cols:[['Agropiro alargado','agropiro'],['Festuca alta Balerón','festuca'],['Festuca alta Baguala INTA','festuca'],['Pasto ovillo Facón','pasto-ovillo'],['Pasto ovillo Oberon','pasto-ovillo'],['Cebadilla criolla Fierro Plus','cebadilla'],['Raigrás perenne Infinity','raigras-perenne']],secs:[
   ['Descripción',[['Ciclo de producción','Otoño, invierno y primavera (centro y noreste de Buenos Aires)','Largo, con picos en primavera y otoño','s/d','Largo','s/d','s/d','s/d'],['Porte','s/d','Semipostrado','s/d','s/d','s/d','s/d','s/d'],['Vigor inicial','s/d','Bueno','s/d','s/d','s/d','s/d','s/d'],['Macollaje','s/d','Alta densidad de macollos','s/d','s/d','s/d','s/d','s/d'],['Hojas','s/d','Verdes, intermedias a anchas','s/d','s/d','s/d','s/d','s/d'],['Producción de forraje','Alta para suelos con limitantes; alta calidad en estado vegetativo','Alta a lo largo del ciclo','s/d','Alta','s/d','s/d','s/d'],['Persistencia','s/d','s/d','s/d','Destacada','s/d','s/d','s/d'],['Adaptación','Bajos alcalino-sódicos y con mal drenaje; soporta sequía estival, inundación invernal y salinidad','s/d','s/d','Veranos secos e inviernos fríos (seleccionado en el sur de Buenos Aires)','s/d','s/d','s/d']]],
-  ['Comportamiento sanitario',[['Roya de la hoja y del tallo','s/d','Tolerante','s/d','s/d','s/d','s/d','s/d'],['Sanidad en hoja','s/d','Mejor que El Palenque','s/d','Destacada','s/d','s/d','s/d'],['Plagas a vigilar','s/d','Pulgón en la implantación','s/d','s/d','s/d','s/d','s/d']]],
+  ['Comportamiento sanitario',[['Roya de la hoja y del tallo','s/d','Tolerante','s/d','s/d','s/d','s/d','s/d'],['Sanidad en hoja','s/d','s/d','s/d','Destacada','s/d','s/d','s/d'],['Plagas a vigilar','s/d','Pulgón en la implantación','s/d','s/d','s/d','s/d','s/d']]],
   ['Manejo',[['Época de siembra','Fines de febrero a mediados de marzo','s/d','s/d','s/d','s/d','s/d','s/d'],['Densidad pura (kg/ha)','15–35 (40 en sitios de baja calidad)','s/d','s/d','s/d','s/d','s/d','s/d'],['Densidad en mezcla (kg/ha)','s/d','10 (con alfalfa)','10 (con alfalfa)','s/d','s/d','5 (con alfalfa)','s/d'],['Plantas/m² objetivo','300','s/d','s/d','s/d','s/d','s/d','s/d'],['Peso de mil semillas (g)','6','s/d','s/d','s/d','s/d','s/d','s/d'],['Fertilización','s/d','Fósforo si el suelo lo necesita; urea 100–120 kg/ha al macollaje','s/d','s/d','s/d','s/d','s/d'],['Pastoreo','Primero temprano, a inicio de macollaje, con carga alta y poco tiempo; intenso del 15/10 al 15/11, a 6–10 cm','s/d','s/d','s/d','s/d','s/d','s/d'],['Mezclas recomendadas','s/d','Trébol rojo, trébol blanco o alfalfa','s/d','Cebadilla, raigrás perenne, festuca alta, alfalfas y tréboles','s/d','s/d','s/d']]]],
-  nota:'Datos de las fichas técnicas de cada cultivar (Agropiro alargado, con fuentes INTA; Festuca alta Balerón; Pasto ovillo Facón). s/d: sin dato todavía: faltan las fichas técnicas de Baguala INTA, Oberon, Fierro Plus e Infinity.'},
+  nota:'Datos de las fichas técnicas de cada cultivar. s/d: sin dato. Si necesitás una ficha técnica, pedila a nuestro equipo técnico.'},
  {id:'leg',tit:'Leguminosas',txt:1,cols:[['Alfalfa Monarca','alfalfa-monarca'],['Alfalfa Aurora','alfalfa-aurora'],['Alfalfa Victoria','alfalfa-victoria'],['Trébol blanco Zapicán','trebol-blanco-zapican'],['Trébol rojo','trebol-rojo'],['Lotus corniculatus','lotus-corniculatus'],['Lotus tenuis','lotus-tenuis']],secs:[
   ['Descripción',[['Grupo de reposo invernal','8 · reposo corto (latencia baja)','6 · intermedio','s/d','s/d','s/d','s/d','s/d'],['Ciclo de crecimiento','Primavera, verano y otoño','Mayor producción en primavera y comienzo del verano','s/d','s/d','s/d','s/d','s/d'],['Porte','Erecto y semierecto, ramificado','s/d','s/d','s/d','s/d','s/d','s/d'],['Tamaño de corona','Medio a chico','s/d','s/d','s/d','s/d','s/d','s/d'],['Rebrote','Excelente','Rápido y vigoroso a la salida del invierno','s/d','s/d','s/d','s/d','s/d'],['Calidad','Excelente','Alta relación hoja/tallo, alta digestibilidad y muy buen aporte proteico','s/d','s/d','s/d','s/d','s/d'],['Palatabilidad','Excelente','s/d','s/d','s/d','s/d','s/d','s/d'],['Pastoreo directo','Muy buena resistencia','Muy buena tolerancia al pisoteo','s/d','s/d','s/d','s/d','s/d'],['Persistencia','s/d','Excelente','s/d','s/d','s/d','s/d','s/d'],['Usos','Pastoreo directo y mecánico, heno y silaje','Pastoreo directo, heno y henolaje','s/d','s/d','s/d','s/d','s/d'],['Adaptación','Clima templado cálido a templado frío; suelos profundos y bien drenados','Zonas templadas y distintos tipos de suelo; muy buena plasticidad','s/d','s/d','s/d','s/d','s/d']]],
   ['Comportamiento sanitario',[['Sanidad general','s/d','Muy buena; alta resistencia a enfermedades de corona y raíz','s/d','s/d','s/d','s/d','s/d']]],
   ['Manejo',[['Época de siembra','Otoño','s/d','s/d','s/d','s/d','s/d','s/d'],['Plantas/m² objetivo','250 en mezcla · 400 pura','s/d','s/d','s/d','s/d','s/d','s/d'],['Densidad (kg/ha)','15–18 en mezcla','15–18 en mezcla','15–18 en mezcla','1 en mezcla · 2 puro','s/d','s/d','s/d'],['Peso de mil semillas (g)','2,2','s/d','s/d','s/d','s/d','s/d','s/d'],['Antes de sembrar','Análisis de suelo: materia orgánica, fósforo, nitrógeno, azufre y pH','s/d','s/d','s/d','s/d','s/d','s/d'],['Momento de pastoreo','Al 10 % de floración','s/d','s/d','s/d','s/d','s/d','s/d'],['Mezclas recomendadas','Pampa húmeda: festuca alta, cebadilla criolla y trébol blanco','Ideal con gramíneas','s/d','s/d','s/d','s/d','s/d']]]],
-  nota:'Datos de las fichas técnicas de Alfalfa Monarca y Alfalfa Aurora. s/d: sin dato todavía: faltan las fichas técnicas de Alfalfa Victoria, Trébol blanco Zapicán, Trébol rojo, Lotus corniculatus y Lotus tenuis.'},
+  nota:'Datos de las fichas técnicas de Alfalfa Monarca y Alfalfa Aurora. s/d: sin dato. Si necesitás una ficha técnica, pedila a nuestro equipo técnico.'},
  {id:'verd',tit:'Raigrás y tricepiro',txt:1,cols:[['Raigrás anual E284','raigras-diploide'],['Raigrás anual Bolt','raigras-diploide'],['Raigrás anual Lazo','raigras-tetraploide'],['Tricepiro','tricepiro']],secs:[
   ['Descripción',[['Tipo','Diploide westerwoldico','Diploide','Tetraploide','s/d'],['Ciclo','Corto, de floración muy temprana','s/d','s/d','s/d'],['Uso','Verdeo hasta fin de invierno, puro o con avena','s/d','s/d','s/d'],['Adaptación','Ambientes de menor potencial y manejos poco controlados','s/d','s/d','s/d']]],
   ['Manejo',[['Época de siembra','Temprano en el otoño','s/d','s/d','s/d'],['Densidad (kg/ha)','20–25','s/d','s/d','s/d'],['Plantas/m² objetivo','500','s/d','s/d','s/d'],['Peso de mil semillas (g)','1,8','s/d','s/d','s/d'],['Siembra','En línea, a 0,5–1 cm de profundidad','s/d','s/d','s/d'],['Fertilización','Nitrógeno en dosis altas después de cada pastoreo','s/d','s/d','s/d'],['Pastoreo','Rotativo, para un buen rebrote','s/d','s/d','s/d'],['Mezclas recomendadas','Avena, trébol alejandrino o trébol persa','s/d','s/d','s/d']]]],
-  nota:'Datos de la ficha técnica de Raigrás anual E284; el tipo (diploide o tetraploide) de Bolt y Lazo, del catálogo de productos. s/d: sin dato todavía: faltan las fichas técnicas de Bolt, Lazo y Tricepiro. Las avenas están en su propia pestaña.'},
+  nota:'Datos de la ficha técnica de Raigrás anual E284; el tipo (diploide o tetraploide) de Bolt y Lazo, del catálogo de productos. s/d: sin dato. Las avenas están en su propia pestaña.'},
  {id:'avena',tit:'Avenas',cols:[['U16','avenas'],['FU15','avenas'],['Calprose Soberana','avenas']],secs:[
   ['Descripción',[['Ciclo','Corto','Corto','Intermedio'],['Porte','Erecto','Erecto','Semierecto'],['Altura (m)','1,6','1,5','1,4'],['Macollaje','Alto','Alto','Alto']]],
   ['Comportamiento sanitario',[['Roya amarilla','***','***','***'],['Roya anaranjada','****','****','****'],['Roya del tallo','***','***','***'],['Septoria de la hoja','***','***','***'],['Mancha amarilla','****','****','****'],['Fusarium de la espiga','***','***','***']]],
@@ -1136,7 +1151,7 @@ const hojaDe=(c,i)=>{const tipo=c.secs.find(s=>s[0]==='Tipo'),fam={sorgo:'Sorgo'
  return `<article class="hoja"><header class="hj-cab"><small>${fam}</small><h4>${c.cols[i][0]}</h4>${tt}</header><div class="hj-cuerpo">${cards}<aside class="hj-nota">${c.nota}</aside></div></article>`;};
 const fichaDe=p=>{const c=CAT.find(c=>c.cols.some(x=>x[1]===p.id));const amb=AMB.filter(a=>a[2].includes(p.id)).map(a=>a[0]);
  if(!c&&!amb.length)return '';
- return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?(()=>{const i=c.cols.findIndex(x=>x[1]===p.id);return c.secs.some(s=>s[1].some(r=>r[i+1]!=='s/d'))?hojaDe(c,i):'<p class="ft-nota">Ficha técnica en preparación: todavía no tenemos los datos de este producto.</p>'})():'<p class="ft-nota">Del Catálogo FAN Seeds.</p>'}`;};
+ return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?(()=>{const i=c.cols.findIndex(x=>x[1]===p.id);return c.secs.some(s=>s[1].some(r=>r[i+1]!=='s/d'))?hojaDe(c,i):'<p class="ft-nota">Ficha técnica: pedila a nuestro equipo técnico.</p>'})():'<p class="ft-nota">Del Catálogo FAN Seeds.</p>'}`;};
 if($('fichas-tabs')){
  $('fichas-amb').innerHTML=AMB.map(a=>`<article><h3>${a[0]}</h3><small>${a[1]}</small><p>${a[3]}</p></article>`).join('');
  $('fichas-tabs').innerHTML=CAT.map((c,i)=>`<button type="button" role="tab" id="tab-${c.id}" aria-controls="fichas-tabla" tabindex="${i?-1:0}" data-t="${c.id}" aria-selected="${i?'false':'true'}">${c.tit}</button>`).join('');
@@ -1148,6 +1163,7 @@ if($('fichas-tabs')){
 // estado guardado en este dispositivo
 let S={sel:'alfalfa-monarca',fam:'leg',ha:50,ov:{},modo:{}};
 try{const g=JSON.parse(localStorage.getItem('fs-plan-1')||'null');if(g&&byId[g.sel])S={...S,...g}}catch(e){}
+S.usado=0;
 const guardar=()=>{try{localStorage.setItem('fs-plan-1',JSON.stringify(S))}catch(e){}};
 
 const modoDe=p=>{const m=S.modo[p.id];return p.m.includes(m)?m:p.m[0]};
@@ -1271,7 +1287,7 @@ function guEvaluar(c){
  const vivas=out.filter(x=>!x.fuera).sort((p,q)=>q.s-p.s);
  return {top:vivas.slice(0,3),fuera:out.filter(x=>x.fuera),glob};
 }
-const guFuente=id=>{const f=GR.fuentes[id];return f?`${f.titulo}. ${f.autor}, ${f.anio}. ${f.region}.${f.verificado?'':' <em>Cita a verificar.</em>'}`:id};
+const guFuente=id=>{const f=GR.fuentes[id];return f&&f.verificado?`${f.titulo}. ${f.autor}, ${f.anio}. ${f.region}.`:''};
 function guResumenTxt(c,ev){
  const l=['Pedido de presupuesto desde la web de FAN Seeds',''];
  GQ.forEach(q=>{if(q.k in c){const v=c[q.k];l.push(`${q.t.replace(/[¿?]/g,'')}: ${v==='nose'?'No sé':guEtq(q,v)}`)}});
@@ -1296,7 +1312,7 @@ function guResultado(){
   ${x.ver.length?`<h4>Verificá antes de sembrar</h4><ul class="ver">${x.ver.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
   ${prod}
   <div class="gu-acc">${plan&&byId[plan]?`<button type="button" class="boton" data-plan="${plan}">Ver el producto</button>`:''}</div>
-  <details><summary>Fuentes y reglas</summary><ul>${[a.fuente,...x.reg.map(r=>r.fuente)].filter((v,j,s)=>s.indexOf(v)===j).map(f=>`<li>${guFuente(f)}</li>`).join('')}</ul><p>Reglas aplicadas: ${x.reg.map(r=>r.id).join(', ')||'—'} · revisión ${GR.revisado}</p></details></article>`};
+  <details><summary>Fuentes y reglas</summary><ul>${[a.fuente,...x.reg.map(r=>r.fuente)].filter((v,j,s)=>s.indexOf(v)===j).map(guFuente).filter(Boolean).map(t=>`<li>${t}</li>`).join('')}</ul><p>Reglas aplicadas: ${x.reg.map(r=>r.id).join(', ')||'—'} · revisión ${GR.revisado}</p></details></article>`};
  const txt=guResumenTxt(c,ev);
  $('gu-res').innerHTML=`<div class="gu-lote"><div><h3>Tu lote</h3><ul class="gu-chips">${chips||'<li>Sin datos</li>'}</ul></div><div class="gu-edit"><button type="button" class="boton boton-sec" data-paso="0">Editar objetivo</button><button type="button" class="boton boton-sec" data-paso="1">Editar lote</button></div></div>
  ${ev.glob.alerta.map(z=>`<p class="gu-alerta ${z.n==='alto'?'alto':''}" role="note">${z.t}</p>`).join('')}
@@ -1334,11 +1350,11 @@ function pintarPlan(){
  const p=byId[S.sel], m=modoDe(p), r=calc(p,m), v=r.v, ov=S.ov[p.id]||{};
  {const F=famOf(p.fam),sb=(F.sub||[]).find(s=>s.id===p.fam);$('pfam').textContent=F.nom+(sb?' · '+sb.nom:'');}
  $('pnom').lastChild.nodeType===3?$('pnom').lastChild.textContent=p.nom:$('pnom').append(p.nom);
- $('ptipo').innerHTML=p.tipo+(p.conf?' <span class="aviso">Ficha técnica en preparación: valores a confirmar</span>':'');
+ $('ptipo').innerHTML=p.tipo+(p.conf?' <span class="aviso">Ficha técnica: pedila a nuestro equipo técnico</span>':'');
  const NM={grano:'Grano',silo:'Silo de planta entera',forraje:'Pastoreo',servicio:'Cultivo de servicio'};
  $('modos').innerHTML=p.m.length>1?p.m.map(x=>`<button type="button" data-m="${x}" aria-pressed="${x===m}">${NM[x]}</button>`).join(''):'';
  const ha=`<div class="campo${''}"><label for="c-ha">Superficie del lote<small>hectáreas</small></label><input id="c-ha" data-k="ha" type="number" inputmode="decimal" min="0" step="1" value="${S.ha}"></div>`;
- $('datos').innerHTML='<h3>Tu lote</h3>'+ha+campos(p,m).map(([t,cs])=>`<h3>${t}</h3>`+cs.map(([k,l,u,st])=>`<div class="campo${k in ov?' cambiado':''}"><label for="c-${k}">${l}<small>${u}</small></label><input id="c-${k}" data-k="${k}" type="number" inputmode="decimal" min="0" step="${st}" value="${+(+v[k]).toFixed(3)}"></div>`).join('')).join('')
+ $('datos').innerHTML='<h3>Tu lote</h3>'+ha+campos(p,m).map(([t,cs])=>`<h3>${t}</h3>`+cs.map(([k,l,u,st])=>`<div class="campo${k in ov?' cambiado':''}"><label for="c-${k}">${l}<small>${u}</small></label><input id="c-${k}" data-k="${k}" type="number" inputmode="decimal" min="0" step="${st}" ${v[k]==null?'value="" placeholder="Cargá tu dosis" title="Cargá tu dosis o consultá al técnico"':`value="${+(+v[k]).toFixed(3)}"`}>${k==='dens'&&v[k]==null?'<small class="dens-vacia">Cargá tu dosis o consultá al técnico.</small>':''}</div>`).join('')).join('')
   +(p.vida&&m==='forraje'?`<p class="nota">Vida útil de ${p.vida.length} años: la implantación se reparte en cuotas anuales iguales con la tasa indicada.</p>`:m==='forraje'||m==='silo'?'<p class="nota">Cultivo anual: la implantación se imputa entera a la campaña.</p>':'')
   +`<div class="botones"><button type="button" class="chico" id="reset">Volver a los valores de referencia</button><button type="button" class="chico" id="copiar">Copiar resumen</button></div>`;
  pintarRes(p,m,r);
@@ -1403,7 +1419,7 @@ $('datos').addEventListener('change',()=>pintarFams());
 
 function resumen(){
  const p=byId[S.sel],m=modoDe(p),r=calc(p,m),v=r.v;
- const l=[`Planificación FAN Seeds: ${p.nom} (${p.tipo})`,`Lote: ${nf(S.ha)} ha`,`Densidad: ${nf(v.dens,1)} ${p.u==='kg'?'kg':'bolsas'}/ha`,`Implantación: ${usd(r.impl)}/ha`];
+ const l=[`Planificación FAN Seeds: ${p.nom} (${p.tipo})`,`Lote: ${nf(S.ha)} ha`,(v.dens==null?'Densidad: consultá al técnico':`Densidad: ${nf(v.dens,1)} ${p.u==='kg'?'kg':'bolsas'}/ha`),`Implantación: ${usd(r.impl)}/ha`];
  if(m==='grano')l.push(`Rinde esperado: ${nf(v.rindeG,1)} t/ha`,`Margen bruto: ${usd(r.margen)}/ha`,`Rinde de indiferencia: ${nf(r.indif,1)} t/ha`);
  else if(m==='servicio')l.push(`Biomasa: ${nf(v.bio)} kg MS/ha`,`Costo de la cobertura: ${usd(r.costoT,1)}/t MS`);
  else l.push(`Producción en año pleno: ${nf(v.rinde)} kg MS/ha`,`Costo del pasto: ${usd(r.costoKg,3)}/kg MS`,`Margen estimado: ${usd(r.margen)}/ha/año`);
@@ -1420,12 +1436,18 @@ window.fsMailContacto=function(){
  const a=$('contacto-mail');if(!a)return;
  const partes=['Hola, quiero pedir presupuesto.','','Mi zona:','Superficie (ha):','Producto o mezcla de interés:','Consulta:'];
  const pr=$('pr-txt'),hayPr=pr&&pr.value&&$('pr-filas')&&$('pr-filas').querySelector('select');
- if(hayPr)partes.push('','Presupuesto que armé en la web:',pr.value);
+ if(hayPr&&window.fsPrTocado)partes.push('','Presupuesto que armé en la web:',pr.value);
  if(S.usado&&byId[S.sel]){const p=byId[S.sel];partes.push('','Producto que miré en la web: '+p.nom+(p.tipo?' ('+p.tipo+')':''))}
- const gu=$('gu-txt');if(gu&&gu.value&&!$('gu-res').hidden)partes.push('','Resultado de la guía de siembra:',gu.value);
+ const gu=$('gu-txt');if(window.fsGuTocado&&gu&&gu.value&&!$('gu-res').hidden)partes.push('','Resultado de la guía de siembra:',gu.value);
  a.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent(partes.join('\n')+'\n');
 };
 $('contacto-mail').addEventListener('click',()=>fsMailContacto());
+// lo guardado en el aparato entra al correo solo si se usó en esta visita
+['input','change'].forEach(ev=>$('presupuesto').addEventListener(ev,()=>{window.fsPrTocado=1}));
+$('presupuesto').addEventListener('click',e=>{if(e.target.closest('[data-x],[data-mz],#pr-agregar'))window.fsPrTocado=1});
+['change','click'].forEach(ev=>$('guia').addEventListener(ev,()=>{window.fsGuTocado=1}));
+$('presu-acc').addEventListener('click',e=>{if(e.target.closest('[data-agregar]'))window.fsPrTocado=1});
+$('borrar-plan').addEventListener('click',()=>{if(!confirm('¿Borrar el presupuesto, la guía y la planificación guardados en este aparato?'))return;['fs-plan-1','fs-guia-1','fs-presu-1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 try{new MutationObserver(()=>fsMailContacto()).observe($('gu-res'),{childList:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
 setTimeout(fsMailContacto,0);
 
@@ -1449,7 +1471,7 @@ function pintarMezclas(){
  $('mz-lista').innerHTML=ls.map(m=>`<article class="mz-card">
   <span class="mz-amb">${m.amb.join(' · ')}</span>
   <h3>${esc(m.nom)}</h3><p class="mz-uso">${esc(m.uso)}</p>
-  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a><b>${c.rango?c.rango+' kg/ha':c.dosis!=null?nf(c.dosis,c.dosis%1?1:0)+' kg/ha':'a definir'}</b></li>`).join('')}</ul>
+  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a><b>${c.rango?c.rango+' kg/ha':c.dosis!=null?nf(c.dosis,c.dosis%1?1:0)+' kg/ha':'consultá al técnico'}</b></li>`).join('')}</ul>
   <h4>Recomendaciones técnicas</h4><ul class="mz-recs">${m.recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
   <details><summary>De dónde sale</summary><p>${esc(m.base)}.</p><ul>${m.comp.map(c=>`<li>${esc(nomProd(c.p))}: ${esc(c.fuente)}</li>`).join('')}</ul></details>
   <button type="button" class="boton" data-mz="${m.id}">Presupuestar esta mezcla</button>
@@ -1474,7 +1496,7 @@ function pintarPresu(){
   <td><button type="button" class="pr-x" data-x="${i}" aria-label="Quitar">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="pr-vacio">Elegí una mezcla o agregá productos.</td></tr>';
  const sub=rs.reduce((a,r)=>a+(r.sub||0),0),iva=sub*FP.iva/100,faltan=rs.filter(r=>r.falta&&!r.agot).length;
  $('pr-tot').innerHTML=`<div><span>Subtotal sin IVA</span><b>US$ ${nf(sub)}</b></div><div><span>IVA ${FP.iva} %</span><b>US$ ${nf(iva)}</b></div><div class="pr-total"><span>Total</span><b>US$ ${nf(sub+iva)}</b></div><div><span>Por hectárea, sin IVA</span><b>US$ ${nf(PR.ha?sub/PR.ha:0,1)}</b></div>${faltan?`<p class="pr-falta">${faltan===1?'Falta la dosis de un producto':`Falta la dosis de ${faltan} productos`}: el total todavía no lo incluye.</p>`:''}`;
- const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${String(r.f.dosis).replace('.',',')} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
+ const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis, consultá al técnico`:`- ${r.it.nom}: ${String(r.f.dosis).replace('.',',')} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
  $('pr-txt').value=txt;
  $('pr-mail').href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent(txt);
  prGuardar();if(window.fsMailContacto)fsMailContacto();
@@ -1492,7 +1514,7 @@ $('pr-filas').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)ret
 $('pr-filas').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(b){PR.filas.splice(+b.dataset.x,1);pintarPresu()}});
 $('pr-agregar').addEventListener('click',()=>{PR.filas.push({cod:FP.items[0].cod,dosis:''});pintarPresu()});
 $('pr-copiar').addEventListener('click',async()=>{const t=$('pr-txt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('pr-copiar').textContent='Copiado';setTimeout(()=>$('pr-copiar').textContent='Copiar presupuesto',1600)});
-const notaPresu=()=>`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}: de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Las dosis son referencias del catálogo; ajustalas con tu técnico.`;
+const notaPresu=()=>(FP.vivo===false?`Precios de referencia al ${fechaL(FP.leida)}. Pedí presupuesto para la lista vigente. Son`:`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}:`)+` de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Las dosis son referencias del catálogo; ajustalas con tu técnico.`;
 $('pr-nota').textContent=notaPresu();
 // en la ficha del producto: precio y acceso al presupuesto
 const _pintarPlan=pintarPlan;
@@ -1508,7 +1530,7 @@ fetch('https://dlwdjpmaalznpbwboemt.supabase.co/functions/v1/precios-web',{cache
  FP.items.forEach(it=>{const x=m.get(it.cod);if(x&&x.precio>0){it.precio=x.precio;it.agotado=!!x.agotado;it.sinPrecio=false}else{it.sinPrecio=true}});
  FP.leida=v.leida||FP.leida;if(v.iva>0)FP.iva=v.iva;FP.vivo=true;
  $('pr-nota').textContent=notaPresu();pintarMezclas();pintarPresu();pintarPlan();
-}).catch(()=>{});
+}).catch(()=>{FP.vivo=false;$('pr-nota').textContent=notaPresu()});
 // dos vistas: portada institucional (inicio) y productos y herramientas (herr)
 const vistaDe=h=>{if(!h)return'inicio';if(byId[h])return'herr';const el=document.getElementById(h);const s=el&&el.closest('[data-vista]');return s?s.dataset.vista:'inicio'};
 const ponerVista=v=>{document.body.dataset.v=v;document.title=(document.title.startsWith('PRUEBA')?'PRUEBA · ':'')+(v==='herr'?'Guía de siembra, mezclas y presupuesto · FAN Seeds':'Semillas forrajeras para la pampa · FAN Seeds, Chacabuco');document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('activa',a.dataset.v===v&&(v==='herr'||a.getAttribute('href')==='#'+location.hash.slice(1))))};
