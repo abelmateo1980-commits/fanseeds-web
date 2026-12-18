@@ -639,6 +639,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .valores li b{color:var(--ink)}
 .plan-top .corta{display:none}
 @media(max-width:440px){.top .wrap>a.plan-top{padding:0 14px;font-size:14px}.plan-top .larga{display:none!important}.plan-top .corta{display:inline}}
+@media(max-width:760px){footer a,.contacto li a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>
@@ -1132,7 +1133,7 @@ $('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(b)e
 
 function elegir(id,ir){
  const p=byId[id];if(!p)return;
- S.sel=id;S.fam=famOf(p.fam).id;guardar();pintarFams();pintarPlan();
+ S.sel=id;S.usado=1;S.fam=famOf(p.fam).id;guardar();pintarFams();pintarPlan();if(window.fsMailContacto)fsMailContacto();
  try{history.replaceState(null,'','#'+id)}catch(e){}
  if(ir)$('planificador').scrollIntoView();
 }
@@ -1355,10 +1356,18 @@ async function copiar(b){
  setTimeout(()=>b.textContent=t,1800);
 }
 $('copiar2').addEventListener('click',e=>copiar(e.currentTarget));
-$('contacto-mail').addEventListener('click',e=>{
- let r='';try{r=resumen()}catch(x){}
- e.currentTarget.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent('Hola, quiero pedir presupuesto.\n\nMi zona:\nSuperficie:\n'+(r?'\nLo que planifiqué en la web:\n'+r+'\n':''));
-});
+window.fsMailContacto=function(){
+ const a=$('contacto-mail');if(!a)return;
+ const partes=['Hola, quiero pedir presupuesto.','','Mi zona:','Superficie (ha):','Producto o mezcla de interés:','Consulta:'];
+ const pr=$('pr-txt'),hayPr=pr&&pr.value&&$('pr-filas')&&$('pr-filas').querySelector('select');
+ if(hayPr)partes.push('','Presupuesto que armé en la web:',pr.value);
+ if(S.usado&&byId[S.sel]){const p=byId[S.sel];partes.push('','Producto que miré en la web: '+p.nom+(p.tipo?' ('+p.tipo+')':''))}
+ const gu=$('gu-txt');if(gu&&gu.value&&!$('gu-res').hidden)partes.push('','Resultado de la guía de siembra:',gu.value);
+ a.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent(partes.join('\n')+'\n');
+};
+$('contacto-mail').addEventListener('click',()=>fsMailContacto());
+try{new MutationObserver(()=>fsMailContacto()).observe($('gu-res'),{childList:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+setTimeout(fsMailContacto,0);
 
 // calendario de la línea
 $('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${p.m.some(m=>usaDe(p,m).includes(i+1))?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
@@ -1408,7 +1417,7 @@ function pintarPresu(){
  const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${String(r.f.dosis).replace('.',',')} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
  $('pr-txt').value=txt;
  $('pr-mail').href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent(txt);
- prGuardar();
+ prGuardar();if(window.fsMailContacto)fsMailContacto();
 }
 function cargarMezcla(id){const m=FM.mezclas.find(x=>x.id===id);if(!m)return;
  PR.filas=m.comp.map(c=>{const it=precioProd(c.p);return it?{cod:it.cod,dosis:c.dosis??''}:null}).filter(Boolean);
