@@ -517,7 +517,7 @@ body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
 .mz-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--linea);box-shadow:var(--sombra)}
 .mz-card h3{font:700 21px/1.2 Outfit,system-ui,sans-serif;color:var(--titulo);margin:0}.mz-amb{font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .mz-uso{margin:0;color:var(--soft)}.mz-card h4{margin:6px 0 0;font-size:15px}
-.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink)}.mz-comp b{text-align:right;max-width:60%}
+.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink);display:inline-flex;align-items:center;min-height:32px}.mz-comp b{text-align:right;max-width:60%}
 .mz-recs{margin:0;padding-left:18px;font-size:15px}.mz-card details{font-size:14px;color:var(--soft)}.mz-card summary{cursor:pointer;color:var(--link)}
 .mz-card .boton{margin-top:auto;align-self:flex-start}
 .pr-calc{margin-top:34px;padding:clamp(18px,3vw,30px);border-radius:22px;background:var(--panel);scroll-margin-top:90px}
@@ -689,7 +689,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .contacto .borrar-plan .chico{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;min-height:44px;padding:8px 14px;border-radius:999px;font:600 13.5px Outfit,system-ui,sans-serif;cursor:pointer;margin-left:4px}
 .contacto .borrar-plan .chico:hover{background:rgba(255,255,255,.12)}
 .ficha-desc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px}.ficha-desc:empty{display:none}.ficha-desc .ver-ficha{color:var(--verde);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.ft-pdf{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--verde);white-space:nowrap}
+.ft-pdf{display:flex;align-items:center;min-height:32px;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--verde);white-space:nowrap}
 .kpi-sinr{grid-column:1/-1;margin:4px 0 0}
 .dens-vacia{display:block;grid-column:1/-1;font-size:12.5px;color:var(--soft);margin-top:4px}
 .prod-sin-foto{position:relative;display:block;margin:6px;width:calc(100% - 12px);aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#e6efe9,#f5efe0)}
@@ -1107,7 +1107,7 @@ const famOf=id=>FAM.find(f=>f.id===id||(f.sub&&f.sub.some(s=>s.id===id)))||FAM[0
 const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
-const SINW=['media/campo/fan470-lote.jpg','media/campo/avena-pastoreo.jpg'];/* fotos sin versión .webp */
+const SINW=['media/campo/fan470-lote.jpg','media/campo/avena-pastoreo.jpg','media/sorgo-276.jpg','media/sorgos.jpg'];/* fotos sin versión .webp */
 const pic=(src,alt,w,h,sizes='(max-width: 760px) 92vw, 520px',lazy=true)=>{const at=`alt="${alt}" width="${w}" height="${h}"${lazy?' loading="lazy" decoding="async"':''}`;if(!/\.(jpe?g|png)$/.test(src)){const ss=t=>[480,960,1440].map(x=>`${src}-${x}.${t} ${x}w`).join(', ');return `<picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}"><img src="${src}-960.jpg" ${at}></picture>`}return /\.jpe?g$/.test(src)&&!SINW.includes(src)?`<picture><source type="image/webp" srcset="${src.replace(/\.jpe?g$/,'.webp')}"><img src="${src}" ${at}></picture>`:`<img src="${src}" ${at}>`};
 // fichas técnicas del Catálogo FAN Seeds
 const AMB=[['Loma','pH 6 · Argiudol / Hapludol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','trebol-rojo','raigras-perenne','pasto-ovillo','festuca'],'Alfalfa, cebadilla, trébol rojo, raigrás perenne, pasto ovillo, phalaris y festuca'],['Media loma','pH 7–7,5 · Natralbol / Natracuol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','pasto-ovillo','trebol-rojo','festuca','trebol-blanco-zapican','lotus-corniculatus'],'Alfalfa, cebadilla, pasto ovillo, trébol rojo, festuca, trébol blanco y Lotus corniculatus'],['Bajo alcalino','pH mayor de 7,8 · Natracualf',['lotus-tenuis','agropiro','melilotus'],'Lotus tenuis, agropiro y melilotus'],['Bajo dulce','pH 6,5–7,2 · Argialbol / Argiacuol',['festuca','trebol-blanco-zapican','lotus-corniculatus','lotus-tenuis'],'Festuca, trébol blanco, lotus corniculatus y lotus tenuis']];
@@ -1520,7 +1520,8 @@ function cargarMezcla(id){const m=FM.mezclas.find(x=>x.id===id);if(!m)return;
  PR.filas=m.comp.map(c=>{const it=precioProd(c.p);return it?{cod:it.cod,dosis:c.dosis??''}:null}).filter(Boolean);
  pintarPresu();$('presupuesto-calc').scrollIntoView({block:'start'});}
 function agregarProd(id){const it=precioProd(id);if(!it)return;
- if(!PR.filas.some(f=>f.cod===it.cod))PR.filas.push({cod:it.cod,dosis:''});
+ const pp=byId[id],dd=pp&&!it.sem?vals(pp,modoDe(pp)).dens:null;
+ if(!PR.filas.some(f=>f.cod===it.cod))PR.filas.push({cod:it.cod,dosis:dd!=null?dd:''});
  pintarPresu();location.hash='#presupuesto-calc';$('presupuesto-calc').scrollIntoView({block:'start'});}
 $('mz-filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-amb]');if(!b)return;PR.amb=b.dataset.amb;prGuardar();pintarMezclas()});
 $('mz-lista').addEventListener('click',e=>{const b=e.target.closest('button[data-mz]');if(b)cargarMezcla(b.dataset.mz)});
