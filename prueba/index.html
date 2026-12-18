@@ -517,7 +517,7 @@ body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
 .mz-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--linea);box-shadow:var(--sombra)}
 .mz-card h3{font:700 21px/1.2 Outfit,system-ui,sans-serif;color:var(--titulo);margin:0}.mz-amb{font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .mz-uso{margin:0;color:var(--soft)}.mz-card h4{margin:6px 0 0;font-size:15px}
-.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink)}.mz-comp b{white-space:nowrap}
+.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink)}.mz-comp b{text-align:right;max-width:60%}
 .mz-recs{margin:0;padding-left:18px;font-size:15px}.mz-card details{font-size:14px;color:var(--soft)}.mz-card summary{cursor:pointer;color:var(--link)}
 .mz-card .boton{margin-top:auto;align-self:flex-start}
 .pr-calc{margin-top:34px;padding:clamp(18px,3vw,30px);border-radius:22px;background:var(--panel);scroll-margin-top:90px}
@@ -688,6 +688,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .contacto .borrar-plan{font-size:13.5px;margin-top:18px}
 .contacto .borrar-plan .chico{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;min-height:44px;padding:8px 14px;border-radius:999px;font:600 13.5px Outfit,system-ui,sans-serif;cursor:pointer;margin-left:4px}
 .contacto .borrar-plan .chico:hover{background:rgba(255,255,255,.12)}
+.ficha-desc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px}.ficha-desc:empty{display:none}.ficha-desc .ver-ficha{color:var(--verde);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .kpi-sinr{grid-column:1/-1;margin:4px 0 0}
 .dens-vacia{display:block;grid-column:1/-1;font-size:12.5px;color:var(--soft);margin-top:4px}
 .prod-sin-foto{position:relative;display:block;margin:6px;width:calc(100% - 12px);aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#e6efe9,#f5efe0)}
@@ -797,6 +798,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <div class="modos" id="modos" role="group" aria-label="Uso"></div>
   </div>
   <p class="nota" id="ptipo"></p>
+  <div class="ficha-desc" id="ficha-desc"></div>
   <div class="presu-acc" id="presu-acc"></div>
   <div class="plan">
     <form class="datos" id="datos" autocomplete="off"></form>
@@ -1020,7 +1022,7 @@ const P=[
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:null,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['El gen BMR baja la lignina del forraje.','Si lo diferís, usalo temprano: más tarde aumentan las pérdidas por vuelco.']},
- {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',conf:1,noPlan:1,
+ {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FS BMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',conf:1,noPlan:1,
   d:{dens:null,precio:2.75,lab:55,fert:60,quim:40,rinde:null,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['El gen BMR baja la lignina del forraje.','Si lo diferís, usalo temprano: más tarde aumentan las pérdidas por vuelco.']},
  {id:'moha',fam:'moha',nom:'Moha identificada',tipo:'Setaria italica · verdeo de verano',img:'',m:['forraje'],u:'kg',
@@ -1528,7 +1530,7 @@ const notaPresu=()=>(FP.vivo===false?`Precios de referencia al ${fechaL(FP.leida
 $('pr-nota').textContent=notaPresu();
 // en la ficha del producto: precio y acceso al presupuesto
 const _pintarPlan=pintarPlan;
-pintarPlan=function(){_pintarPlan();{const q=byId[S.sel],sin=!!(q&&q.noPlan);['kpis','curva','vida','comp'].forEach(i=>{if($(i))$(i).hidden=sin});if(sin)$('datos').innerHTML=`<p class="nota">${typeof q.noPlan==='string'?q.noPlan:'Ficha técnica: pedila a nuestro equipo técnico.'}</p>`}const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
+pintarPlan=function(){_pintarPlan();{const q=byId[S.sel],fd=$('ficha-desc');if(fd&&q)fd.innerHTML=(q.id==='triticale'?[['triticale-ona',' Ona INTA'],['triticale-barbol',' Barbol INTA']]:[[q.id,'']]).map(([i,l])=>`<a class="boton boton-sec" href="fichas/pdf/${i}.pdf" download>Descargar ficha${l} (PDF)</a><a class="ver-ficha" href="fichas/${i}.html">Ver ficha${l}</a>`).join('')}{const q=byId[S.sel],sin=!!(q&&q.noPlan);['kpis','curva','vida','comp'].forEach(i=>{if($(i))$(i).hidden=sin});if(sin)$('datos').innerHTML=`<p class="nota">${typeof q.noPlan==='string'?q.noPlan:'Ficha técnica: pedila a nuestro equipo técnico.'}</p>`}const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
  const it=FP.items.filter(x=>x.id===p.id),mz=FM.mezclas.filter(m=>m.comp.some(c=>c.p===p.id));
  el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>${x.agotado||x.sinPrecio?'Sin stock':'US$ '+nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+`<div class="pa-ctas"><a class="boton boton-sec pa-wa" href="mailto:info@fanseeds.com?subject=${encodeURIComponent('Pedido de presupuesto desde la web: '+p.nom)}&body=${encodeURIComponent('Hola, quiero pedir presupuesto de '+p.nom+'.\n\nMi zona:\nSuperficie (ha):\nConsulta:\n')}">Pedí presupuesto de este producto</a><a class="boton boton-sec pa-wa" href="tel:+5492352525552">Llamanos</a><a class="boton boton-sec pa-wa" href="https://wa.me/5492352525552?text=${encodeURIComponent('Hola FAN Seeds, quiero hacer una consulta sobre '+p.nom)}" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>`+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
 $('presu-acc').addEventListener('click',e=>{const b=e.target.closest('[data-agregar]');if(b)agregarProd(b.dataset.agregar);const a=e.target.closest('[data-vermz]');if(a){PR.amb='Todas';pintarMezclas()}});
