@@ -15,7 +15,7 @@ window.FS_MEZCLAS = {
      base:'Recomendación del equipo técnico de FAN Seeds para la pampa húmeda, y tabla de ambientes del catálogo (Loma y Media loma)',
      recs:['Elegí la alfalfa por grado de reposo según tu zona y el uso previsto.','Inoculá las leguminosas con su rizobio y sembrá superficial.','Corregí pH y fósforo antes de sembrar.','Prevení el empaste: no entres con hacienda hambrienta y mantené las gramíneas en la mezcla.']},
     {id:'ovillo-cebadilla', nom:'Pasto ovillo, cebadilla y tréboles', amb:['Loma','Media loma'], uso:'Pastura de gramíneas templadas con leguminosas',
-     comp:[{p:'pasto-ovillo',dosis:null,fuente:'Sin dato de dosis en mezcla'},
+     comp:[{p:'pasto-ovillo',dosis:4.5,rango:'4–5',fuente:'4–5 kg/ha en mezcla sin alfalfa (4–6 con alfalfa). INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001'},
            {p:'cebadilla',dosis:5,fuente:'5 kg/ha en mezcla. INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006'},
            {p:'trebol-blanco-zapican',dosis:1,fuente:'1 kg/ha en mezcla. INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006'},
            {p:'trebol-rojo',dosis:3,rango:'2–4',fuente:'2–4 kg/ha en mezcla. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001'}],
