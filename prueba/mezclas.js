@@ -8,7 +8,7 @@ window.FS_MEZCLAS = {
   estado: 'Propuesta a validar por el equipo técnico',
   mezclas: [
     {id:'alfalfa-gramineas', nom:'Alfalfa con festuca, cebadilla y trébol blanco', amb:['Loma'], uso:'Pastura de pampa húmeda, de 4 a 6 años, para pastoreo y reservas',
-     comp:[{p:'alfalfa-monarca',dosis:16.5,rango:'15–18',fuente:'Equipo técnico FAN Seeds (15/12/2026): 15 a 18 kg/ha'},
+     comp:[{p:'alfalfa-monarca',dosis:16.5,rango:'15–18',sem:'de semilla peleteada',fuente:'Equipo técnico FAN Seeds (15/12/2026): 15–18 kg/ha de semilla peleteada'},
            {p:'festuca',dosis:10,fuente:'Equipo técnico FAN Seeds (15/12/2026): 10 kg/ha'},
            {p:'cebadilla',dosis:5,fuente:'Equipo técnico FAN Seeds (15/12/2026): 5 kg/ha'},
            {p:'trebol-blanco-zapican',dosis:1,fuente:'Equipo técnico FAN Seeds (15/12/2026): 1 kg/ha'}],
