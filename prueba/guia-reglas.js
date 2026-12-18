@@ -90,7 +90,7 @@ window.GUIA_REGLAS = {
   // ---------- pasturas y drenaje ----------
   {id:'R01', alt:'alfalfa', cuando:{drenaje:['aveces','seguido']}, efecto:{excluir:true}, texto:'La alfalfa no tolera el anegamiento ni la napa alta: se pierde en lotes que se inundan.', fuente:'alfalfa'},
   {id:'R02', alt:'alfalfa', cuando:{amb:['bajo','salino']}, efecto:{excluir:true}, texto:'Alfalfa fuera de bajos: la tabla de ambientes la ubica en loma y media loma.', fuente:'ficha'},
-  {id:'R03', alt:'alfalfa', cuando:{amb:['loma'],drenaje:['bueno','nose']}, efecto:{sumar:3, porque:'Loma con buen drenaje: es el ambiente de la alfalfa.'}, fuente:'ficha'},
+  {id:'R03', alt:'alfalfa', cuando:{amb:['loma','media'],drenaje:['bueno','nose']}, efecto:{sumar:3, porque:'Loma o media loma con buen drenaje: son los ambientes de la alfalfa.'}, fuente:'ficha'},
   {id:'R04', alt:'alfalfa', cuando:{amb:['loma','media']}, efecto:{verificar:'pH del suelo y fósforo disponible antes de sembrar alfalfa.'}, fuente:'alfalfa'},
   {id:'R05', alt:'festuca-mezcla', cuando:{amb:['bajo','media'],drenaje:['aveces','seguido','nose']}, efecto:{sumar:4, porque:'La festuca alta tolera el anegamiento temporario mejor que otras gramíneas templadas.'}, fuente:'bajos'},
   {id:'R06', alt:'festuca-mezcla', cuando:{drenaje:['seguido']}, efecto:{limita:'Si el agua queda muchas semanas, incluso la festuca puede ralear: el lotus tenuis acompaña mejor en esos bajos.'}, fuente:'bajos'},

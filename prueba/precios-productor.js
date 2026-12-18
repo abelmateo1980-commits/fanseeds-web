@@ -32,7 +32,7 @@ window.FS_PRECIOS = {
     {cod:'005', id:'avenas', nom:'Avena U16', bolsa:'Bolsa de 30 kg', kg:30, precio:19},
     {cod:'028', id:'tricepiro', nom:'Tricepiro', bolsa:'Bolsa de 30 kg', kg:30, precio:21},
     {cod:'006', id:'centeno', nom:'Centeno Don Enrique', bolsa:'Bolsa de 30 kg', kg:30, precio:19},
-    {cod:'034', id:'triticale', nom:'Triticale Barbor', bolsa:'Bolsa de 40 kg', kg:40, precio:26},
+    {cod:'034', id:'triticale', nom:'Triticale Barbol INTA', bolsa:'Bolsa de 40 kg', kg:40, precio:26},
     {cod:'029', id:'vicia-villosa', nom:'Vicia villosa', bolsa:'Bolsa de 25 kg', kg:25, precio:49},
     {cod:'036', id:'melilotus', nom:'Melilotus alba', bolsa:'Bolsa de 25 kg', kg:25, precio:84},
     {cod:'030', id:'alfalfa-monarca', nom:'Alfalfa Monarca (G8)', bolsa:'Bolsa de 25 kg', kg:25, precio:180},
