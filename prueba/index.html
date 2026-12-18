@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="preload" as="image" href="media/portada/hero-movil.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="media/portada/hero-800.webp 800w, media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0b1214);--ink:light-dark(#231F20,#eef1f3);--soft:light-dark(#50565c,#aab4bb);--verde:#007046;--hondo:#2A5059;--oro:#FDBA2D;--oro-g:linear-gradient(90deg,#F8C828,#F8A828);--negro:#231F20;--panel:light-dark(#EBEFF2,#16252a);--linea:light-dark(#D9DDE0,#2c3d44);--link:light-dark(#007046,#7fd3a6);--titulo:light-dark(#007046,#7fd3a6);--neg:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -296,6 +296,7 @@ footer{background:#000}
 .ofi-galeria .g1{grid-row:1/4}
 @media(max-width:760px){.ofi-galeria{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ofi-galeria .g1{grid-row:auto;grid-column:1/-1}.ofi-galeria figure:last-child{grid-column:1/-1}.ofi-galeria figure:not(.g1) img{aspect-ratio:4/3}}
 .ofi-nota{color:var(--soft);font-size:14px;margin-top:10px}
+.ofi-sin-foto{position:relative;aspect-ratio:16/7;border-radius:20px;border:1px solid var(--linea);background:linear-gradient(135deg,#e6efe9,#f5efe0)}.ofi-sin-foto::after{content:"";position:absolute;inset:0;background:url(img/isotipo.png) center/min(22%,140px) no-repeat;opacity:.16;filter:grayscale(1)}
 /* marcos de imagen: paspartú blanco, filete y esquina dorada */
 .obj-ed img,.famcab img,.ofi-galeria figure{background:#fff;padding:8px;border:1px solid var(--linea);border-radius:20px;box-shadow:0 1px 2px rgba(35,31,32,.05),0 10px 26px -16px rgba(35,31,32,.28)}
 .obj-ed img,.famcab img{border-radius:20px;object-fit:cover}
@@ -716,7 +717,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <picture>
       <source media="(max-width: 760px)" type="image/webp" srcset="media/portada/hero-movil.webp">
       <source media="(max-width: 760px)" srcset="media/portada/hero-movil.jpg">
-      <source type="image/webp" srcset="media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" sizes="100vw">
+      <source type="image/webp" srcset="media/portada/hero-800.webp 800w, media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" sizes="100vw">
       <img src="media/portada/hero-1920.jpg" alt="Lote recién implantado en líneas, con el casco y la arboleda al fondo" width="1920" height="1080" fetchpriority="high" decoding="async">
     </picture>
   </div>
@@ -739,10 +740,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <a class="sem-todo" href="#linea">Ver todo el catálogo →</a>
   </div>
   <div class="sem-grilla">
-    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos.webp"><img src="media/portada/sorgos.jpg" alt="Panojas de sorgo maduras en primer plano" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz.webp"><img src="media/portada/maiz.jpg" alt="Lote de maíz joven en líneas, con cielo despejado" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silaje de planta entera.</small><i>Ver maíz →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio.webp"><img src="media/portada/servicio.jpg" alt="Alambrado entre un lote de vicia y una franja de avena" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca.webp"><img src="media/portada/festuca.jpg" alt="Festuca en líneas y, detrás, parcelas marcadas con estacas" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos-480.webp 480w, media/portada/sorgos.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/sorgos.jpg" alt="Panojas de sorgo maduras en primer plano" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz-480.webp 480w, media/portada/maiz.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/maiz.jpg" alt="Lote de maíz joven en líneas, con cielo despejado" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silaje de planta entera.</small><i>Ver maíz →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio-480.webp 480w, media/portada/servicio.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/servicio.jpg" alt="Alambrado entre un lote de vicia y una franja de avena" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca-480.webp 480w, media/portada/festuca.webp 720w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/festuca.jpg" alt="Festuca en líneas y, detrás, parcelas marcadas con estacas" width="720" height="540" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
   </div>
 </div></section>
 
@@ -753,7 +754,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 
 <section class="band objetivo" id="objetivo" data-vista="inicio"><div class="wrap">
   <div class="obj2">
-    <picture><source type="image/webp" srcset="media/campo/alfalfa-1.webp"><img src="media/campo/alfalfa-1.jpg" alt="Lote de alfalfa, con una hilera de árboles y una tranquera al fondo" width="960" height="540" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/webp" srcset="media/campo/alfalfa-1-480.webp 480w, media/campo/alfalfa-1.webp 960w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/alfalfa-1.jpg" alt="Lote de alfalfa, con una hilera de árboles y una tranquera al fondo" width="960" height="720" loading="lazy" decoding="async"></picture>
     <div class="obj2-txt">
       <p class="eyebrow">Quiénes somos</p>
       <h2>Un semillero de Chacabuco, cerca del productor</h2>
@@ -877,10 +878,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <h2 class="sec" data-e="En el campo">Nuestro trabajo, lote por lote</h2>
   <p class="lead">Semillas y pasturas de la línea FAN Seeds en la región pampeana.</p>
   <div class="campo-grilla">
-<figure><picture><source type="image/webp" srcset="media/campo/sorgo-panojas.webp"><img src="media/campo/sorgo-panojas.jpg" alt="Lote de sorgo con panojas rojizas bajo un cielo nublado" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Sorgo en madurez</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/lotus-lote.webp"><img src="media/campo/lotus-lote.jpg" alt="Lote de lotus en plena floración amarilla" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Lotus en floración</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/andanas.webp"><img src="media/campo/andanas.jpg" alt="Pastura cortada en andanas, con un galpón al costado" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Pastura en andanas</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/molino.webp"><img src="media/campo/molino.jpg" alt="Molino de campo a contraluz, al atardecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/sorgo-panojas-480.webp 480w, media/campo/sorgo-panojas.webp 940w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/sorgo-panojas.jpg" alt="Lote de sorgo con panojas rojizas bajo un cielo nublado" width="940" height="508" loading="lazy" decoding="async"></picture><figcaption>Sorgo en madurez</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/lotus-lote-480.webp 480w, media/campo/lotus-lote.webp 960w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/lotus-lote.jpg" alt="Lote de lotus en plena floración amarilla" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Lotus en floración</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/andanas-480.webp 480w, media/campo/andanas.webp 960w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/andanas.jpg" alt="Pastura cortada en andanas, con un galpón al costado" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Pastura en andanas</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/molino-480.webp 480w, media/campo/molino.webp 960w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/molino.jpg" alt="Molino de campo a contraluz, al atardecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
   </div>
   <div class="sec-cta"><p>¿Querés saber cómo se comporta cada producto en tu zona? Preguntale al equipo técnico.</p><div class="acciones"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20saber%20c%C3%B3mo%20se%20comporta%20un%20producto%20en%20mi%20zona" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton boton-sec" href="#contacto">Pedí presupuesto</a></div></div>
 </div></section>
@@ -904,7 +905,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
   <p class="lead">Los números de cada lote, la planificación de la campaña y, siempre, un mate.</p>
   <div class="ofi-galeria">
-    <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate de FAN Seeds sobre un escritorio, con la computadora y el campo por la ventana" loading="lazy" width="1600" height="1131"></picture></figure>
+    <div class="ofi-sin-foto" aria-hidden="true"></div>
   </div>
 </div></section>
 <section class="band claves" id="claves" data-vista="herr"><div class="wrap">
@@ -1044,7 +1045,7 @@ const P=[
  {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/campo/raigras-espiga.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
   d:{dens:null,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma'],ep:['oi','todo']},
   man:['Es la gramínea que mejor aguanta pastoreos frecuentes e intensos, y se implanta rápido.','Reservalo para ambientes húmedos y fértiles: no soporta sequía, inundación ni alcalinidad.','Rara vez pasa de 3 hojas vivas por macollo: pastorealo seguido para no perder pasto.','Consultá si el cultivar trae endófito: hay materiales con alto nivel, bajo nivel o libres del hongo.','También puede ir en media loma.']},
- {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'media/campo/verdeo-lineas.jpg',m:['forraje'],u:'kg',
+ {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'',m:['forraje'],u:'kg',
   d:{dens:20,precio:1.45,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
   man:['Sembrá 20 kg/ha (INTA EEA Mercedes · Borrajo, «Cuidados para la siembra de raigrás anual», 2010).','Semilla chica: sembrala a no más de 1 cm, con rueda compactadora y cama firme.','Macolla más que el tetraploide, con hoja fina; es más rústico y de ciclo corto a intermedio.','Sembrado en la 1.ª quincena de marzo con buena fertilidad, se pastorea a fines de abril.','Pastoreá con 2,5–3 hojas por macollo; si lo dejás semillar, la resiembra rebrota en febrero.']},
  {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'',m:['forraje'],u:'kg',
