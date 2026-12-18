@@ -296,7 +296,7 @@ footer{background:#000}
 .ofi-galeria .g1{grid-row:1/4}
 @media(max-width:760px){.ofi-galeria{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ofi-galeria .g1{grid-row:auto;grid-column:1/-1}.ofi-galeria figure:last-child{grid-column:1/-1}.ofi-galeria figure:not(.g1) img{aspect-ratio:4/3}}
 .ofi-nota{color:var(--soft);font-size:14px;margin-top:10px}
-.ofi-sin-foto{position:relative;aspect-ratio:16/7;border-radius:20px;border:1px solid var(--linea);background:linear-gradient(135deg,#e6efe9,#f5efe0)}.ofi-sin-foto::after{content:"";position:absolute;inset:0;background:url(img/isotipo.png) center/min(22%,140px) no-repeat;opacity:.16;filter:grayscale(1)}
+.ofi-franja{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:20px;background:var(--verde);color:#fff;padding:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}.ofi-franja::after{content:"";position:absolute;right:-40px;top:50%;width:min(46%,320px);aspect-ratio:1;transform:translateY(-50%);background:url(img/isotipo.png) center/contain no-repeat;opacity:.09;filter:brightness(0) invert(1);pointer-events:none}.ofi-franja>div{position:relative;z-index:1;padding:4px clamp(14px,2vw,28px);border-left:1px solid rgba(255,255,255,.22)}.ofi-franja>div:first-child{border-left:0}.ofi-franja b{display:block;font:700 clamp(22px,2.6vw,32px)/1.15 Outfit,system-ui,sans-serif;letter-spacing:-.01em}.ofi-franja b::before{content:"";display:block;width:36px;height:3px;border-radius:2px;background:#F8B828;margin-bottom:14px}.ofi-franja span{display:block;margin-top:8px;font-size:15px;color:rgba(255,255,255,.82)}@media(max-width:760px){.ofi-franja{grid-template-columns:1fr;gap:22px}.ofi-franja>div{border-left:0;padding:0}}
 /* marcos de imagen: paspartú blanco, filete y esquina dorada */
 .obj-ed img,.famcab img,.ofi-galeria figure{background:#fff;padding:8px;border:1px solid var(--linea);border-radius:20px;box-shadow:0 1px 2px rgba(35,31,32,.05),0 10px 26px -16px rgba(35,31,32,.28)}
 .obj-ed img,.famcab img{border-radius:20px;object-fit:cover}
@@ -507,6 +507,8 @@ body[data-v=inicio] [data-vista=herr],body[data-v=herr] [data-vista=inicio]{disp
 .mz-card summary,.gu-card summary,.gu-fuera summary{display:flex;align-items:center;min-height:44px}
 .grilla button,.herr-nav a,.mz-filtro button,.fichas-tabs button{min-height:44px!important}
 .pr-x{min-width:44px;min-height:44px}
+/* tarjetas de producto parejas: la etiqueta va siempre abajo */
+.prod>div{display:flex;flex-direction:column;align-items:flex-start}.prod>div br{display:none}.prod>div em{margin-top:auto;position:relative;top:6px}.prod>div>span{margin-bottom:12px}
 #presupuesto-calc input,#presupuesto-calc select,#presupuesto input,#presupuesto select{min-height:44px}
 .herr-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .herr-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
@@ -911,7 +913,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
   <p class="lead">Los números de cada lote, la planificación de la campaña y, siempre, un mate.</p>
   <div class="ofi-galeria">
-    <div class="ofi-sin-foto" aria-hidden="true"></div>
+    <div class="ofi-franja"><div><b>Desde 2016</b><span>Semillero con una mirada sustentable</span></div><div><b>Más de 25 especies</b><span>Para productores agrícolas y ganaderos</span></div><div><b>Base en Chacabuco</b><span>Buenos Aires</span></div></div>
   </div>
 </div></section>
 <section class="band claves" id="claves" data-vista="herr"><div class="wrap">
