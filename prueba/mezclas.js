@@ -19,7 +19,7 @@ window.FS_MEZCLAS = {
            {p:'cebadilla',dosis:5,fuente:'5 kg/ha en mezcla. INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006'},
            {p:'trebol-blanco-zapican',dosis:1,fuente:'1 kg/ha en mezcla. INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006'},
            {p:'trebol-rojo',dosis:3,rango:'2–4',fuente:'2–4 kg/ha en mezcla. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001'}],
-     base:'Catálogo, «Mezclas recomendadas» de Pasto ovillo Facón, y tabla de ambientes (Loma y Media loma)',
+     base:'Catálogo, «Mezclas recomendadas» de Pasto ovillo, y tabla de ambientes (Loma y Media loma)',
      recs:['Sembrá en otoño temprano para que las gramíneas se implanten antes del frío.','Semillas chicas: no más de 1,5 a 2 cm de profundidad.','Inoculá los tréboles con su rizobio.']},
     {id:'bajo-dulce', nom:'Festuca alta con trébol blanco y lotus', amb:['Bajo dulce','Media loma'], uso:'Pastura persistente para bajos sin sales',
      comp:[{p:'festuca',dosis:10,fuente:'10 kg/ha con leguminosas. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001'},
