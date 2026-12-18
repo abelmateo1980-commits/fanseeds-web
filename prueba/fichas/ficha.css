@@ -114,3 +114,5 @@ main{padding:16px max(3vw,10px) 40px}
 .aviso-t{background:#fdecea;border:1px solid #e9a69c;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14.5px}
 .aviso-t b{color:#8a1f11}
 @media print{.ficha{break-after:auto}.cultivar{break-after:avoid}.sinficha,.aviso-t,.dosis{break-inside:avoid}}
+
+@media screen{.pie a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}}
