@@ -507,6 +507,7 @@ body[data-v=inicio] [data-vista=herr],body[data-v=herr] [data-vista=inicio]{disp
 .mz-card summary,.gu-card summary,.gu-fuera summary{display:flex;align-items:center;min-height:44px}
 .grilla button,.herr-nav a,.mz-filtro button,.fichas-tabs button{min-height:44px!important}
 .pr-x{min-width:44px;min-height:44px}
+#presupuesto-calc input,#presupuesto-calc select,#presupuesto input,#presupuesto select{min-height:44px}
 .herr-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .herr-nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .herr-nav a:hover{border-color:var(--verde);color:var(--verde)}
@@ -1063,22 +1064,22 @@ const P=[
   d:{dens:null,precio:0.7,lab:55,fert:80,quim:25,rinde:null,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más tardío de los verdeos: encaña tarde, macolla bien y rebrota muy bien.','Va bien en campos difíciles: tolera salinidad moderada, frío y sequía.','Su punto débil es el pulgón verde: monitorealo seguido en el lote.','Densidad: consultá al técnico.']},
  {id:'triticale',fam:'serv',nom:'Triticale',tipo:'Ona INTA y Barbol INTA · cobertura y doble propósito',img:'',m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
-  d:{dens:null,precio:.825,lab:30,fert:0,quim:15,bio:null,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
+  d:{dens:null,precio:.825,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
  {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique INTA y Don Ewald INTA',img:'',m:['servicio'],u:'kg',
-  d:{dens:60,precio:0.53,lab:30,fert:0,quim:15,bio:null,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  d:{dens:60,precio:0.53,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Puro, 60 kg/ha (INTA EEA Anguil · Uhaldegaray y otros, «Cultivos de cobertura en sistemas ganaderos», Semiárida 35(1), 2025).','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa Ascasubi INTA',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
   d:{dens:25,precio:1.96,lab:30,fert:0,quim:20,bio:null,n:null,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Pura, 20–30 kg/ha (INTA AER San Antonio de Areco · Jecke y otros, Revista RED n.º 2, 2023); con avena, 20 kg/ha de vicia y 20 de avena (INTA EEA Balcarce · Edwards Molina y otros, «Ensayo de protección foliar de Vicia villosa», Visión Rural 27(136), 2021).','Aporte de nitrógeno: ≈90–110 kg N/ha. Fuente: INTA–UNS, de Sá Pereira, Galantini y Quiroga, Ciencia del Suelo 35(2), 2017; INTA Marcos Juárez, Defagot, 2024.','Consume más agua que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
  {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:70,precio:.6,lab:30,fert:0,quim:15,bio:null,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  d:{dens:70,precio:.6,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Dosis: 60–80 kg/ha. Dato de Corrientes (noreste argentino), no de la pampa húmeda. Fuente: INTA Corrientes, Pereira y Gandara, «Alternativas para superar el invierno en sistemas ganaderos del noroeste de Corrientes: Avena strigosa», 2013. Para tu zona, consultá al técnico de FAN Seeds.','Excelente para controlar y ahogar malezas, con muy buena alelopatía.','Rinde de 4 a 7 t de materia seca por hectárea; ciclo intermedio y porte erecto.','Muy buena contra la erosión y para capturar nitrógeno; tolera sequía y anegamiento temporario.']},
  {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
-  d:{dens:null,precio:3,lab:30,fert:0,quim:15,bio:null,n:0,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  d:{dens:null,precio:3,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Densidad: consultá al técnico.','Su raíz descompacta el suelo: tiene el mejor puntaje del catálogo en descompactación.','Excelente para capturar nitrógeno y para controlar y ahogar malezas.','Muy buena sanidad, pero es más sensible a sequía, anegamiento y frío que los cereales.']},
  {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:8,precio:3,lab:30,fert:0,quim:15,bio:null,n:0,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  d:{dens:8,precio:3,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Dosis: 8 kg/ha. Fuente: INTA Pergamino (AER Chacabuco), Oyenard, «Experiencia en el cultivo de mostaza en Chacabuco. Campaña 2023», 2023, p. 6.','Ciclo corto: se seca antes y deja más tiempo para recargar agua en el perfil.','Excelente para ahogar malezas y muy buena contra la erosión.','Rinde de 3 a 5 t de materia seca por hectárea, con muy buena sanidad.']},
  {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'',conf:1,m:['servicio'],u:'kg',
   d:{dens:12.5,precio:3,lab:30,fert:0,quim:15,bio:null,n:null,ahorro:15},s:[3,4],usa:[9,10,11],t:{obj:['suelo','pasto'],amb:['media','bajo'],ep:['oi']},
