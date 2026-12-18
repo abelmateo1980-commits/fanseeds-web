@@ -808,7 +808,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
       <div class="bloque" id="ficha"></div>
     </div>
   </div>
-  <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista vigente, pedí presupuesto.</p>
+  <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, por kilo (por bolsa en maíz). Precios, costos y rindes son valores de referencia: cambialos por los de tu campo. La página los recuerda en este dispositivo. Para la lista vigente, pedí presupuesto.</p>
 </div></section>
 <section class="band guia" id="guia" data-vista="herr"><div class="wrap">
   <span id="asesor"></span>
@@ -967,7 +967,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 
 <script src="guia-reglas.js?v=5"></script>
 <script src="precios-productor.js?v=5"></script>
-<script src="mezclas.js?v=6"></script>
+<script src="mezclas.js?v=7"></script>
 <script>
 {
 try{document.getElementById("anio").textContent=Math.max(2027,new Date().getFullYear())}catch(e){}
@@ -1052,30 +1052,30 @@ const P=[
  {id:'tricepiro',fam:'verdeos',nom:'Tricepiro',tipo:'Verdeo de invierno',img:'',m:['forraje'],u:'kg',
   d:{dens:null,precio:0.7,lab:55,fert:80,quim:25,rinde:7000,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más tardío de los verdeos: encaña tarde, macolla bien y rebrota muy bien.','Va bien en campos difíciles: tolera salinidad moderada, frío y sequía.','Su punto débil es el pulgón verde: monitorealo seguido en el lote.','Densidad: consultá al técnico.']},
- {id:'triticale',fam:'serv',nom:'Triticale',tipo:'Ona INTA y Barbol INTA · cobertura y doble propósito',img:'',m:['servicio'],u:'kg',
-  d:{dens:90,precio:.825,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
+ {id:'triticale',fam:'serv',nom:'Triticale',tipo:'Ona INTA y Barbol INTA · cobertura y doble propósito',img:'',m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
+  d:{dens:null,precio:.825,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
- {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'',m:['servicio'],u:'kg',
+ {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique INTA y Don Ewald INTA',img:'',m:['servicio'],u:'kg',
   d:{dens:60,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Puro, 60 kg/ha (INTA EEA Anguil · Uhaldegaray y otros, «Cultivos de cobertura en sistemas ganaderos», Semiárida 35(1), 2025).','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
   d:{dens:25,precio:1.96,lab:30,fert:0,quim:20,bio:5000,n:null,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Pura, 20–30 kg/ha (INTA AER San Antonio de Areco · Jecke y otros, Revista RED n.º 2, 2023); con avena, 20 kg/ha de vicia y 20 de avena (INTA EEA Balcarce · Edwards Molina y otros, «Ensayo de protección foliar de Vicia villosa», Visión Rural 27(136), 2021).','Consume más agua que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
- {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:95,precio:.6,lab:30,fert:0,quim:15,bio:5500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
-  man:['Pura, 200 plantas/m² (unos 95 kg/ha); consociada, 100 plantas/m² con 48 kg/ha.','Excelente para controlar y ahogar malezas, con muy buena alelopatía.','Rinde de 4 a 7 t de materia seca por hectárea; ciclo intermedio y porte erecto.','Muy buena contra la erosión y para capturar nitrógeno; tolera sequía y anegamiento temporario.']},
- {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:10,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
-  man:['Puro, 70 plantas/m² (unos 10 kg/ha); consociado, 35 plantas/m² con 5 kg/ha.','Su raíz descompacta el suelo: tiene el mejor puntaje del catálogo en descompactación.','Excelente para capturar nitrógeno y para controlar y ahogar malezas.','Muy buena sanidad, pero es más sensible a sequía, anegamiento y frío que los cereales.']},
- {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:5,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
-  man:['Pura, 80 plantas/m² (unos 5 kg/ha); consociada, 40 plantas/m² con 3 kg/ha.','Ciclo corto: se seca antes y deja más tiempo para recargar agua en el perfil.','Excelente para ahogar malezas y muy buena contra la erosión.','Rinde de 3 a 5 t de materia seca por hectárea, con muy buena sanidad.']},
- {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:5,precio:3,lab:30,fert:0,quim:15,bio:9000,n:150,ahorro:15},s:[3,4],usa:[9,10,11],t:{obj:['suelo','pasto'],amb:['media','bajo'],ep:['oi']},
-  man:['Puro, 150 plantas/m² (unos 5 kg/ha); consociado, 75 plantas/m² con 2 kg/ha.','Excelente fijador de nitrógeno y mejorador de suelo; rinde de 8 a 10 t de materia seca.','La mejor tolerancia a sequía del catálogo; va en bajos alcalinos con lotus tenuis y agropiro.','Muy buena aptitud para pastoreo y contra la erosión.']},
- {id:'trebol-encarnado',fam:'serv',nom:'Trébol encarnado',tipo:'Leguminosa anual de cobertura',img:'',conf:1,m:['servicio'],u:'kg',
-  d:{dens:5,precio:4,lab:30,fert:0,quim:15,bio:4000,n:90,ahorro:20},s:[3,4],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
-  man:['Puro, 100 plantas/m² (unos 5 kg/ha); consociado, 50 plantas/m² con 1 kg/ha.','Excelente fijador de nitrógeno y excelente para controlar malezas.','Rinde de 3 a 5 t de materia seca por hectárea; buena tolerancia a sequía.','Muy buena aptitud para pastoreo y buena plasticidad.']},
+ {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
+  d:{dens:null,precio:.6,lab:30,fert:0,quim:15,bio:5500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  man:['Densidad: consultá al técnico.','Excelente para controlar y ahogar malezas, con muy buena alelopatía.','Rinde de 4 a 7 t de materia seca por hectárea; ciclo intermedio y porte erecto.','Muy buena contra la erosión y para capturar nitrógeno; tolera sequía y anegamiento temporario.']},
+ {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
+  d:{dens:null,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  man:['Densidad: consultá al técnico.','Su raíz descompacta el suelo: tiene el mejor puntaje del catálogo en descompactación.','Excelente para capturar nitrógeno y para controlar y ahogar malezas.','Muy buena sanidad, pero es más sensible a sequía, anegamiento y frío que los cereales.']},
+ {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
+  d:{dens:null,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  man:['Densidad: consultá al técnico.','Ciclo corto: se seca antes y deja más tiempo para recargar agua en el perfil.','Excelente para ahogar malezas y muy buena contra la erosión.','Rinde de 3 a 5 t de materia seca por hectárea, con muy buena sanidad.']},
+ {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
+  d:{dens:null,precio:3,lab:30,fert:0,quim:15,bio:9000,n:null,ahorro:15},s:[3,4],usa:[9,10,11],t:{obj:['suelo','pasto'],amb:['media','bajo'],ep:['oi']},
+  man:['Densidad: consultá al técnico.','Excelente fijador de nitrógeno y mejorador de suelo; rinde de 8 a 10 t de materia seca.','La mejor tolerancia a sequía del catálogo; va en bajos alcalinos con lotus tenuis y agropiro.','Muy buena aptitud para pastoreo y contra la erosión.']},
+ {id:'trebol-encarnado',fam:'serv',nom:'Trébol encarnado',tipo:'Leguminosa anual de cobertura',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
+  d:{dens:null,precio:4,lab:30,fert:0,quim:15,bio:4000,n:null,ahorro:20},s:[3,4],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
+  man:['Densidad: consultá al técnico.','Excelente fijador de nitrógeno y excelente para controlar malezas.','Rinde de 3 a 5 t de materia seca por hectárea; buena tolerancia a sequía.','Muy buena aptitud para pastoreo y buena plasticidad.']},
  {id:'alfalfa-monarca',fam:'leg',nom:'Alfalfa Monarca',tipo:'Alfalfa grupo 8, latencia baja',img:'',m:['forraje'],u:'kg',vida:[.6,1,.95,.8,.6],
   d:{dens:16.5,precio:7.8,lab:80,fert:120,quim:90,mant:80,rinde:15000,efic:65,conv:13},perfil:'alf8',s:[3,4,8,9],usa:[1,2,3,4,5,9,10,11,12],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv','todo']},
   man:['En pampa húmeda, 15–18 kg/ha de semilla peleteada, en mezcla con 10 kg/ha de festuca, 5 de cebadilla y 1 de trébol blanco.','No la entierres: hasta 1,5 cm en suelos franco-arcillosos y hasta 2,5 cm en franco-arenosos.','Empezá a aprovecharla con 10 % de floración; en otoño-invierno, cuando el rebrote de la corona tenga 3–5 cm.','Pastoreo rotativo, nunca continuo, dejando 6–10 cm de remanente para que la pastura persista.']},
@@ -1525,7 +1525,7 @@ const notaPresu=()=>(FP.vivo===false?`Precios de referencia al ${fechaL(FP.leida
 $('pr-nota').textContent=notaPresu();
 // en la ficha del producto: precio y acceso al presupuesto
 const _pintarPlan=pintarPlan;
-pintarPlan=function(){_pintarPlan();{const q=byId[S.sel],sin=!!(q&&q.noPlan);['kpis','curva','vida','comp'].forEach(i=>{if($(i))$(i).hidden=sin});if(sin)$('datos').innerHTML='<p class="nota">Ficha técnica: pedila a nuestro equipo técnico.</p>'}const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
+pintarPlan=function(){_pintarPlan();{const q=byId[S.sel],sin=!!(q&&q.noPlan);['kpis','curva','vida','comp'].forEach(i=>{if($(i))$(i).hidden=sin});if(sin)$('datos').innerHTML=`<p class="nota">${typeof q.noPlan==='string'?q.noPlan:'Ficha técnica: pedila a nuestro equipo técnico.'}</p>`}const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
  const it=FP.items.filter(x=>x.id===p.id),mz=FM.mezclas.filter(m=>m.comp.some(c=>c.p===p.id));
  el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>${x.agotado||x.sinPrecio?'Sin stock':'US$ '+nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+`<div class="pa-ctas"><a class="boton boton-sec pa-wa" href="mailto:info@fanseeds.com?subject=${encodeURIComponent('Pedido de presupuesto desde la web: '+p.nom)}&body=${encodeURIComponent('Hola, quiero pedir presupuesto de '+p.nom+'.\n\nMi zona:\nSuperficie (ha):\nConsulta:\n')}">Pedí presupuesto de este producto</a><a class="boton boton-sec pa-wa" href="tel:+5492352525552">Llamanos</a><a class="boton boton-sec pa-wa" href="https://wa.me/5492352525552?text=${encodeURIComponent('Hola FAN Seeds, quiero hacer una consulta sobre '+p.nom)}" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>`+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
 $('presu-acc').addEventListener('click',e=>{const b=e.target.closest('[data-agregar]');if(b)agregarProd(b.dataset.agregar);const a=e.target.closest('[data-vermz]');if(a){PR.amb='Todas';pintarMezclas()}});

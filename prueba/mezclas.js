@@ -30,7 +30,7 @@ window.FS_MEZCLAS = {
     {id:'bajo-alcalino', nom:'Agropiro con lotus tenuis y melilotus', amb:['Bajo alcalino'], uso:'Pastura para bajos salinos o alcalinos',
      comp:[{p:'agropiro',dosis:null,fuente:'Sin dato de dosis en mezcla'},
            {p:'lotus-tenuis',dosis:3,rango:'2–4',fuente:'2–4 kg/ha en mezcla. INTA EEA Cuenca del Salado · Criado, «Lotus "Pampa" INTA», Publicación Técnica, 2014'},
-           {p:'melilotus',dosis:2,fuente:'Ficha: melilotus 2 kg/ha consociado'}],
+           {p:'melilotus',dosis:null,fuente:'Dosis en mezcla: consultá al técnico'}],
      base:'Tabla de ambientes del catálogo (Bajo alcalino)',
      recs:['Hacé un análisis de suelo: conductividad y pH definen la especie que va a persistir.','Pastoreá el agropiro antes de que encañe para mantener la calidad.']},
     {id:'verdeo-invierno', nom:'Avena con raigrás anual', amb:['Verdeo'], uso:'Verdeo de invierno para pastoreo de otoño a primavera',
