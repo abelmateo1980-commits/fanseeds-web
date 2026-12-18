@@ -36,7 +36,7 @@ window.FS_PRECIOS = {
     {cod:'029', id:'vicia-villosa', nom:'Vicia villosa', bolsa:'Bolsa de 25 kg', kg:25, precio:49},
     {cod:'036', id:'melilotus', nom:'Melilotus alba', bolsa:'Bolsa de 25 kg', kg:25, precio:84},
     {cod:'030', id:'alfalfa-monarca', nom:'Alfalfa Monarca (G8)', bolsa:'Bolsa de 25 kg', kg:25, precio:180},
-    {cod:'002', id:'alfalfa-aurora', nom:'Alfalfa Aurora (G7)', bolsa:'Bolsa de 25 kg', kg:25, precio:202},
+    {cod:'002', id:'alfalfa-aurora', nom:'Alfalfa Aurora (G6)', bolsa:'Bolsa de 25 kg', kg:25, precio:202},
     {cod:'003', id:'alfalfa-victoria', nom:'Alfalfa Victoria (G6)', bolsa:'Bolsa de 25 kg', kg:25, precio:216},
     {cod:'035', id:null, nom:'Alfalfa AR370 (G10)', bolsa:'Bolsa de 25 kg', kg:25, precio:216},
     {cod:'026', id:'trebol-blanco-zapican', nom:'Trébol blanco Zapicán (pelleteado)', bolsa:'Bolsa de 25 kg', kg:25, precio:182},
