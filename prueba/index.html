@@ -614,6 +614,20 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
  .grilla button{font-size:14px;line-height:1.2}
  .ft td{white-space:normal}
 }
+.contacto .boton-sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.contacto .boton-sec:hover{background:rgba(255,255,255,.12)}
+.rep{margin-top:26px;padding:clamp(18px,3vw,26px);border-radius:18px;background:var(--panel);scroll-margin-top:100px}
+.rep h3{font-size:22px;color:var(--titulo)}
+.rep>p{color:var(--soft);margin-top:6px;font-size:15px}
+.rep-campos{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin-top:14px}
+.rep-campos label{display:grid;gap:6px;font-weight:600;font-size:15px;flex:1 1 220px}
+.rep-campos label small{font-weight:500;color:var(--soft)}
+.rep-campos select,.rep-campos input{min-height:48px;padding:8px 12px;border:1.5px solid #cfd9d3;border-radius:12px;font:500 16px "Plus Jakarta Sans",system-ui,sans-serif;background:#fff;color:#231F20;width:100%}
+.rep-campos .boton{flex:0 0 auto}
+.rep-err{color:#9a3412;font-weight:600;font-size:14px;margin-top:8px}
+.rep-err:empty{display:none}
+@media(max-width:560px){.rep-campos .boton{flex:1 1 100%;justify-content:center}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -807,7 +821,17 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
     <article><h3>Agentes comerciales</h3><p>Un asesor que visita tu lote, arma el plan de siembra con vos y te acompaña en la campaña.</p></article>
     <article><h3>Equipo técnico</h3><p>Ingenieros agrónomos de FAN Seeds para recomendaciones de implantación, manejo y aprovechamiento.</p></article>
   </div>
-  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a><a class="boton claro" href="mailto:info@fanseeds.com?subject=Busco%20mi%20representante%20FAN%20Seeds">Encontrá tu representante</a></div>
+  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a></div>
+  <form class="rep" id="rep" novalidate>
+    <h3 id="rep-tit">Encontrá tu representante</h3>
+    <p>Elegí tu provincia y te contactamos con el agente comercial de tu zona.</p>
+    <div class="rep-campos">
+      <label>Provincia <select id="rep-prov" required aria-describedby="rep-err"><option value="">Elegí una provincia</option><optgroup label="Argentina"><option>Buenos Aires</option><option>Ciudad de Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></optgroup><optgroup label="Otros países"><option>Uruguay</option><option>Paraguay</option><option>Brasil</option></optgroup></select></label>
+      <label>Partido o localidad <small>(opcional)</small> <input type="text" id="rep-loc" maxlength="80" autocomplete="address-level2"></label>
+      <button type="submit" class="boton">Buscar mi representante</button>
+    </div>
+    <p class="rep-err" id="rep-err" role="alert"></p>
+  </form>
 </div></section>
 <section class="band oficina" id="oficina" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
@@ -860,11 +884,12 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
   <div>
     <h2 class="sec" data-e="Contacto">Hablemos de tu campo</h2>
     <p>Mandanos el resumen de tu planificación y un técnico te devuelve la recomendación de densidad, mezcla y fecha para tu zona.</p>
-    <div class="acciones"><button class="boton" type="button" id="copiar2">Copiar el resumen de mi lote</button></div>
+    <div class="acciones"><a class="boton" id="contacto-mail" href="mailto:info@fanseeds.com?subject=Pedido%20de%20presupuesto%20desde%20la%20web">Pedí presupuesto</a><button class="boton boton-sec" type="button" id="copiar2">Copiar el resumen de mi lote</button><a class="boton boton-sec" id="contacto-wa" href="#" hidden>WhatsApp</a></div>
   </div>
   <ul>
     <li><span>Correo</span><a href="mailto:info@fanseeds.com">info@fanseeds.com</a></li>
     <li><span>Oficina</span><b>Chacabuco, Buenos Aires, Argentina</b></li>
+    <li id="contacto-tel" hidden><span>Teléfono</span><a href="#"></a></li>
   </ul>
 </div></section>
 
@@ -1341,6 +1366,17 @@ async function copiar(b){
  setTimeout(()=>b.textContent=t,1800);
 }
 $('copiar2').addEventListener('click',e=>copiar(e.currentTarget));
+$('contacto-mail').addEventListener('click',e=>{
+ let r='';try{r=resumen()}catch(x){}
+ e.currentTarget.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent('Hola, quiero pedir presupuesto.\n\nMi zona:\nSuperficie:\n'+(r?'\nLo que planifiqué en la web:\n'+r+'\n':''));
+});
+$('rep').addEventListener('submit',e=>{
+ e.preventDefault();
+ const prov=$('rep-prov').value,loc=$('rep-loc').value.trim(),err=$('rep-err');
+ if(!prov){err.textContent='Elegí tu provincia para que te contacte el representante de tu zona.';$('rep-prov').focus();return}
+ err.textContent='';
+ location.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Busco representante FAN Seeds – '+prov)+'&body='+encodeURIComponent('Hola, busco el representante de FAN Seeds de mi zona.\n\nProvincia: '+prov+(loc?'\nPartido o localidad: '+loc:'')+'\n');
+});
 
 // calendario de la línea
 $('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${p.m.some(m=>usaDe(p,m).includes(i+1))?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
