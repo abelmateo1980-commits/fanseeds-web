@@ -688,6 +688,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .contacto .borrar-plan{font-size:13.5px;margin-top:18px}
 .contacto .borrar-plan .chico{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;min-height:44px;padding:8px 14px;border-radius:999px;font:600 13.5px Outfit,system-ui,sans-serif;cursor:pointer;margin-left:4px}
 .contacto .borrar-plan .chico:hover{background:rgba(255,255,255,.12)}
+.kpi-sinr{grid-column:1/-1;margin:4px 0 0}
 .dens-vacia{display:block;grid-column:1/-1;font-size:12.5px;color:var(--soft);margin-top:4px}
 .prod-sin-foto{position:relative;display:block;margin:6px;width:calc(100% - 12px);aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#e6efe9,#f5efe0)}
 .prod-sin-foto::after{content:"";position:absolute;inset:0;background:url(img/isotipo.png) center/30% no-repeat;opacity:.16;filter:grayscale(1)}
@@ -997,27 +998,27 @@ const P=[
   s:[9,10,12],usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Fecha de siembra: temprana o tardía.','Densidad y momento de picado: consultá al técnico.']},
  {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'',m:['grano'],u:'kg',
-  d:{dens:null,precio:7.86,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
+  d:{dens:null,precio:7.86,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá con el suelo a 18 °C o más, medido a 5 cm de profundidad durante 3 días: con menos, la emergencia es lenta y despareja.','Densidad: ver ficha técnica o consultá al técnico.','Grano con taninos y panoja compacta te protegen del daño de pájaros.','Para la hacienda, dalo partido o molido: entero, hasta el 50 % sale sin digerir.']},
  {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'',m:['grano','silo'],u:'kg',
-  d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
+  d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15},silo:{rinde:null,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Densidad: ver ficha técnica o consultá al técnico.','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.']},
  {id:'fan-276',fam:'sorgos',nom:'FAN 276 DP SP',tipo:'Sorgo doble propósito',img:'media/sorgo-276.jpg',m:['grano','silo'],u:'kg',
-  d:{dens:null,precio:8.07,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
+  d:{dens:null,precio:8.07,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15},silo:{rinde:null,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Densidad: ver ficha técnica o consultá al técnico.','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.']},
  {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'',m:['forraje'],u:'kg',
-  d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
+  d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:null,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Densidad: ver ficha técnica o consultá al técnico.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-379-s',fam:'sorgos',nom:'FAN 379 S',tipo:'Sorgo silero con azúcar en tallo',img:'',m:['silo'],u:'kg',
-  d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:15000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[2,3,4],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
+  d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:null,precioG:140,mant:15},silo:{rinde:null,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[2,3,4],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
   man:['Densidad: ver ficha técnica o consultá al técnico.','Picalo con el grano lechoso-pastoso: sumás volumen sin resignar energía.','El silo de sorgo es pobre en proteína: en recría suplementá con expeller, harinas o urea.']},
  {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero de rebrote muy alto',img:'media/campo/fan470-lote.jpg',m:['forraje'],u:'kg',
-  d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:14000,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
+  d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:null,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Densidad: ver ficha técnica o consultá al técnico.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'',m:['forraje'],u:'kg',
-  d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:13000,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
+  d:{dens:18,precio:1.85,lab:55,fert:60,quim:40,rinde:null,efic:65,conv:13},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto','silo'],amb:['loma','media'],ep:['pv']},
   man:['El gen BMR baja la lignina del forraje.','Si lo diferís, usalo temprano: más tarde aumentan las pérdidas por vuelco.']},
  {id:'fan-4220-fs-bmr',fam:'sorgos',nom:'FAN 4220 FSBMR',tipo:'Sorgo forrajero BMR de ciclo largo',img:'media/sorgos.jpg',m:['forraje'],u:'kg',conf:1,noPlan:1,
   d:{dens:null,precio:2.75,lab:55,fert:60,quim:40,rinde:null,efic:65,conv:13},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
@@ -1038,7 +1039,7 @@ const P=[
   d:{dens:20,precio:1.76,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:65,conv:15},perfil:'ovi',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma','media'],ep:['oi','todo']},
   man:['Sembrá en otoño lo más temprano posible, a 1,5 cm o menos: 5 kg/ha en mezcla con alfalfa (INTA EEA Paraná · Rodríguez y otros, «Pasturas y verdeos de invierno: costo de implantación y protección 2006», 2006) o 15–25 kg/ha pura (INTA EEA Anguil · Ruiz y Cabo, «Cebadillas», en Forrajeras cultivadas para la provincia de La Pampa, 2019).','Curá la semilla contra el carbón de la panoja: así cuidás la resiembra futura.','Rotativo con menos de 5 días de ocupación, remanente de 5–8 cm y 3 a 6 semanas de descanso.','Cerrá el potrero en primavera para que semille: su resiembra natural sostiene la pastura.']},
  {id:'raigras-perenne',fam:'gram',nom:'Raigrás perenne Infinity',tipo:'Gramínea perenne de alta calidad',img:'media/campo/raigras-espiga.jpg',m:['forraje'],u:'kg',vida:[.6,1,.9,.7],
-  d:{dens:20,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma'],ep:['oi','todo']},
+  d:{dens:null,precio:3.45,lab:65,fert:100,quim:50,mant:50,rinde:8000,efic:68,conv:14},perfil:'fest',s:[3,4,5],usa:R(4,12),t:{obj:['pasto'],amb:['loma'],ep:['oi','todo']},
   man:['Es la gramínea que mejor aguanta pastoreos frecuentes e intensos, y se implanta rápido.','Reservalo para ambientes húmedos y fértiles: no soporta sequía, inundación ni alcalinidad.','Rara vez pasa de 3 hojas vivas por macollo: pastorealo seguido para no perder pasto.','Consultá si el cultivar trae endófito: hay materiales con alto nivel, bajo nivel o libres del hongo.','También puede ir en media loma, aunque no es su ambiente ideal.']},
  {id:'raigras-diploide',fam:'verdeos',nom:'Raigrás diploide',tipo:'Raigrás anual · E284 y Bolt',img:'media/campo/verdeo-lineas.jpg',m:['forraje'],u:'kg',
   d:{dens:20,precio:1.45,lab:55,fert:90,quim:30,rinde:7000,efic:70,conv:14},perfil:'rg',s:[2,3,4],usa:R(5,11),t:{obj:['pasto'],amb:['media','bajo'],ep:['oi']},
@@ -1056,10 +1057,10 @@ const P=[
   d:{dens:null,precio:.825,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
  {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique INTA y Don Ewald INTA',img:'',m:['servicio'],u:'kg',
-  d:{dens:60,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
+  d:{dens:60,precio:0.53,lab:30,fert:0,quim:15,bio:null,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Puro, 60 kg/ha (INTA EEA Anguil · Uhaldegaray y otros, «Cultivos de cobertura en sistemas ganaderos», Semiárida 35(1), 2025).','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
-  d:{dens:25,precio:1.96,lab:30,fert:0,quim:20,bio:5000,n:null,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
+  d:{dens:25,precio:1.96,lab:30,fert:0,quim:20,bio:null,n:null,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Pura, 20–30 kg/ha (INTA AER San Antonio de Areco · Jecke y otros, Revista RED n.º 2, 2023); con avena, 20 kg/ha de vicia y 20 de avena (INTA EEA Balcarce · Edwards Molina y otros, «Ensayo de protección foliar de Vicia villosa», Visión Rural 27(136), 2021).','Consume más agua que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
  {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'',conf:1,m:['servicio'],u:'kg',noPlan:'Densidad: consultá al técnico.',
   d:{dens:null,precio:.6,lab:30,fert:0,quim:15,bio:5500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
@@ -1144,7 +1145,7 @@ const CAT=[
   ['Descripción',[['Ciclo','Corto','Largo','Intermedio','Intermedio','Intermedio','Corto','Intermedio','Intermedio'],['Porte','Erecto','Erecto','Erecto','Rastrero','Erecto','Erecto','Erecto','Erecto'],['Materia seca (t/ha)','4–6','3–6','4–7','4–6','–','3–5','8–10','3–5']]],
   ['Aptitudes',[['Vuelco','E','MB','MB','B','MB','E','MB','MB'],['Fijador de N atmosférico','P','P','P','E','P','P','E','E'],['Capturador de N','E','MB','MB','MB','E','B','M','M'],['Mejorador de suelo','E','MB','B','MB','MB','MB','E','MB'],['Control de erosión','E','MB','MB','B','E','MB','MB','MB'],['Control de malezas','E','MB','E','B','E','MB','MB','E'],['Alelopatía','E','M','MB','B','E','MB','M','B'],['Ahogo de malezas','E','MB','E','MB','E','E','B','B'],['Aptitud para pastoreo','B','MB','B','B','B','P','MB','MB'],['Descompactación','P','P','P','P','E','P','B','B'],['Plasticidad','MB','B','MB','B','B','B','MB','MB']]],
   ['Tolerancia',[['Enfermedades','***','**','**','*****','*****','*****','*****','**'],['Sequía','****','***','***','***','**','***','*****','****'],['Anegamiento temporario','***','**','***','**','**','**','**','**'],['Frío','****','***','***','****','**','**','***','***']]],
-  ['Manejo',[['Densidad pura (plantas/m²)','–','200','200','80','70','80','150','100'],['Peso de mil semillas (g)','–','35','35','28','10','5','2,2','2'],['Densidad pura (kg/ha)','60','95','95','20–30','10','5','5','consultá al técnico'],['Consociado (plantas/m²)','110','100','100','40','35','40','75','50'],['Consociado (kg/ha)','31','48','48','20 (con 20 de avena)','5','3','2','consultá al técnico'],['Distanciamiento (cm)','15–23','15–23','15–23','15–23','15–23','15–23','15–23','15–23'],['Compatibilidad con otras especies','Alta','Alta','Alta','Alta','Alta','Alta','Alta','Alta']]]],
+  ['Manejo',[['Densidad pura (plantas/m²)','–','200','consultá al técnico','80','consultá al técnico','consultá al técnico','consultá al técnico','consultá al técnico'],['Peso de mil semillas (g)','–','35','35','28','10','5','2,2','2'],['Densidad pura (kg/ha)','60','95','consultá al técnico','20–30','consultá al técnico','consultá al técnico','consultá al técnico','consultá al técnico'],['Consociado (plantas/m²)','110','100','consultá al técnico','40','consultá al técnico','consultá al técnico','consultá al técnico','consultá al técnico'],['Consociado (kg/ha)','31','48','consultá al técnico','20 (con 20 de avena)','consultá al técnico','consultá al técnico','consultá al técnico','consultá al técnico'],['Distanciamiento (cm)','15–23','15–23','15–23','15–23','15–23','15–23','15–23','15–23'],['Compatibilidad con otras especies','Alta','Alta','Alta','Alta','Alta','Alta','Alta','Alta']]]],
   nota:'E excelente · MB muy bueno · B bueno · M medio · P pobre. Tolerancia: más estrellas, más tolerante. Triticale Barbol INTA: ficha técnica, pedila a nuestro equipo técnico.'}
 ];
 const val=v=>/^\*+$/.test(v)?`<span class="est" title="${v.length} estrellas">${'★'.repeat(v.length)}</span>`:/^(E|MB|B|M|P)$/.test(v)?`<span class="ap ap-${v}">${v}</span>`:v==='s/d'?'<span class="sd" title="Sin dato todavía">s/d</span>':v;
@@ -1196,6 +1197,7 @@ function calc(p,m){
   r.costoKg=r.anual/r.prom; r.carne=r.prom/v.conv; r.margen=r.carne*v.pc-r.anual;
   r.clave=r.costoKg; r.claveTxt=usd(r.costoKg,3)+' por kg de MS';
  }
+ if(m==='grano'?v.rindeG==null:m==='servicio'?v.bio==null:v.rinde==null){r.sinR=1;r.clave=null;r.claveTxt='cargá tu rinde'}
  return r;
 }
 
@@ -1352,7 +1354,7 @@ function campos(p,m){
  }
  return g;
 }
-const DOS={'alfalfa-monarca':'15–18 kg/ha de semilla peleteada. Fuente: Equipo técnico FAN Seeds.','alfalfa-aurora':'15–18 kg/ha de semilla peleteada. Fuente: Equipo técnico FAN Seeds.','alfalfa-victoria':'15–18 kg/ha de semilla peleteada. Fuente: Equipo técnico FAN Seeds.','trebol-rojo':'En mezcla, 2–4 kg/ha. Fuente: INTA Balcarce, Castaño, 2001.','trebol-blanco-zapican':'En mezcla, 0,5–2 kg/ha. Fuente: INTA Balcarce, Castaño, 2001.','lotus-tenuis':'Puro, 8 kg/ha; en mezcla, 2–4. Fuente: INTA Cuenca del Salado, Criado, 2014.','festuca':'Con leguminosas, 10 kg/ha (INTA Balcarce, Castaño, 2001); pura en bajos, 15 (INTA Balcarce, Agnusdei y otros, s/f).','cebadilla':'Pura, 15–25 kg/ha. Fuente: INTA Anguil, Ruiz y Cabo, 2019.','agropiro':'Zona semiárida, 20–25 kg/ha (INTA Anguil, Kent y Ruiz, 2019); Pampa Deprimida, 25–35 (INTA Cuenca del Salado y Balcarce, s/f).','raigras-diploide':'Diploide, 20 kg/ha. Fuente: INTA Mercedes, Borrajo, 2010.','raigras-tetraploide':'Tetraploide, 25 kg/ha. Fuente: INTA Mercedes, Borrajo, 2010.','centeno':'Puro, 60 kg/ha. Fuente: INTA Anguil, Uhaldegaray y otros, 2025.','vicia-villosa':'Pura, 20–30 kg/ha (INTA San Antonio de Areco, Jecke y otros, 2023); con avena, 20 + 20 (INTA Balcarce, Edwards Molina y otros, 2021).'};
+const DOS={'fan-274-dp':'6–10 kg/ha. Fuente: ficha técnica FAN Seeds 2026.','fan-379-s':'6–10 kg/ha. Fuente: ficha técnica FAN Seeds 2026.','fan-470':'15–20 kg/ha. Fuente: ficha técnica FAN Seeds 2026.','fan-475-bmr':'15–20 kg/ha. Fuente: ficha técnica FAN Seeds 2026.','fan-4120-fs':'15–20 kg/ha. Fuente: ficha técnica FAN Seeds 2026.','alfalfa-monarca':'15–18 kg/ha de semilla peleteada. Fuente: Equipo técnico FAN Seeds.','alfalfa-aurora':'15–18 kg/ha de semilla peleteada. Fuente: Equipo técnico FAN Seeds.','alfalfa-victoria':'15–18 kg/ha de semilla peleteada. Fuente: Equipo técnico FAN Seeds.','trebol-rojo':'En mezcla, 2–4 kg/ha. Fuente: INTA Balcarce, Castaño, 2001.','trebol-blanco-zapican':'En mezcla, 0,5–2 kg/ha. Fuente: INTA Balcarce, Castaño, 2001.','lotus-tenuis':'Puro, 8 kg/ha; en mezcla, 2–4. Fuente: INTA Cuenca del Salado, Criado, 2014.','festuca':'Con leguminosas, 10 kg/ha (INTA Balcarce, Castaño, 2001); pura en bajos, 15 (INTA Balcarce, Agnusdei y otros, s/f).','cebadilla':'Pura, 15–25 kg/ha. Fuente: INTA Anguil, Ruiz y Cabo, 2019.','agropiro':'Zona semiárida, 20–25 kg/ha (INTA Anguil, Kent y Ruiz, 2019); Pampa Deprimida, 25–35 (INTA Cuenca del Salado y Balcarce, s/f).','raigras-diploide':'Diploide, 20 kg/ha. Fuente: INTA Mercedes, Borrajo, 2010.','raigras-tetraploide':'Tetraploide, 25 kg/ha. Fuente: INTA Mercedes, Borrajo, 2010.','centeno':'Puro, 60 kg/ha. Fuente: INTA Anguil, Uhaldegaray y otros, 2025.','vicia-villosa':'Pura, 20–30 kg/ha (INTA San Antonio de Areco, Jecke y otros, 2023); con avena, 20 + 20 (INTA Balcarce, Edwards Molina y otros, 2021).'};
 function pintarPlan(){
  const p=byId[S.sel], m=modoDe(p), r=calc(p,m), v=r.v, ov=S.ov[p.id]||{};
  {const F=famOf(p.fam),sb=(F.sub||[]).find(s=>s.id===p.fam);$('pfam').textContent=F.nom+(sb?' · '+sb.nom:'');}
@@ -1361,7 +1363,7 @@ function pintarPlan(){
  const NM={grano:'Grano',silo:'Silo de planta entera',forraje:'Pastoreo',servicio:'Cultivo de servicio'};
  $('modos').innerHTML=p.m.length>1?p.m.map(x=>`<button type="button" data-m="${x}" aria-pressed="${x===m}">${NM[x]}</button>`).join(''):'';
  const ha=`<div class="campo${''}"><label for="c-ha">Superficie del lote<small>hectáreas</small></label><input id="c-ha" data-k="ha" type="number" inputmode="decimal" min="0" step="1" value="${S.ha}"></div>`;
- $('datos').innerHTML='<h3>Tu lote</h3>'+ha+campos(p,m).map(([t,cs])=>`<h3>${t}</h3>`+cs.map(([k,l,u,st])=>`<div class="campo${k in ov?' cambiado':''}"><label for="c-${k}">${l}<small>${u}</small></label><input id="c-${k}" data-k="${k}" type="number" inputmode="decimal" min="0" step="${st}" ${v[k]==null?(k==='dens'?'value="" placeholder="Cargá tu dosis" title="Cargá tu dosis o consultá al técnico"':'value="" placeholder="Consultá al técnico"'):`value="${+(+v[k]).toFixed(3)}"`}>${v[k]==null?(k==='dens'?'<small class="dens-vacia">Cargá tu dosis o consultá al técnico.</small>':k==='n'?'<small class="dens-vacia">Aporte de nitrógeno: consultá al técnico.</small>':''):(k==='dens'&&DOS[p.id]?`<small class="dens-vacia">${DOS[p.id]}</small>`:'')}</div>`).join('')).join('')
+ $('datos').innerHTML='<h3>Tu lote</h3>'+ha+campos(p,m).map(([t,cs])=>`<h3>${t}</h3>`+cs.map(([k,l,u,st])=>`<div class="campo${k in ov?' cambiado':''}"><label for="c-${k}">${l}<small>${u}</small></label><input id="c-${k}" data-k="${k}" type="number" inputmode="decimal" min="0" step="${st}" ${v[k]==null?(k==='dens'?'value="" placeholder="Cargá tu dosis" title="Cargá tu dosis o consultá al técnico"':(/^(rinde|rindeG|bio)$/.test(k)?'value="" placeholder="Tu rinde"':'value="" placeholder="Consultá al técnico"')):`value="${+(+v[k]).toFixed(3)}"`}>${v[k]==null?(k==='dens'?'<small class="dens-vacia">Cargá tu dosis o consultá al técnico.</small>':k==='n'?'<small class="dens-vacia">Aporte de nitrógeno: consultá al técnico.</small>':/^(rinde|rindeG|bio)$/.test(k)?'<small class="dens-vacia">Cargá el rinde que esperás en tu campo.</small>':''):(k==='dens'&&DOS[p.id]?`<small class="dens-vacia">${DOS[p.id]}</small>`:'')}</div>`).join('')).join('')
   +(p.vida&&m==='forraje'?`<p class="nota">Vida útil de ${p.vida.length} años: la implantación se reparte en cuotas anuales iguales con la tasa indicada.</p>`:m==='forraje'||m==='silo'?'<p class="nota">Cultivo anual: la implantación se imputa entera a la campaña.</p>':'')
   +`<div class="botones"><button type="button" class="chico" id="reset">Volver a los valores de referencia</button><button type="button" class="chico" id="copiar">Copiar resumen</button></div>`;
  pintarRes(p,m,r);
@@ -1372,11 +1374,12 @@ function pintarRes(p,m,r){
  if(m==='grano')K=k('Implantación',usd(r.impl),'por hectárea')+k('Costo directo',usd(r.costo),'con protección y cosecha')+k('Ingreso neto',usd(r.ingreso),'por hectárea')+k('Margen bruto',usd(r.margen),'por hectárea',1)+k('Rinde de indiferencia',nf(r.indif,1)+' t','para cubrir los costos')+k('Margen del lote',usd(r.margen*ha),nf(ha)+' ha');
  else if(m==='servicio')K=k('Implantación y secado',usd(r.costo),'por hectárea')+k('Costo de la cobertura',usd(r.costoT,1),'por tonelada de MS',1)+k('Nitrógeno aportado',usd(v.n*v.pN),nf(v.n)+' kg N/ha')+k('Beneficio estimado',usd(r.benef),'nitrógeno y ahorros')+k('Resultado',usd(r.neto),'por hectárea')+k('Inversión del lote',usd(r.costo*ha),nf(ha)+' ha');
  else K=k('Implantación',usd(r.impl),'por hectárea')+k(r.n>1?'Cuota de amortización':'Costo de la campaña',usd(r.cuota),r.n>1?'por hectárea y año, '+r.n+' años':'por hectárea')+k('Costo anual',usd(r.anual),'con mantenimiento')+k('Costo del pasto',usd(r.costoKg,3),'por kg de MS aprovechada',1)+k('Carne producida',nf(r.carne)+' kg','por hectárea y año')+k('Margen',usd(r.margen),'por hectárea y año; lote: '+usd(r.margen*ha));
+ if(r.sinR)K=k('Implantación',usd(r.impl),'por hectárea',1)+(m==='servicio'?k('Implantación y secado',usd(r.costo),'por hectárea'):'')+k('Inversión del lote',usd((m==='servicio'?r.costo:r.impl)*ha),nf(ha)+' ha')+'<p class="nota kpi-sinr">Cargá el rinde que esperás en tu campo.</p>';
  $('kpis').innerHTML=K;
 
  // curva mensual + calendario
  const cal=`<div class="cal" aria-hidden="true">${MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${usaDe(p,m).includes(i+1)?'u':''}"></i>`).join('')}</div><div class="calrot"><span style="--c:var(--oro)">Siembra</span><span style="--c:var(--verde)">${m==='grano'?'Cosecha':m==='servicio'?'Secado o rolado':m==='silo'?'Picado':'Aprovechamiento'}</span></div>`;
- if(m==='grano'){
+ if(m==='grano'||r.sinR){
   $('curva').innerHTML=`<h3>Calendario</h3><div class="meses">${MES.map(x=>`<div class="mes" style="text-align:center;font-size:13px;color:var(--soft)">${x}</div>`).join('')}</div>${cal}`;
  }else{
   const pf=m==='servicio'?PERFIL.serv:perfilDe(p,m), tot=pf.reduce((a,b)=>a+b,0)||1;
@@ -1389,14 +1392,14 @@ function pintarRes(p,m,r){
  }
 
  // vida / sensibilidad
- if(m==='grano'){
+ if(m==='grano'&&!r.sinR){
   const pasos=[-30,-20,-10,0,10,20,30].map(d=>{const t=v.rindeG*(1+d/100),mg=t*v.precioG*(1-v.comerc/100)-r.costo;return{d,t,mg}});
   const mx=Math.max(...pasos.map(x=>Math.abs(x.mg)),1);
   $('vida').innerHTML=`<h3>Margen según el rinde</h3><p>Qué pasa con el margen si el rinde se mueve hasta un 30 % para arriba o para abajo.</p><div class="filas">${pasos.map(x=>`<div class="fila"><span>${nf(x.t,1)} t/ha</span><div class="pista"><i class="${x.mg<0?'neg':x.d===0?'oro':''}" style="width:${Math.abs(x.mg)/mx*100}%"></i></div><b>${usd(x.mg)}</b></div>`).join('')}</div>`;
  }else if(m==='servicio'){
   const it=[['Implantación y secado',r.costo,'neg'],['Nitrógeno aportado',v.n*v.pN,''],['Ahorro en herbicidas y agua',v.ahorro,'oro']], mx=Math.max(...it.map(x=>x[1]),1);
   $('vida').innerHTML=`<h3>Lo que cuesta y lo que devuelve</h3><p>Por hectárea. El rastrojo también mejora la infiltración y la materia orgánica, que no están valorizadas acá.</p><div class="filas">${it.map(([l,x,c])=>`<div class="fila"><span>${l}</span><div class="pista"><i class="${c}" style="width:${x/mx*100}%"></i></div><b>${usd(x)}</b></div>`).join('')}</div>`;
- }else if(r.n>1){
+ }else if(r.n>1&&!r.sinR){
   const mx=Math.max(...r.anios,1);
   $('vida').innerHTML=`<h3>Curva de vida de la pastura</h3><p>Materia seca aprovechada por hectárea en cada año y lo que cuesta el kilo ese año, con la cuota de amortización.</p><div class="filas">${r.anios.map((x,i)=>`<div class="fila"><span>Año ${i+1}</span><div class="pista"><i style="width:${x/mx*100}%"></i></div><b>${nf(x)} kg · ${usd(r.anual/x,3)}</b></div>`).join('')}</div>`;
  }else $('vida').innerHTML='';
@@ -1427,7 +1430,7 @@ $('datos').addEventListener('change',()=>pintarFams());
 function resumen(){
  const p=byId[S.sel],m=modoDe(p),r=calc(p,m),v=r.v;
  const l=[`Planificación FAN Seeds: ${p.nom} (${p.tipo})`,`Lote: ${nf(S.ha)} ha`,(v.dens==null?'Densidad: consultá al técnico':`Densidad: ${nf(v.dens,1)} ${p.u==='kg'?'kg':'bolsas'}/ha${/^alfalfa/.test(p.id)?' de semilla peleteada':''}`),`Implantación: ${usd(r.impl)}/ha`];
- if(m==='grano')l.push(`Rinde esperado: ${nf(v.rindeG,1)} t/ha`,`Margen bruto: ${usd(r.margen)}/ha`,`Rinde de indiferencia: ${nf(r.indif,1)} t/ha`);
+ if(r.sinR)l.push('Rinde: sin cargar todavía');else if(m==='grano')l.push(`Rinde esperado: ${nf(v.rindeG,1)} t/ha`,`Margen bruto: ${usd(r.margen)}/ha`,`Rinde de indiferencia: ${nf(r.indif,1)} t/ha`);
  else if(m==='servicio')l.push(`Biomasa: ${nf(v.bio)} kg MS/ha`,`Costo de la cobertura: ${usd(r.costoT,1)}/t MS`);
  else l.push(`Producción en año pleno: ${nf(v.rinde)} kg MS/ha`,`Costo del pasto: ${usd(r.costoKg,3)}/kg MS`,`Margen estimado: ${usd(r.margen)}/ha/año`);
  l.push(`Siembra: ${p.s.map(x=>MES[x-1]).join(', ')}`);
