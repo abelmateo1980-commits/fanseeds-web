@@ -10,7 +10,6 @@
 <meta name="theme-color" content="#007046">
 <link rel="icon" type="image/png" href="img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="preload" as="image" href="media/portada/hero-movil.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
@@ -631,6 +630,15 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
 footer .pie-tel{color:#fff;white-space:nowrap}
 .presu-acc .pa-wa::after{display:none}
 .contacto .acciones a[href^="https://wa.me"]::after,.contacto .acciones a[href^="tel:"]::after,.red .acciones a[href^="https://wa.me"]::after,.red .acciones a[href^="tel:"]::after{display:none}
+.red-canal a::after{display:none}
+.red-dist{margin-top:22px;color:var(--soft)}
+.red-dist a{font-weight:700}
+.obj-cta{font-weight:600;color:var(--ink)}
+.hero-todo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-weight:700;text-decoration:none}
+.hero-todo:hover{text-decoration:underline}
+.valores li b{color:var(--ink)}
+.plan-top .corta{display:none}
+@media(max-width:440px){.top .wrap>a.plan-top{padding:0 14px;font-size:14px}.plan-top .larga{display:none!important}.plan-top .corta{display:inline}}
 </style>
 </head>
 <body>
@@ -638,12 +646,12 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 <header class="top" id="barra"><div class="wrap">
   <a href="#inicio" aria-label="FAN Seeds, inicio"><img src="img/logo-color.png" alt="FAN Seeds" width="591" height="160"></a>
   <nav aria-label="Secciones" id="menu">
-    <a href="#semillas" class="corto" data-v="inicio">Catálogo</a>
+    <a href="#semillas" class="corto" data-v="inicio">Semillas</a>
     <a href="#herramientas" class="opc" data-v="herr">Herramientas</a>
-    <a href="#red" class="opc" data-v="inicio">Red comercial</a>
+    <a href="#red" class="opc" data-v="inicio">Dónde comprar</a>
     <a href="#contacto" class="corto2 pill">Contacto</a>
   </nav>
-  <a href="#guia" class="plan-top">Qué sembrar<span class="larga"> en mi lote</span></a>
+  <a href="#contacto" class="plan-top" aria-label="Pedí presupuesto"><span class="larga">Pedí presupuesto</span><span class="corta" aria-hidden="true">Presupuesto</span></a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span></button>
       <ul class="paises" aria-label="Argentina, Uruguay, Paraguay y Brasil">
         <li><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg></li>
@@ -664,10 +672,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   </div>
   <div class="wrap band">
     <div>
-      <p class="kicker">Genética y asesoramiento técnico</p>
-      <h1>Un universo de semillas</h1>
-      <p>Elegí qué sembrar según tu zona, fecha y objetivo productivo.</p>
-      <div class="acciones"><a class="boton" href="#guia">Qué sembrar en mi lote</a><a class="boton boton-claro" href="#semillas">Ver catálogo</a></div>
+      <p class="kicker">Semillas forrajeras y asesoramiento a campo</p>
+      <h1>La semilla justa para cada lote</h1>
+      <p>Sorgos, maíz, alfalfas, pasturas, verdeos y cultivos de servicio. Te ayudamos a elegir según tu zona, tu fecha de siembra y lo que necesitás del lote.</p>
+      <div class="acciones"><a class="boton" href="#guia">Qué sembrar en mi lote</a><a class="boton boton-claro" href="#contacto">Pedí presupuesto</a></div><a class="hero-todo" href="#semillas">Ver todas las semillas →</a>
     </div>
   </div>
 </section>
@@ -676,20 +684,20 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <div class="sem-cab">
     <div>
       <h2 class="sec" data-e="Catálogo">Nuestras semillas</h2>
-      <p class="lead">Cuatro líneas probadas a campo, con su ficha técnica y su calendario de siembra.</p>
+      <p class="lead">Nuestras líneas, con su calendario de siembra y sus fichas técnicas.</p>
     </div>
     <a class="sem-todo" href="#linea">Ver todo el catálogo →</a>
   </div>
   <div class="sem-grilla">
     <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos.webp"><img src="media/portada/sorgos.jpg" alt="Panojas rojas de sorgo en primer plano" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz.webp"><img src="media/portada/maiz.jpg" alt="Lote de maíz en crecimiento" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y silo de planta entera.</small><i>Ver maíz →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio.webp"><img src="media/portada/servicio.jpg" alt="Vicia villosa junto a una franja de avena" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir el suelo.</small><i>Ver cultivos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca.webp"><img src="media/portada/festuca.jpg" alt="Parcelas de festuca implantadas en líneas" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Gramíneas, leguminosas y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz.webp"><img src="media/portada/maiz.jpg" alt="Lote de maíz en crecimiento" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silo de planta entera.</small><i>Ver maíz →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio.webp"><img src="media/portada/servicio.jpg" alt="Vicia villosa junto a una franja de avena" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca.webp"><img src="media/portada/festuca.jpg" alt="Parcelas de festuca implantadas en líneas" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
   </div>
 </div></section>
 
 <section class="sem-cta" data-vista="inicio"><div class="wrap">
-  <p>¿No sabés qué sembrar? Respondé unas preguntas y te mostramos qué alternativas evaluar en tu lote.</p>
+  <p>¿No sabés qué sembrar? Contestá unas pocas preguntas y te mostramos hasta tres alternativas para tu lote.</p>
   <a class="boton" href="#guia">Usar la guía de siembra</a>
 </div></section>
 
@@ -697,35 +705,35 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <div class="obj2">
     <picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el aire" width="960" height="540" loading="lazy" decoding="async"></picture>
     <div class="obj2-txt">
-      <p class="eyebrow">Nuestro objetivo</p>
-      <h2>La semilla justa para cada lote</h2>
-      <p>Que cada productor saque el máximo de cada hectárea, con genética probada a campo y un equipo técnico que lo acompaña de la siembra al aprovechamiento.</p>
-      <a class="sem-todo" href="#red">Hablá con un asesor de tu zona →</a>
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Un semillero de Chacabuco, cerca del productor</h2>
+      <p>Queremos que cada hectárea rinda lo que puede dar. Para eso elegimos las semillas para cada ambiente y te acompañamos con un equipo técnico, de la siembra al aprovechamiento.</p>
+      <p class="obj-cta">Contanos qué necesitás de tu lote y lo vemos juntos.</p><a class="sem-todo" href="mailto:info@fanseeds.com?subject=Consulta%20al%20equipo%20t%C3%A9cnico%20desde%20la%20web">Hablá con un técnico →</a>
     </div>
   </div>
   <ul class="pilares">
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 14c0-6 4-9 10-9 0 6-4 9-10 9zM16 18c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg><b>Genética seleccionada</b><span>Maíz, sorgos, pasturas y verdeos elegidos para cada ambiente, de la loma al bajo.</span></li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-6 4-10 10-10s10 4 10 10"/></svg><b>Asesoramiento a campo</b><span>Un equipo técnico que define con vos densidad, mezcla y fecha de siembra.</span></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 14c0-6 4-9 10-9 0 6-4 9-10 9zM16 18c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg><b>Semillas para cada ambiente</b><span>Maíz, sorgos, pasturas y verdeos elegidos para cada ambiente, de la loma al bajo.</span></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-6 4-10 10-10s10 4 10 10"/></svg><b>Asesoramiento a campo</b><span>Ingenieros agrónomos que definen con vos densidad, mezcla y fecha de siembra.</span></li>
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="16" cy="14" r="3"/></svg><b>Planta en Chacabuco</b><span>Base y planta en el corazón de la región pampeana.</span></li>
     <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M9 23v-8M15 23V9M21 23v-5"/></svg><b>Decisiones con números</b><span>Costo de implantación, producción mes a mes y calendario de cada producto.</span></li>
   </ul>
   <div class="mvv">
     <article><h3>Nuestra mirada</h3><p>Desde 2016 trabajamos como semillero en nuevas alternativas para el sector agropecuario. Con una visión sustentable e integrada, ofrecemos más de 25 especies para dar soluciones a productores agrícolas y ganaderos.</p></article>
-    <article><h3>Misión</h3><p>Trabajar en el mercado de semillas buscando a diario la excelencia en genética, calidad y transferencia de conocimientos, apoyados en alianzas estratégicas con referentes del sector.</p></article>
-    <article><h3>Visión</h3><p>Ser una empresa líder en el mercado de semillas basada en la innovación tecnológica, con los más altos estándares de calidad, compromiso y responsabilidad social en cada proceso.</p></article>
-    <article><h3>Valores</h3><ul><li>Liderazgo de los equipos de trabajo</li><li>Responsabilidad</li><li>Integridad profesional</li><li>Ética</li><li>Cordialidad</li><li>Celeridad</li><li>Pasión por el trabajo</li></ul></article>
+    <article><h3>Misión</h3><p>Ofrecer semillas de calidad y compartir lo que sabemos para que cada productor siembre mejor. Lo hacemos junto a referentes del sector.</p></article>
+    <article><h3>Visión</h3><p>Ser un semillero de referencia, por la innovación, la calidad y la responsabilidad con la que trabajamos en cada proceso.</p></article>
+    <article><h3>Valores</h3><ul class="valores"><li><b>Responsabilidad.</b> Cumplimos lo que acordamos.</li><li><b>Integridad.</b> Recomendamos lo que le sirve a tu lote.</li><li><b>Cercanía.</b> Atendemos con buen trato y conocemos tu zona.</li><li><b>Rapidez.</b> Respondemos rápido.</li><li><b>Pasión por el campo.</b> Nos gusta lo que hacemos.</li></ul></article>
   </div>
 </div></section>
 <section class="band herr-cab" id="herramientas" data-vista="herr"><div class="wrap">
   <a class="herr-volver" href="#inicio">← Volver al inicio</a>
-  <h1>Productos y herramientas</h1>
-  <p class="lead">El catálogo completo y todo lo que necesitás para decidir qué sembrar en tu lote.</p>
+  <h1>Semillas y herramientas</h1>
+  <p class="lead">El catálogo completo y las herramientas para decidir qué sembrar, cuánto y cuándo.</p>
   <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#presupuesto">Mezclas y presupuesto</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Biblioteca</a></nav>
 </div></section>
 
 <section class="band" id="linea" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Productos">Nuestros productos</h2>
-  <p class="lead">Elegí una familia y tocá un producto para ver su descripción, manejo y ficha técnica.</p>
+  <p class="lead">Elegí una línea y tocá un producto para ver cómo es, cómo se maneja y su ficha técnica.</p>
   <div class="fams" id="fams" role="group" aria-label="Familias"></div>
   <div class="famcab" id="famcab"></div>
   <div class="prods" id="prods"></div>
@@ -749,12 +757,12 @@ footer .pie-tel{color:#fff;white-space:nowrap}
       <div class="bloque" id="ficha"></div>
     </div>
   </div>
-  <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
+  <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista vigente, pedí presupuesto.</p>
 </div></section>
 <section class="band guia" id="guia" data-vista="herr"><div class="wrap">
   <span id="asesor"></span>
   <h2 class="sec" data-e="Guía de siembra">Qué sembrar en tu lote</h2>
-  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar.</p>
+  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene revisar antes de sembrar.</p>
   <ol class="gu-pasos" id="gu-pasos" aria-label="Pasos de la guía"></ol>
   <form class="gu-form" id="gu-form" novalidate></form>
   <div class="gu-res" id="gu-res" hidden></div>
@@ -762,7 +770,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 
 <section class="band presu" id="presupuesto" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Mezclas y presupuesto">Armá tu mezcla y presupuestala</h2>
-  <p class="lead">Mezclas recomendadas por ambiente, con su dosis de catálogo y las recomendaciones técnicas. Elegí una y calculá cuánta semilla necesitás y cuánto cuesta con la lista Productor.</p>
+  <p class="lead">Elegí una mezcla recomendada para tu ambiente, cargá las hectáreas y mirá cuánta semilla necesitás y cuánto cuesta con la lista Productor.</p>
   <div class="mz-filtro" id="mz-filtro" role="group" aria-label="Ambiente"></div>
   <div class="mz-lista" id="mz-lista"></div>
   <div class="pr-calc" id="presupuesto-calc">
@@ -772,25 +780,25 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <div class="pr-tot" id="pr-tot"></div>
     <p class="nota" id="pr-nota"></p>
     <textarea id="pr-txt" readonly rows="5" aria-label="Resumen del presupuesto"></textarea>
-    <div class="gu-acc"><button type="button" class="boton" id="pr-copiar">Copiar presupuesto</button><a class="boton boton-sec" id="pr-mail" href="mailto:info@fanseeds.com">Pedir cotización por correo</a></div>
+    <div class="gu-acc"><button type="button" class="boton" id="pr-copiar">Copiar presupuesto</button><a class="boton boton-sec" id="pr-mail" href="mailto:info@fanseeds.com">Pedí presupuesto por correo</a></div>
   </div>
 </div></section>
 
 <section class="franja" data-vista="herr">
   <picture><source type="image/webp" srcset="media/franja.webp"><img src="media/franja.jpg" alt="Parcelas de ensayo de FAN Seeds vistas desde el aire" width="2000" height="1125" loading="lazy" decoding="async"></picture>
-  <div class="wrap band"><p>Semilla producida en Chacabuco.</p></div>
+  <div class="wrap band"><p>Base en Chacabuco, Buenos Aires.</p></div>
 </section>
 
 <section class="band" id="calendario" data-vista="herr"><div class="wrap">
-  <h2 class="sec" data-e="Calendario">Calendario de toda la línea</h2>
-  <p class="lead">Siembra en oro y aprovechamiento en verde, de enero a diciembre. Tocá un nombre para ver el producto.</p>
+  <h2 class="sec" data-e="Calendario">Calendario de siembra</h2>
+  <p class="lead">Cuándo sembrar y cuándo aprovechar cada producto, de enero a diciembre. Siembra en dorado, aprovechamiento en verde. Tocá un nombre para ver el producto.</p>
   <div class="calrot"><span style="--c:var(--oro)">Siembra</span><span style="--c:var(--verde)">Pastoreo, corte o cosecha</span></div>
   <div class="tabla"><div class="grilla" id="grilla"></div></div>
 </div></section>
 
 <section class="band fichas" id="fichas" data-vista="herr"><div class="wrap">
-  <h2 class="sec" data-e="Catálogo">Ficha técnica de la línea</h2>
-  <p class="lead">Las características de cada híbrido y variedad tal como figuran en el Catálogo FAN Seeds y en la ficha técnica de cada producto: descripción, sanidad y manejo.</p>
+  <h2 class="sec" data-e="Catálogo">Fichas técnicas</h2>
+  <p class="lead">Las características de cada híbrido y variedad: descripción, sanidad y manejo, según el Catálogo FAN Seeds y la ficha de cada producto.</p>
   <h3 class="fichas-sub">Forrajeras templadas: qué sembrar en cada ambiente</h3>
   <div class="fichas-amb" id="fichas-amb"></div>
   <div class="fichas-tabs" id="fichas-tabs" role="tablist" aria-label="Fichas por cultivo"></div>
@@ -809,43 +817,21 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   </div>
 </div></section>
 <section class="band red" id="red" data-vista="inicio"><div class="wrap">
-  <h2 class="sec" data-e="Red comercial">Cerca de cada lote</h2>
-  <p class="lead">Desde Chacabuco, en el corazón de la región pampeana, llegamos a cada lote con una red de distribuidores y agentes comerciales que conocen la zona, y con presencia en Uruguay, Paraguay y Brasil.</p>
-  <div class="red-paises">
-    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#74acdf"/><rect y="6" width="27" height="6" fill="#fff"/><circle cx="13.5" cy="9" r="1.8" fill="#f6b40e"/><title>Argentina</title></svg><b>Argentina</b><span>Base en Chacabuco, Buenos Aires</span></div>
-    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/><g stroke="#fcd116" stroke-width=".7"><path d="M5 .8v1.6M5 7.6v1.6M.8 5h1.6M7.6 5h1.6M2 2l1.1 1.1M6.9 6.9 8 8M8 2 6.9 3.1M3.1 6.9 2 8"/></g><title>Uruguay</title></svg><b>Uruguay</b><span>Presencia comercial</span></div>
-    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="6" fill="#d52b1e"/><rect y="6" width="27" height="6" fill="#fff"/><rect y="12" width="27" height="6" fill="#0038a8"/><circle cx="13.5" cy="9" r="2.4" fill="none" stroke="#2e7d32" stroke-width=".6"/><circle cx="13.5" cy="9" r=".9" fill="#fcd116"/><title>Paraguay</title></svg><b>Paraguay</b><span>Presencia comercial</span></div>
-    <div><svg viewBox="0 0 27 18" role="img"><rect width="27" height="18" fill="#009c3b"/><path d="M13.5 2 25 9 13.5 16 2 9z" fill="#ffdf00"/><circle cx="13.5" cy="9" r="4" fill="#002776"/><path d="M9.7 8.2c2.6-.5 5.4 0 7.6 1.4" stroke="#fff" stroke-width=".6" fill="none"/><title>Brasil</title></svg><b>Brasil</b><span>Presencia comercial</span></div>
-  </div>
-  <div class="mapa-caja"><div id="mapa-red" class="mapa" role="img" aria-label="Mapa de la red comercial de FAN Seeds: base en Chacabuco, región pampeana, Uruguay, Paraguay y Brasil"></div>
-  <ul class="mapa-ref"><li><i class="r-base"></i>Base y planta en Chacabuco</li><li><i class="r-zona"></i>Región pampeana: distribuidores y agentes</li><li><i class="r-pais"></i>Presencia en la región</li></ul></div>
-  <div class="red-canales">
-    <article><h3>Distribuidores</h3><p>Semilla disponible cerca de tu campo, con stock y logística de la zona.</p></article>
-    <article><h3>Agentes comerciales</h3><p>Un asesor que visita tu lote, arma el plan de siembra con vos y te acompaña en la campaña.</p></article>
-    <article><h3>Equipo técnico</h3><p>Ingenieros agrónomos de FAN Seeds para recomendaciones de implantación, manejo y aprovechamiento.</p></article>
-  </div>
-  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a><a class="boton claro" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="tel:+5492352525552">Llamanos: +54 9 2352 52-5552</a></div>
-  <form class="rep" id="rep" novalidate>
-    <h3 id="rep-tit">Encontrá tu representante</h3>
-    <p>Elegí tu provincia y te contactamos con el agente comercial de tu zona.</p>
-    <div class="rep-campos">
-      <label>Provincia <select id="rep-prov" required aria-describedby="rep-err"><option value="">Elegí una provincia</option><optgroup label="Argentina"><option>Buenos Aires</option><option>Ciudad de Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></optgroup><optgroup label="Otros países"><option>Uruguay</option><option>Paraguay</option><option>Brasil</option></optgroup></select></label>
-      <label>Partido o localidad <small>(opcional)</small> <input type="text" id="rep-loc" maxlength="80" autocomplete="address-level2"></label>
-      <button type="submit" class="boton">Buscar mi representante</button>
-    </div>
-    <p class="rep-err" id="rep-err" role="alert"></p>
-  </form>
+  <h2 class="sec" data-e="Dónde comprar">Cerca de cada lote</h2>
+  <p class="lead">Escribinos y te conectamos con quien te atiende en tu zona.</p>
+  <div class="acciones red-canal"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="tel:+5492352525552">Llamanos</a><a class="boton claro" href="mailto:info@fanseeds.com?subject=Consulta%20desde%20la%20web%3A%20d%C3%B3nde%20comprar">Escribinos a info@fanseeds.com</a></div>
+  <p class="red-dist">¿Querés ser distribuidor de FAN Seeds? <a href="mailto:info@fanseeds.com?subject=Quiero%20ser%20distribuidor%20de%20FAN%20Seeds">Escribinos</a> y te contactamos.</p>
 </div></section>
 <section class="band oficina" id="oficina" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
-  <p class="lead">Los ensayos a campo, los números de cada lote y, siempre, un mate.</p>
+  <p class="lead">Los ensayos, los números de cada lote y, siempre, un mate.</p>
   <div class="ofi-galeria">
     <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></picture></figure>
   </div>
 </div></section>
 <section class="band claves" id="claves" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Saber técnico">Claves técnicas</h2>
-  <p class="lead">Lo que dicen los trabajos de INTA, INIA y las universidades que reunimos en nuestra biblioteca, resumido para usar en el lote.</p>
+  <p class="lead">Lo que muestran los trabajos de INTA, INIA y las universidades, resumido para usar en el lote.</p>
   <div class="claves-grupos">
     <section><h3>Implantación</h3>
       <article><b>Cama firme, semilla superficial</b><p>La semilla forrajera es chica: el raigrás logra 81 % de plantas a 0,6–1,3 cm y cae a 65 % a 3,8 cm.</p><small>INTA · Implantación de pasturas</small></article>
@@ -871,7 +857,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 </div></section>
 <section class="band" id="biblioteca" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Biblioteca">Biblioteca técnica</h2>
-  <p class="lead">El conocimiento que respalda cada recomendación: la biblioteca de Investigación y Desarrollo de FAN Seeds, ordenada por tema. Pedí cualquier material a nuestro equipo técnico.</p>
+  <p class="lead">Los trabajos que respaldan cada recomendación, ordenados por tema. Si necesitás un material, pedíselo a nuestro equipo técnico.</p>
   <div class="bib">
     <article><h3>Implantación de pasturas</h3><ul><li>Implantación de pasturas</li><li>Densidades de pasturas consociadas</li><li>Antecesores y siembra de pasturas</li><li>Control de malezas en implantación de pasturas consociadas</li></ul></article>
     <article><h3>Manejo y pastoreo</h3><ul><li>Manejo de pasturas</li><li>Sistema de pastoreo rotativo</li><li>Manejo de festuca para forraje y semilla</li><li>Producción y utilización de pasturas templadas</li></ul></article>
@@ -886,7 +872,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 <section class="band contacto" id="contacto" data-vista="inicio"><div class="wrap">
   <div>
     <h2 class="sec" data-e="Contacto">Hablemos de tu campo</h2>
-    <p>Mandanos el resumen de tu planificación y un técnico te devuelve la recomendación de densidad, mezcla y fecha para tu zona.</p>
+    <p>Contanos tu zona, las hectáreas y para qué querés el lote. Un técnico te responde con la recomendación y el presupuesto.</p>
     <div class="acciones"><a class="boton" id="contacto-mail" href="mailto:info@fanseeds.com?subject=Pedido%20de%20presupuesto%20desde%20la%20web">Pedí presupuesto</a><a class="boton boton-sec" href="tel:+5492352525552">Llamanos</a><a class="boton boton-sec" id="contacto-wa" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a><button class="boton boton-sec" type="button" id="copiar2">Copiar el resumen de mi lote</button></div>
   </div>
   <ul>
@@ -1226,7 +1212,7 @@ function guEvaluar(c){
 }
 const guFuente=id=>{const f=GR.fuentes[id];return f?`${f.titulo}. ${f.autor}, ${f.anio}. ${f.region}.${f.verificado?'':' <em>Cita a verificar.</em>'}`:id};
 function guResumenTxt(c,ev){
- const l=['Consulta desde la Guía de siembra de FAN Seeds',''];
+ const l=['Pedido de presupuesto desde la web de FAN Seeds',''];
  GQ.forEach(q=>{if(q.k in c){const v=c[q.k];l.push(`${q.t.replace(/[¿?]/g,'')}: ${v==='nose'?'No sé':guEtq(q,v)}`)}});
  if(GU.loc)l.push(`Localidad: ${GU.loc}`);
  l.push('','Alternativas que mostró la guía:');ev.top.forEach((x,i)=>l.push(`${i+1}. ${x.a.nombre}`));
@@ -1260,7 +1246,7 @@ function guResultado(){
  ${ev.glob.verif.length?`<div class="gu-falta"><h3>Para cualquier alternativa</h3><ul>${ev.glob.verif.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
  <div class="gu-tecnico"><h3>Consultar a un técnico</h3><p>Este resumen ya tiene los datos de tu lote. Copialo o mandalo por correo a FAN Seeds.</p>
  <textarea id="gu-txt" readonly rows="8" aria-label="Resumen del lote">${esc(txt)}</textarea>
- <div class="gu-acc"><button type="button" class="boton" id="gu-copiar">Copiar resumen</button><a class="boton boton-sec" href="mailto:info@fanseeds.com?subject=${encodeURIComponent('Consulta desde la Guía de siembra')}&body=${encodeURIComponent(txt)}">Enviar por correo</a></div></div>
+ <div class="gu-acc"><button type="button" class="boton" id="gu-copiar">Copiar resumen</button><a class="boton boton-sec" href="mailto:info@fanseeds.com?subject=${encodeURIComponent('Pedido de presupuesto desde la web')}&body=${encodeURIComponent(txt)}">Pedí presupuesto de estas alternativas</a></div></div>
  <p class="gu-pie">Orientación general: no reemplaza el diagnóstico del lote. Reglas en revisión agronómica (${GR.version}).</p>`;
 }
 $('gu-res').addEventListener('click',async e=>{
@@ -1373,13 +1359,6 @@ $('contacto-mail').addEventListener('click',e=>{
  let r='';try{r=resumen()}catch(x){}
  e.currentTarget.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent('Hola, quiero pedir presupuesto.\n\nMi zona:\nSuperficie:\n'+(r?'\nLo que planifiqué en la web:\n'+r+'\n':''));
 });
-$('rep').addEventListener('submit',e=>{
- e.preventDefault();
- const prov=$('rep-prov').value,loc=$('rep-loc').value.trim(),err=$('rep-err');
- if(!prov){err.textContent='Elegí tu provincia para que te contacte el representante de tu zona.';$('rep-prov').focus();return}
- err.textContent='';
- location.href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Busco representante FAN Seeds – '+prov)+'&body='+encodeURIComponent('Hola, busco el representante de FAN Seeds de mi zona.\n\nProvincia: '+prov+(loc?'\nPartido o localidad: '+loc:'')+'\n');
-});
 
 // calendario de la línea
 $('grilla').innerHTML='<span></span>'+MES.map(x=>`<span class="t">${x}</span>`).join('')+FAM.flatMap(f=>grupos(f).map(g=>({nom:g.nom?f.nom+' · '+g.nom:f.nom,id:g.id}))).map(f=>`<div class="g">${f.nom}</div>`+P.filter(p=>p.fam===f.id).map(p=>`<button type="button" data-p="${p.id}">${p.nom}</button>`+MES.map((x,i)=>`<i class="${p.s.includes(i+1)?'s':''} ${p.m.some(m=>usaDe(p,m).includes(i+1))?'u':''}" title="${p.nom}, ${x}"></i>`).join('')).join('')).join('');
@@ -1428,7 +1407,7 @@ function pintarPresu(){
  $('pr-tot').innerHTML=`<div><span>Subtotal sin IVA</span><b>US$ ${nf(sub)}</b></div><div><span>IVA ${FP.iva} %</span><b>US$ ${nf(iva)}</b></div><div class="pr-total"><span>Total</span><b>US$ ${nf(sub+iva)}</b></div><div><span>Por hectárea, sin IVA</span><b>US$ ${nf(PR.ha?sub/PR.ha:0,1)}</b></div>${faltan?`<p class="pr-falta">${faltan===1?'Falta la dosis de un producto':`Falta la dosis de ${faltan} productos`}: el total todavía no lo incluye.</p>`:''}`;
  const txt=[`Presupuesto orientativo FAN Seeds · ${PR.ha} ha`,...rs.map(r=>r.falta?`- ${r.it?r.it.nom:''}: dosis a definir`:`- ${r.it.nom}: ${String(r.f.dosis).replace('.',',')} ${r.it.sem?'bolsas':'kg'}/ha · ${r.bolsas} bolsas · US$ ${nf(r.sub)}`),`Subtotal sin IVA: US$ ${nf(sub)} · IVA ${FP.iva} %: US$ ${nf(iva)} · Total: US$ ${nf(sub+iva)}`,`Lista Productor, contado, precios al ${fechaL(FP.leida)}.`].join('\n');
  $('pr-txt').value=txt;
- $('pr-mail').href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de cotización desde la web')+'&body='+encodeURIComponent(txt);
+ $('pr-mail').href='mailto:info@fanseeds.com?subject='+encodeURIComponent('Pedido de presupuesto desde la web')+'&body='+encodeURIComponent(txt);
  prGuardar();
 }
 function cargarMezcla(id){const m=FM.mezclas.find(x=>x.id===id);if(!m)return;
@@ -1482,28 +1461,5 @@ pintarFams();pintarPlan();
 }
 </script>
 <div style="position:fixed;left:12px;bottom:12px;z-index:50;background:#FDBA2D;color:#1b1400;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)">Versión de prueba · no es la web publicada</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-(function(){
- const el=document.getElementById('mapa-red'); if(!el||!window.L) return;
- let hecho=false;
- function armar(){
-  if(hecho) return; hecho=true;
-  const m=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Mapa base &copy; Esri'}).addTo(m);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,opacity:.8}).addTo(m);
-  const verde='#007046', oro='#FDBA2D';
-  L.circle([-35.2,-61.2],{radius:380000,color:verde,weight:2,fillColor:verde,fillOpacity:.14,dashArray:'6 6'}).addTo(m)
-   .bindTooltip('Región pampeana',{permanent:true,direction:'center',className:'fs-et'});
-  const pais=(ll,n)=>L.circleMarker(ll,{radius:10,color:'#fff',weight:3,fillColor:verde,fillOpacity:1}).addTo(m)
-   .bindTooltip(n,{permanent:true,direction:'right',offset:[10,0],className:'fs-et'});
-  pais([-32.8,-56.0],'Uruguay'); pais([-23.4,-58.4],'Paraguay'); pais([-27.6,-52.3],'Brasil');
-  L.circleMarker([-34.641,-60.473],{radius:13,color:verde,weight:4,fillColor:oro,fillOpacity:1}).addTo(m)
-   .bindTooltip('FAN Seeds · Chacabuco',{permanent:true,direction:'top',offset:[0,-12],className:'fs-et'});
-  m.fitBounds([[-39.5,-65.5],[-21.5,-50.5]],{padding:[20,20]});
- }
- if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){armar();io.disconnect()}},{rootMargin:'300px'});io.observe(el)}else armar();
-})();
-</script>
 </body>
 </html>
