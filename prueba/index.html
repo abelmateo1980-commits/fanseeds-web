@@ -575,6 +575,45 @@ picture{display:contents}
 @media(max-width:860px){.campo-grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.campo-grilla{gap:10px}.campo-grilla figcaption{font-size:13.5px}}
 .famcab img{height:auto;aspect-ratio:16/9;object-fit:cover}
+/* tanda de prolijidad para el lanzamiento */
+.top nav a{flex:none}
+@media(max-width:1180px) and (min-width:861px){.top .paises{display:none}}
+@media(max-width:1060px) and (min-width:861px){.top .plan-top .larga{display:none}.top a[href="#inicio"] img{height:48px}.top .wrap{gap:4px 14px}}
+.prod img{width:calc(100% - 12px)}
+#linea{padding-bottom:clamp(24px,3vw,40px)}
+body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
+@media(max-width:560px){
+ .prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .prod div{padding:6px 10px 12px}
+ .prod b{font-size:17px}
+ .prod span{font-size:13px;line-height:1.35;display:block}
+ .prod em{font-size:12px}
+ .sem-card{flex-direction:row;align-items:stretch}
+ .sem-card picture{display:block;flex:0 0 38%;aspect-ratio:auto}
+ .sem-card img{height:100%;min-height:132px}
+ .sem-txt{padding:14px 16px;gap:4px;justify-content:center}
+ .sem-txt b{font-size:20px}
+ .sem-txt small{font-size:14px;line-height:1.4}
+ .sem-txt i{margin-top:2px}
+ .red-paises{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .red-paises div{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:12px 14px}
+ .red-paises svg{grid-row:auto;margin-bottom:4px}
+ .red-paises b{font-size:17px}
+ .red-paises span{font-size:13px;line-height:1.35}
+ .mvv{gap:12px}
+ .mvv article{padding:16px 18px}
+}
+@media(max-width:520px){
+ .objetivo .pilares{gap:10px}
+ .objetivo .pilares li{grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px 18px}
+ .objetivo .pilares svg{grid-row:span 2}
+ .objetivo .pilares b{margin-top:0;font-size:18px}
+}
+@media(max-width:600px){
+ .grilla{grid-template-columns:128px repeat(12,minmax(0,1fr));min-width:540px}
+ .grilla button{font-size:14px;line-height:1.2}
+ .ft td{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -675,15 +714,6 @@ picture{display:contents}
   <div class="prods" id="prods"></div>
 </div></section>
 
-<section class="band guia" id="guia" data-vista="herr"><div class="wrap">
-  <span id="asesor"></span>
-  <h2 class="sec" data-e="Guía de siembra">Qué sembrar en tu lote</h2>
-  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar.</p>
-  <ol class="gu-pasos" id="gu-pasos" aria-label="Pasos de la guía"></ol>
-  <form class="gu-form" id="gu-form" novalidate></form>
-  <div class="gu-res" id="gu-res" hidden></div>
-</div></section>
-
 <section class="band" id="planificador" data-vista="herr"><div class="wrap">
   <div class="plan-cab">
     <h2 id="pnom"><small id="pfam"></small></h2>
@@ -703,6 +733,14 @@ picture{display:contents}
     </div>
   </div>
   <p class="nota plan-precios">Precios de semilla de la lista Productor de FAN Seeds, de contado, en dólares y sin IVA, pasados a precio por kilo (por bolsa en maíz). Los demás valores son de referencia para la región pampeana: cargá los tuyos y la página los recuerda en este dispositivo. Para la lista de precios vigente, consultá a FAN Seeds.</p>
+</div></section>
+<section class="band guia" id="guia" data-vista="herr"><div class="wrap">
+  <span id="asesor"></span>
+  <h2 class="sec" data-e="Guía de siembra">Qué sembrar en tu lote</h2>
+  <p class="lead">Contanos para qué querés el lote y cómo es. Te mostramos hasta tres alternativas, por qué encajan y qué conviene confirmar antes de sembrar.</p>
+  <ol class="gu-pasos" id="gu-pasos" aria-label="Pasos de la guía"></ol>
+  <form class="gu-form" id="gu-form" novalidate></form>
+  <div class="gu-res" id="gu-res" hidden></div>
 </div></section>
 
 <section class="band presu" id="presupuesto" data-vista="herr"><div class="wrap">
@@ -734,8 +772,8 @@ picture{display:contents}
 </div></section>
 
 <section class="band fichas" id="fichas" data-vista="herr"><div class="wrap">
-  <h2 class="sec" data-e="Catálogo 2024">Ficha técnica de la línea</h2>
-  <p class="lead">Las características de cada híbrido y variedad tal como figuran en el Catálogo FAN Seeds 2024 y en la ficha técnica de cada producto: descripción, sanidad y manejo.</p>
+  <h2 class="sec" data-e="Catálogo">Ficha técnica de la línea</h2>
+  <p class="lead">Las características de cada híbrido y variedad tal como figuran en el Catálogo FAN Seeds y en la ficha técnica de cada producto: descripción, sanidad y manejo.</p>
   <h3 class="fichas-sub">Forrajeras templadas: qué sembrar en cada ambiente</h3>
   <div class="fichas-amb" id="fichas-amb"></div>
   <div class="fichas-tabs" id="fichas-tabs" role="tablist" aria-label="Fichas por cultivo"></div>
@@ -777,7 +815,6 @@ picture{display:contents}
   <div class="ofi-galeria">
     <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></picture></figure>
   </div>
-  <p class="ofi-nota">Imagen del manual de marca de FAN Seeds.</p>
 </div></section>
 <section class="band claves" id="claves" data-vista="herr"><div class="wrap">
   <h2 class="sec" data-e="Saber técnico">Claves técnicas</h2>
@@ -833,14 +870,15 @@ picture{display:contents}
 
 <footer class="band"><div class="wrap">
   <img src="img/logo-blanco.png" alt="FAN Seeds" width="900" height="247" loading="lazy">
-  <span>© 2026 FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires</span>
+  <span>© <span id="anio">2027</span> FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires</span>
 </div></footer>
 
-<script src="guia-reglas.js?v=2"></script>
+<script src="guia-reglas.js?v=3"></script>
 <script src="precios-productor.js?v=2"></script>
 <script src="mezclas.js?v=3"></script>
 <script>
 {
+try{document.getElementById("anio").textContent=Math.max(2027,new Date().getFullYear())}catch(e){}
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const PERFIL={
@@ -974,7 +1012,7 @@ const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('es-AR',{minimumFractionDi
 const usd=(n,d=0)=>'US$ '+nf(n,d);
 const $=id=>document.getElementById(id);
 const pic=(src,alt,w,h,sizes='(max-width: 760px) 92vw, 520px',lazy=true)=>{const at=`alt="${alt}" width="${w}" height="${h}"${lazy?' loading="lazy" decoding="async"':''}`;if(!/\.(jpe?g|png)$/.test(src)){const ss=t=>[480,960,1440].map(x=>`${src}-${x}.${t} ${x}w`).join(', ');return `<picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}"><img src="${src}-960.jpg" ${at}></picture>`}return /\.jpe?g$/.test(src)?`<picture><source type="image/webp" srcset="${src.replace(/\.jpe?g$/,'.webp')}"><img src="${src}" ${at}></picture>`:`<img src="${src}" ${at}>`};
-// fichas técnicas del Catálogo FAN Seeds 2024
+// fichas técnicas del Catálogo FAN Seeds
 const AMB=[['Loma','pH 6 · Argiudol / Hapludol',['alfalfa-monarca','alfalfa-victoria','alfalfa-aurora','cebadilla','trebol-rojo','raigras-perenne','pasto-ovillo','festuca'],'Alfalfa, cebadilla, trébol rojo, raigrás perenne, pasto ovillo, phalaris y festuca'],['Media loma','pH 7 a 7,5 · Natralbol / Natracuol',['cebadilla','pasto-ovillo','raigras-perenne','trebol-rojo','festuca','trebol-blanco-zapican','lotus-corniculatus'],'Cebadilla, pasto ovillo, raigrás perenne, trébol rojo, festuca, trébol blanco y lotus corniculatus'],['Bajo alcalino','pH más de 7,8 · Natracualf',['lotus-tenuis','agropiro','melilotus'],'Lotus tenuis, agropiro y melilotus'],['Bajo dulce','pH 6,5 a 7,2 · Argialbol / Argiacuol',['festuca','trebol-blanco-zapican','lotus-corniculatus','lotus-tenuis'],'Festuca, trébol blanco, lotus corniculatus y lotus tenuis']];
 const CAT=[
  {id:'sorgo',tit:'Sorgos',cols:[['FAN 470','fan-470'],['FAN 475 BMR','fan-475-bmr'],['FAN 4120 FS','fan-4120-fs'],['FAN 274 DP','fan-274-dp'],['FAN 173 AT SP*','fan-173'],['FAN 276 DP SP*','fan-276'],['FAN 379 S*','fan-379-s']],secs:[
@@ -982,7 +1020,7 @@ const CAT=[
   ['Descripción del híbrido',[['Nervadura central marrón','No','No','No','No','No','No','No'],['Baja lignina en tallo','No','Sí','No','No','No','No','No'],['Azúcar en tallo','No','No','No','No','No','No','Sí'],['Fotosensitivo','No','No','Sí','No','No','No','No'],['Taninos','Sí','No','Sí','Sí','Sí','Sí','Sí'],['Velocidad de rebrote','Muy alta','Alta','Alta','Baja','Baja','Baja','Baja'],['Tipo de panoja','Laxa','Laxa','Laxa','Compacta','Compacta','Compacta','Semilaxa'],['Color de grano','Marrón','Marrón','Marrón','Marrón claro','Marrón','Marrón','Marrón'],['Excersión (cm)','–','–','–','20','25','20','20'],['Altura de planta (cm)','320','300','330','180','160','190','280'],['Ciclo','Semitardío','Semitardío','Largo','Semitardío','Semitardío','Semitardío','Semitardío'],['Días a floración','70','75','130','74','72','75','80'],['Días a picado','–','–','–','125','–','135','135'],['Días a cosecha','–','–','–','155','150','160','–'],['Vuelco','****','****','****','****','***','***','***'],['Tolerancia a pájaros','****','****','****','****','****','****','****']]],
   ['Comportamiento sanitario',[['Roya','***','***','***','***','***','***','***'],['Pulgón amarillo','**','*','***','****','Tolerante','Tolerante','**'],['Downy mildew','****','****','****','****','****','****','****'],['Virus MDMV','****','****','****','****','****','****','****'],['Antracnosis','***','***','***','****','***','***','***']]],
   ['Manejo',[['Plantas a cosecha por ha','300.000–800.000','300.000–800.000','300.000–800.000','150.000–180.000','150.000–180.000','140.000–180.000','130.000–180.000'],['Distanciamiento (cm)','17,5–21','17,5–21','17,5–21','35–52','35–52','35–52','35–52'],['Densidad (kg/ha)','15–20','15–20','15–20','6–10','–','–','6–10']]]],
-  nota:'* Inscripción en trámite. Datos de las fichas técnicas actuales de cada híbrido (FAN 173 AT SP, del Catálogo 2024). Sanidad general de FAN 470, 475 BMR, 4120 FS y 274 DP: muy buena. Días a floración tomados en zona núcleo. Escala: ★ susceptible · ★★ medianamente susceptible · ★★★ tolerante · ★★★★ resistente.'},
+  nota:'* Inscripción en trámite. Datos de las fichas técnicas actuales de cada híbrido (FAN 173 AT SP, del Catálogo FAN Seeds). Sanidad general de FAN 470, 475 BMR, 4120 FS y 274 DP: muy buena. Días a floración tomados en zona núcleo. Escala: ★ susceptible · ★★ medianamente susceptible · ★★★ tolerante · ★★★★ resistente.'},
  {id:'maiz',tit:'Maíz',cols:[['FAN 6125 PLUS*','fan-6125-plus']],secs:[
   ['Descripción',[['Eventos','Bt11 · Ga21 · Mir162'],['Cruzamiento','Simple'],['Ciclo','Intermedio'],['Madurez relativa','125'],['Días a floración','80'],['Tipo y color de grano','Semidentado · amarillo'],['Altura de planta (m)','2,50'],['Inserción de la espiga (cm)','110'],['Número de hileras','16/18'],['Peso de mil semillas (g)','310']]],
   ['Comportamiento sanitario',[['Mal de Río IV','****'],['Roya','****'],['Enfermedades de espiga','****'],['Tizón','***']]],
@@ -1023,7 +1061,7 @@ const hojaDe=(c,i)=>{const tipo=c.secs.find(s=>s[0]==='Tipo'),fam={sorgo:'Sorgo'
  return `<article class="hoja"><header class="hj-cab"><small>${fam}</small><h4>${c.cols[i][0]}</h4>${tt}</header><div class="hj-cuerpo">${cards}<aside class="hj-nota">${c.nota}</aside></div></article>`;};
 const fichaDe=p=>{const c=CAT.find(c=>c.cols.some(x=>x[1]===p.id));const amb=AMB.filter(a=>a[2].includes(p.id)).map(a=>a[0]);
  if(!c&&!amb.length)return '';
- return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?(()=>{const i=c.cols.findIndex(x=>x[1]===p.id);return c.secs.some(s=>s[1].some(r=>r[i+1]!=='s/d'))?hojaDe(c,i):'<p class="ft-nota">Ficha técnica en preparación: todavía no tenemos los datos de este producto.</p>'})():'<p class="ft-nota">Del Catálogo FAN Seeds 2024.</p>'}`;};
+ return `<h3>Ficha técnica</h3>${amb.length?`<p class="ft-amb"><b>Ambientes recomendados:</b> ${amb.join(' · ')}</p>`:''}${c?(()=>{const i=c.cols.findIndex(x=>x[1]===p.id);return c.secs.some(s=>s[1].some(r=>r[i+1]!=='s/d'))?hojaDe(c,i):'<p class="ft-nota">Ficha técnica en preparación: todavía no tenemos los datos de este producto.</p>'})():'<p class="ft-nota">Del Catálogo FAN Seeds.</p>'}`;};
 if($('fichas-tabs')){
  $('fichas-amb').innerHTML=AMB.map(a=>`<article><h3>${a[0]}</h3><small>${a[1]}</small><p>${a[3]}</p></article>`).join('');
  $('fichas-tabs').innerHTML=CAT.map((c,i)=>`<button type="button" role="tab" id="tab-${c.id}" aria-controls="fichas-tabla" tabindex="${i?-1:0}" data-t="${c.id}" aria-selected="${i?'false':'true'}">${c.tit}</button>`).join('');

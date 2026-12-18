@@ -25,7 +25,7 @@ window.GUIA_REGLAS = {
  revisado: '2026-12-15',
 
  fuentes: {
-  ficha: {titulo:'Fichas técnicas FAN Seeds (sorgos actuales) y Catálogo FAN Seeds 2024: fichas por especie y tabla de ambientes', autor:'FAN Seeds', anio:'2024–2026', region:'Región pampeana', verificado:true},
+  ficha: {titulo:'Fichas técnicas FAN Seeds (sorgos actuales) y Catálogo FAN Seeds: fichas por especie y tabla de ambientes', autor:'FAN Seeds', anio:'2024–2026', region:'Región pampeana', verificado:true},
   alfalfa: {titulo:'El cultivo de la alfalfa en la Argentina (Basigalup, ed.)', autor:'INTA', anio:'2007', region:'Argentina', verificado:false},
   bajos: {titulo:'Pasturas e implantación en ambientes de bajos: festuca alta, agropiro alargado y Lotus tenuis', autor:'INTA Cuenca del Salado y EEA Balcarce (publicaciones técnicas)', anio:'a confirmar', region:'Cuenca del Salado y sudeste de Buenos Aires', verificado:false},
   verdeos: {titulo:'Verdeos de invierno: avena, raigrás anual, centeno y triticale', autor:'INTA (publicaciones técnicas regionales)', anio:'a confirmar', region:'Región pampeana', verificado:false},
