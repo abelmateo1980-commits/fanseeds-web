@@ -628,6 +628,9 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
 .rep-err:empty{display:none}
 @media(max-width:560px){.rep-campos .boton{flex:1 1 100%;justify-content:center}}
 [hidden]{display:none!important}
+footer .pie-tel{color:#fff;white-space:nowrap}
+.presu-acc .pa-wa::after{display:none}
+.contacto .acciones a[href^="https://wa.me"]::after,.contacto .acciones a[href^="tel:"]::after,.red .acciones a[href^="https://wa.me"]::after,.red .acciones a[href^="tel:"]::after{display:none}
 </style>
 </head>
 <body>
@@ -775,7 +778,7 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
 
 <section class="franja" data-vista="herr">
   <picture><source type="image/webp" srcset="media/franja.webp"><img src="media/franja.jpg" alt="Parcelas de ensayo de FAN Seeds vistas desde el aire" width="2000" height="1125" loading="lazy" decoding="async"></picture>
-  <div class="wrap band"><p>Genética propia, producida y probada en Chacabuco.</p></div>
+  <div class="wrap band"><p>Semilla producida en Chacabuco.</p></div>
 </section>
 
 <section class="band" id="calendario" data-vista="herr"><div class="wrap">
@@ -821,7 +824,7 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
     <article><h3>Agentes comerciales</h3><p>Un asesor que visita tu lote, arma el plan de siembra con vos y te acompaña en la campaña.</p></article>
     <article><h3>Equipo técnico</h3><p>Ingenieros agrónomos de FAN Seeds para recomendaciones de implantación, manejo y aprovechamiento.</p></article>
   </div>
-  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a></div>
+  <div class="acciones"><a class="boton" href="mailto:info@fanseeds.com?subject=Quiero%20sumarme%20a%20la%20red%20comercial%20de%20FAN%20Seeds">Quiero ser distribuidor</a><a class="boton claro" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="tel:+5492352525552">Llamanos: +54 9 2352 52-5552</a></div>
   <form class="rep" id="rep" novalidate>
     <h3 id="rep-tit">Encontrá tu representante</h3>
     <p>Elegí tu provincia y te contactamos con el agente comercial de tu zona.</p>
@@ -884,18 +887,18 @@ body[data-v=herr] #planificador{padding-top:clamp(8px,1.5vw,20px)}
   <div>
     <h2 class="sec" data-e="Contacto">Hablemos de tu campo</h2>
     <p>Mandanos el resumen de tu planificación y un técnico te devuelve la recomendación de densidad, mezcla y fecha para tu zona.</p>
-    <div class="acciones"><a class="boton" id="contacto-mail" href="mailto:info@fanseeds.com?subject=Pedido%20de%20presupuesto%20desde%20la%20web">Pedí presupuesto</a><button class="boton boton-sec" type="button" id="copiar2">Copiar el resumen de mi lote</button><a class="boton boton-sec" id="contacto-wa" href="#" hidden>WhatsApp</a></div>
+    <div class="acciones"><a class="boton" id="contacto-mail" href="mailto:info@fanseeds.com?subject=Pedido%20de%20presupuesto%20desde%20la%20web">Pedí presupuesto</a><a class="boton boton-sec" href="tel:+5492352525552">Llamanos</a><a class="boton boton-sec" id="contacto-wa" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a><button class="boton boton-sec" type="button" id="copiar2">Copiar el resumen de mi lote</button></div>
   </div>
   <ul>
     <li><span>Correo</span><a href="mailto:info@fanseeds.com">info@fanseeds.com</a></li>
     <li><span>Oficina</span><b>Chacabuco, Buenos Aires, Argentina</b></li>
-    <li id="contacto-tel" hidden><span>Teléfono</span><a href="#"></a></li>
+    <li id="contacto-tel"><span>Teléfono</span><a href="tel:+5492352525552">+54 9 2352 52-5552</a></li>
   </ul>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <img src="img/logo-blanco.png" alt="FAN Seeds" width="900" height="247" loading="lazy">
-  <span>© <span id="anio">2027</span> FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires</span>
+  <span>© <span id="anio">2027</span> FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires · <a class="pie-tel" href="tel:+5492352525552">+54 9 2352 52-5552</a> · <a class="pie-tel" href="https://wa.me/5492352525552" target="_blank" rel="noopener">WhatsApp</a> · <a class="pie-tel" href="mailto:info@fanseeds.com">info@fanseeds.com</a></span>
 </div></footer>
 
 <script src="guia-reglas.js?v=3"></script>
@@ -1447,7 +1450,7 @@ $('pr-nota').textContent=notaPresu();
 const _pintarPlan=pintarPlan;
 pintarPlan=function(){_pintarPlan();const p=byId[S.sel],el=$('presu-acc');if(!p||!el)return;
  const it=FP.items.filter(x=>x.id===p.id),mz=FM.mezclas.filter(m=>m.comp.some(c=>c.p===p.id));
- el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>${x.agotado||x.sinPrecio?'Sin stock':'US$ '+nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
+ el.innerHTML=(it.length?`<div class="pa-precio">${it.map(x=>`<span><b>${x.agotado||x.sinPrecio?'Sin stock':'US$ '+nf(x.precio)}</b> ${esc(x.bolsa.toLowerCase())}${it.length>1?` · ${esc(x.nom)}`:''}</span>`).join('')}<small>Lista Productor, contado, sin IVA</small></div><button type="button" class="boton" data-agregar="${p.id}">Agregar al presupuesto</button>`:'<p class="pa-sin">Sin precio en la lista vigente: consultá disponibilidad.</p>')+`<a class="boton boton-sec pa-wa" href="https://wa.me/5492352525552?text=${encodeURIComponent('Hola FAN Seeds, quiero hacer una consulta sobre '+p.nom)}" target="_blank" rel="noopener">Consultá por WhatsApp</a>`+(mz.length?`<p class="pa-mz">Va en las mezclas: ${mz.map(m=>`<a href="#presupuesto" data-vermz="${m.id}">${esc(m.nom)}</a>`).join(' · ')}</p>`:'');};
 $('presu-acc').addEventListener('click',e=>{const b=e.target.closest('[data-agregar]');if(b)agregarProd(b.dataset.agregar);const a=e.target.closest('[data-vermz]');if(a){PR.amb='Todas';pintarMezclas()}});
 $('pr-ha').value=PR.ha;pintarMezclas();pintarPresu();
 // precios en vivo desde la plataforma (lista Productor); si no responde, quedan los de precios-productor.js
