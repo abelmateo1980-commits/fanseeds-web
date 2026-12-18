@@ -31,7 +31,6 @@ window.GUIA_REGLAS = {
   verdeos: {titulo:'Verdeos de invierno: avena, raigrás anual, centeno y triticale', autor:'INTA (publicaciones técnicas regionales)', anio:'a confirmar', region:'Región pampeana', verificado:false},
   sorgotox: {titulo:'Sorgos forrajeros: riesgo de intoxicación por ácido cianhídrico y nitratos en rebrotes, después de heladas o con estrés hídrico', autor:'INTA (sanidad animal y producción de forrajes)', anio:'a confirmar', region:'Región pampeana', verificado:false},
   silajes: {titulo:'Silajes de maíz y sorgo: producción de materia seca, almidón y digestibilidad; comportamiento con déficit hídrico', autor:'INTA Rafaela y EEA Manfredi (publicaciones técnicas)', anio:'a confirmar', region:'Centro de Santa Fe y Córdoba', verificado:false},
-  cobertura: {titulo:'Cultivos de servicio antes de maíz: consumo de agua, momento de secado, aporte de nitrógeno de la vicia e inmovilización tras gramíneas', autor:'INTA Pergamino y EEA General Villegas (ensayos de larga duración)', anio:'a confirmar', region:'Norte y oeste de Buenos Aires', verificado:false},
   granos: {titulo:'Maíz y sorgo granífero: elección por ambiente, ciclo y fecha de siembra (temprana o tardía)', autor:'INTA (red de ensayos regionales)', anio:'a confirmar', region:'Región pampeana', verificado:false}
  },
 
@@ -116,7 +115,7 @@ window.GUIA_REGLAS = {
   {id:'R25', alt:'moha', cuando:{}, efecto:{verificar:'Moha: no hay ficha FAN vigente; confirmar el material disponible con un técnico.'}, fuente:'ficha'},
   // ---------- sorgo para el ganado ----------
   {id:'R30s', alt:'sorgoGanado', cuando:{obj:['silaje']}, efecto:{alerta:'Silaje de sorgo para el ganado: si el cultivo sufrió sequía o helada puede acumular nitratos. Ante estrés, analizar el material antes de darlo.', nivel:'medio'}, fuente:'sorgotox'},
-  {id:'R30', alt:'sorgoGanado', cuando:{obj:['pastoreo']},efecto:{alerta:'Sorgo para el ganado: los rebrotes jóvenes y las plantas estresadas pueden acumular ácido cianhídrico y nitratos. Consultar con un técnico la altura y el momento seguros para el pastoreo.', nivel:'medio'}, fuente:'sorgotox'},
+  {id:'R30', alt:'sorgoGanado', cuando:{obj:['pastoreo']},efecto:{alerta:'Sorgo para el ganado: los rebrotes jóvenes y las plantas estresadas pueden acumular ácido cianhídrico y nitratos. Consultá con un técnico la altura y el momento seguros para el pastoreo.', nivel:'medio'}, fuente:'sorgotox'},
   {id:'R31', alt:'sorgoGanado', cuando:{estres:['si']}, efecto:{alerta:'Hubo helada, sequía o granizo reciente: NO aprovechar el lote hasta que un veterinario o técnico evalúe el riesgo de intoxicación (análisis de ácido cianhídrico y nitratos).', nivel:'alto'}, fuente:'sorgotox'},
   {id:'R32', alt:'sorgoGanado', cuando:{estres:['nose']}, efecto:{verificar:'Si hubo heladas, sequía o granizo antes de entrar con la hacienda.'}, fuente:'sorgotox'},
   {id:'R33', alt:'sorgo-forrajero', cuando:{agua:['limitada']}, efecto:{sumar:2, porque:'El sorgo soporta mejor la falta de agua que otros verdeos de verano.'}, fuente:'silajes'},
@@ -145,7 +144,7 @@ window.GUIA_REGLAS = {
   {id:'R68', alt:'cob-vicia', cuando:{agua:['limitada'],sucesor:['maiz']}, efecto:{limita:'Para dar nitrógeno la vicia necesita llegar a floración; con poca agua eso choca con un secado temprano.'}, fuente:'cobertura'},
   {id:'R69', alt:'cob-gramineas', cuando:{agua:['limitada']}, efecto:{sumar:1, porque:'Se puede secar temprano y aun así dejar buena cobertura.'}, fuente:'cobertura'},
   {id:'R70', alt:'*', cuando:{obj:['cobertura']}, efecto:{verificar:'Momento y forma de terminación (secado químico o rolado) y residualidad de herbicidas del cultivo anterior.'}, fuente:'cobertura'},
-  {id:'R71', alt:'cob-vicia', cuando:{}, efecto:{verificar:'Inocular la semilla de vicia con su rizobio.'}, fuente:'cobertura'},
+  {id:'R71', alt:'cob-vicia', cuando:{}, efecto:{verificar:'Inoculá la semilla de vicia con su rizobio.'}, fuente:'cobertura'},
   {id:'R72', alt:'cob-cruciferas', cuando:{sucesor:['soja']}, efecto:{sumar:1}, fuente:'cobertura'},
   // ---------- diagnóstico y datos faltantes (para todas) ----------
   {id:'R80', alt:'*', cuando:{amb:['salino']}, efecto:{diagnostico:'Análisis de suelo con pH, conductividad eléctrica y sodio intercambiable (PSI) antes de elegir especie.'}, fuente:'bajos'},
