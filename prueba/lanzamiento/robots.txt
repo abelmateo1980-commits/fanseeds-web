@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /prueba/
+Sitemap: https://www.fanseeds.com/sitemap.xml
