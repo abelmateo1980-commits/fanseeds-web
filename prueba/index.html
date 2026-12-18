@@ -569,7 +569,7 @@ picture{display:contents}
 .top a[href="#inicio"]{flex:none}
 .top a[href="#inicio"] img{width:auto;max-width:none;object-fit:contain}
 /* galería En el campo */
-.campo-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.campo-grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
 .campo-grilla figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#e9eee9}
 .campo-grilla img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
 .campo-grilla figure:hover img{transform:scale(1.04)}
@@ -688,6 +688,9 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 .contacto .borrar-plan .chico{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;min-height:44px;padding:8px 14px;border-radius:999px;font:600 13.5px Outfit,system-ui,sans-serif;cursor:pointer;margin-left:4px}
 .contacto .borrar-plan .chico:hover{background:rgba(255,255,255,.12)}
 .dens-vacia{display:block;grid-column:1/-1;font-size:12.5px;color:var(--soft);margin-top:4px}
+.prod-sin-foto{position:relative;display:block;margin:6px;width:calc(100% - 12px);aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#e6efe9,#f5efe0)}
+.prod-sin-foto::after{content:"";position:absolute;inset:0;background:url(img/isotipo.png) center/30% no-repeat;opacity:.16;filter:grayscale(1)}
+@media(max-width:1100px){.campo-grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -710,7 +713,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
       <source media="(max-width: 760px)" type="image/webp" srcset="media/portada/hero-movil.webp">
       <source media="(max-width: 760px)" srcset="media/portada/hero-movil.jpg">
       <source type="image/webp" srcset="media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" sizes="100vw">
-      <img src="media/portada/hero-1920.jpg" alt="Lote recién implantado: los surcos llevan la mirada hasta el casco y el horizonte" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <img src="media/portada/hero-1920.jpg" alt="Lote recién implantado en líneas, con el casco y la arboleda al fondo" width="1920" height="1080" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="wrap band">
@@ -732,10 +735,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
     <a class="sem-todo" href="#linea">Ver todo el catálogo →</a>
   </div>
   <div class="sem-grilla">
-    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos.webp"><img src="media/portada/sorgos.jpg" alt="Panojas rojas de sorgo en primer plano" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz.webp"><img src="media/portada/maiz.jpg" alt="Lote de maíz en crecimiento" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silaje de planta entera.</small><i>Ver maíz →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio.webp"><img src="media/portada/servicio.jpg" alt="Vicia villosa junto a una franja de avena" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca.webp"><img src="media/portada/festuca.jpg" alt="Parcelas de festuca implantadas en líneas" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos.webp"><img src="media/portada/sorgos.jpg" alt="Panojas de sorgo maduras en primer plano" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz.webp"><img src="media/portada/maiz.jpg" alt="Lote de maíz joven en líneas, con cielo despejado" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silaje de planta entera.</small><i>Ver maíz →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio.webp"><img src="media/portada/servicio.jpg" alt="Alambrado entre un lote de vicia y una franja de avena" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca.webp"><img src="media/portada/festuca.jpg" alt="Festuca en líneas y, detrás, parcelas marcadas con estacas" width="900" height="676" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
   </div>
 </div></section>
 
@@ -746,7 +749,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 
 <section class="band objetivo" id="objetivo" data-vista="inicio"><div class="wrap">
   <div class="obj2">
-    <picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el aire" width="960" height="540" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/webp" srcset="media/campo/alfalfa-1.webp"><img src="media/campo/alfalfa-1.jpg" alt="Lote de alfalfa, con una hilera de árboles y una tranquera al fondo" width="960" height="540" loading="lazy" decoding="async"></picture>
     <div class="obj2-txt">
       <p class="eyebrow">Quiénes somos</p>
       <h2>Un semillero de Chacabuco, cerca del productor</h2>
@@ -832,7 +835,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
 </div></section>
 
 <section class="franja" data-vista="herr">
-  <picture><source type="image/webp" srcset="media/franja.webp"><img src="media/franja.jpg" alt="Parcelas de ensayo de FAN Seeds vistas desde el aire" width="2000" height="1125" loading="lazy" decoding="async"></picture>
+
   <div class="wrap band"><p>Base en Chacabuco, Buenos Aires.</p></div>
 </section>
 
@@ -869,12 +872,10 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <h2 class="sec" data-e="En el campo">Nuestro trabajo, lote por lote</h2>
   <p class="lead">Semillas y pasturas de la línea FAN Seeds en la región pampeana.</p>
   <div class="campo-grilla">
-<figure><picture><source type="image/webp" srcset="media/campo/ensayo-aereo.webp"><img src="media/campo/ensayo-aereo.jpg" alt="Parcelas de ensayo de sorgo vistas desde el dron" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Ensayos de sorgo</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/sorgo-panojas.webp"><img src="media/campo/sorgo-panojas.jpg" alt="Lote de sorgo con panojas rojas, visto desde el dron" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Sorgo en madurez</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/sorgo-panojas.webp"><img src="media/campo/sorgo-panojas.jpg" alt="Lote de sorgo con panojas rojizas bajo un cielo nublado" width="960" height="540" loading="lazy" decoding="async"></picture><figcaption>Sorgo en madurez</figcaption></figure>
 <figure><picture><source type="image/webp" srcset="media/campo/lotus-lote.webp"><img src="media/campo/lotus-lote.jpg" alt="Lote de lotus en plena floración amarilla" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Lotus en floración</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/avena-cosecha.webp"><img src="media/campo/avena-cosecha.jpg" alt="Avena madura lista para cosechar, vista desde la cosechadora" width="960" height="640" loading="lazy" decoding="async"></picture><figcaption>Avena a cosecha</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/andanas.webp"><img src="media/campo/andanas.jpg" alt="Pastura cortada en andanas" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Pasturas en andanas</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="media/campo/molino.webp"><img src="media/campo/molino.jpg" alt="Molino de campo al amanecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/andanas.webp"><img src="media/campo/andanas.jpg" alt="Pastura cortada en andanas, con un galpón al costado" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>Pastura en andanas</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="media/campo/molino.webp"><img src="media/campo/molino.jpg" alt="Molino de campo a contraluz, al atardecer" width="960" height="720" loading="lazy" decoding="async"></picture><figcaption>La pampa, nuestro lugar</figcaption></figure>
   </div>
   <div class="sec-cta"><p>¿Querés saber cómo se comporta cada producto en tu zona? Preguntale al equipo técnico.</p><div class="acciones"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20saber%20c%C3%B3mo%20se%20comporta%20un%20producto%20en%20mi%20zona" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton boton-sec" href="#contacto">Pedí presupuesto</a></div></div>
 </div></section>
@@ -898,7 +899,7 @@ footer .pie-tel{color:#fff;white-space:nowrap}
   <h2 class="sec" data-e="Nuestra oficina">Donde se planifica cada campaña</h2>
   <p class="lead">Los números de cada lote, la planificación de la campaña y, siempre, un mate.</p>
   <div class="ofi-galeria">
-    <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate negros con el logo de FAN Seeds sobre un escritorio, con la computadora y el campo de fondo" loading="lazy" width="1600" height="1131"></picture></figure>
+    <figure class="g1"><picture><source type="image/webp" srcset="media/oficina-mate.webp"><img src="media/oficina-mate.jpg" decoding="async" alt="Termo y mate de FAN Seeds sobre un escritorio, con la computadora y el campo por la ventana" loading="lazy" width="1600" height="1131"></picture></figure>
   </div>
 </div></section>
 <section class="band claves" id="claves" data-vista="herr"><div class="wrap">
@@ -990,14 +991,14 @@ const grupos=f=>f.sub||[{id:f.id,nom:''}];
 // Valores comunes de referencia (US$/ha salvo indicación)
 const G={lab:60,fert:90,quim:50,tasa:8,mant:0,aprov:0,efic:65,conv:11,pc:2,comerc:20,cosecha:75,precioG:170,pN:1.3,secado:15,ahorro:25};
 const P=[
- {id:'fan-6125-plus',fam:'maiz',nom:'FAN 6125 PLUS',tipo:'Maíz híbrido simple · Bt11, Ga21, Mir162',img:'img/fan6125.jpg',m:['grano','silo'],u:'bolsa',ul:'bolsas de 80.000 semillas',
+ {id:'fan-6125-plus',fam:'maiz',nom:'FAN 6125 PLUS',tipo:'Maíz híbrido simple · Bt11, Ga21, Mir162',img:'',m:['grano','silo'],u:'bolsa',ul:'bolsas de 80.000 semillas',
   d:{dens:1,precio:125,lab:70,fert:130,quim:75,rindeG:9,precioG:175,mant:25},silo:{rinde:15000,efic:85,aprov:190,conv:12,perfil:'picaFeb',usa:[1,2,3,4]},
   s:[9,10,12],usa:[3,4,5,6],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá con el suelo a 10–12 °C o más y planificá que la floración no caiga en enero seco y caluroso.','Cuidá el agua del período crítico: 20 días antes y 20 después de la floración se define el rinde.','Ajustá la densidad al ambiente: de 25 mil pl/ha en lotes con limitantes a más de 60 mil en los mejores.','Para silaje, picá con el grano en 3/4 de la línea de leche, cerca del 33 % de materia seca.']},
  {id:'fan-173',fam:'sorgos',nom:'FAN 173 AT SP',tipo:'Sorgo granífero',img:'media/campo/sorgo-panojas.jpg',m:['grano'],u:'kg',
   d:{dens:8,precio:7.86,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15,cosecha:70},s:R(10,12),usa:[3,4,5],t:{obj:['grano'],amb:['loma','media'],ep:['pv']},
   man:['Sembrá con el suelo a 18 °C o más a 5 cm por 3 días: con menos, la emergencia es lenta y despareja.','Apuntá a 150–250 mil plantas logradas/ha según ambiente.','Grano con taninos y panoja compacta te protegen del daño de pájaros.','Para la hacienda, dalo partido o molido: entero, hasta el 50 % sale sin digerir.']},
- {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'img/fan274.jpg',m:['grano','silo'],u:'kg',
+ {id:'fan-274-dp',fam:'sorgos',nom:'FAN 274 DP',tipo:'Sorgo doble propósito',img:'',m:['grano','silo'],u:'kg',
   d:{dens:9,precio:4.35,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:14000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
@@ -1005,13 +1006,13 @@ const P=[
   d:{dens:9,precio:8.07,lab:55,fert:60,quim:55,rindeG:7.2,precioG:140,mant:15},silo:{rinde:14500,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},
   s:R(10,12),usa:[3,4,5],t:{obj:['grano','silo'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, el doble propósito pone más grano: más proteína y digestibilidad que otros sorgos.','Para silo de planta entera, sembrá a 42–52 cm y llegá al corte con 18–20 plantas/m².','Picalo con el tercio medio de la panoja en grano pastoso, antes de la primera helada.','Como diferido rinde 4.000–9.000 kg MS/ha y alcanza para una vaca preñada hasta el 7.º mes.']},
- {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
+ {id:'fan-4120-fs',fam:'sorgos',nom:'FAN 4120 FS',tipo:'Sorgo forrajero de ciclo largo',img:'',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.6,lab:55,fert:60,quim:40,rinde:16000,efic:60,conv:15},perfil:'sorgoL',s:R(10,12),usa:[12,1,2,3,4,5],t:{obj:['pasto','silo'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Para pastoreo, buscá 300–350 mil plantas/ha: más hoja y menos tallo.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-379-s',fam:'sorgos',nom:'FAN 379 S',tipo:'Sorgo silero con azúcar en tallo',img:'media/sorgo-276.jpg',m:['silo'],u:'kg',
   d:{dens:9,precio:3.75,lab:55,fert:60,quim:55,rindeG:7,precioG:140,mant:15},silo:{rinde:15000,efic:85,aprov:160,conv:13,perfil:'picaMar',usa:[2,3,4]},s:R(10,12),usa:[2,3,4],t:{obj:['silo','grano'],amb:['loma','media'],ep:['pv']},
   man:['Para silaje, la densidad va de 120 a 250 mil plantas/ha, según el ambiente.','Con hileras a 42–52 cm se cosecha hasta 50 % más forraje que sembrando a 70 cm.','Picalo con el grano lechoso-pastoso: sumás volumen sin resignar energía.','El silo de sorgo es pobre en proteína: en recría suplementá con expeller, harinas o urea.']},
- {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero de rebrote muy alto',img:'img/fan4120.jpg',m:['forraje'],u:'kg',
+ {id:'fan-470',fam:'sorgos',nom:'FAN 470',tipo:'Sorgo forrajero de rebrote muy alto',img:'',m:['forraje'],u:'kg',
   d:{dens:18,precio:1.1,lab:55,fert:60,quim:40,rinde:14000,efic:60,conv:15},perfil:'sorgo',s:R(10,12),usa:[12,1,2,3,4],t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['pv']},
   man:['Entrá a pastorear con 50 cm como mínimo y antes de los 100 cm, así no se encaña.','Carga alta, 10 cm de remanente y desmalezadora después para un rebrote parejo.','Para pastoreo, buscá 300–350 mil plantas/ha: más hoja y menos tallo.','Nunca entres con hacienda hambreada, en rebrotes chicos ni después de una helada (cianhídrico).']},
  {id:'fan-475-bmr',fam:'sorgos',nom:'FAN 475 BMR',tipo:'Sorgo forrajero de nervadura marrón',img:'img/fan475.jpg',m:['forraje'],u:'kg',
@@ -1044,31 +1045,31 @@ const P=[
  {id:'raigras-tetraploide',fam:'verdeos',nom:'Raigrás tetraploide',tipo:'Raigrás anual · Lazo',img:'media/campo/verdeo-lineas.jpg',m:['forraje'],u:'kg',
   d:{dens:null,precio:1.9,lab:55,fert:100,quim:30,rinde:8000,efic:72,conv:13},perfil:'rg',s:[2,3],usa:R(5,11),t:{obj:['pasto'],amb:['loma','media'],ep:['oi']},
   man:['Hoja ancha, más palatable y de ciclo más largo; rinde más con buena humedad y fertilidad.','Exigí semilla pesada (más de 3,5 g las 1000) para descartar mezcla con raigrás diploide.','Sembrá de fin de febrero a mediados de marzo, 20 kg/ha a 1 cm o menos; nunca mezcles urea con la semilla.','Fertilizá con N a la siembra y en agosto; para silo, cortá antes del 10 de octubre.']},
- {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'U16, FU15 y Calprose Soberana',img:'media/campo/avena-cosecha.jpg',m:['forraje'],u:'kg',
+ {id:'avenas',fam:'verdeos',nom:'Avenas',tipo:'U16, FU15 y Calprose Soberana',img:'',m:['forraje'],u:'kg',
   d:{dens:90,precio:0.53,lab:55,fert:80,quim:25,rinde:6500,efic:70,conv:14},perfil:'avena',s:[2,3],usa:R(4,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Sembrá en febrero–marzo con 80–120 kg/ha; a inicios de marzo, primer pastoreo a los 40–45 días.','No la uses como acompañante de pasturas: compite aun a 10 kg/ha.','Entrá con 25–30 cm y planta bien anclada; sacá los animales a 8–10 cm (ley del puño).','En inviernos húmedos ojo con la hipomagnesemia, y monitoreá roya: puede quitar hasta 32 % del pasto.']},
  {id:'tricepiro',fam:'verdeos',nom:'Tricepiro',tipo:'Verdeo de invierno',img:'media/verdeos.jpg',m:['forraje'],u:'kg',
   d:{dens:100,precio:0.7,lab:55,fert:80,quim:25,rinde:7000,efic:70,conv:14},perfil:'avena',s:[2,3,4],usa:R(5,10),t:{obj:['pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más tardío de los verdeos: encaña tarde, macolla bien y rebrota excelente.','Va bien en campos difíciles: tolera salinidad moderada, frío y sequía.','Su punto débil es el pulgón verde: monitorealo seguido en el lote.','Densidad según fecha: 180 plantas/m² temprano, 200 intermedio y 250 tardío.']},
- {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'media/servicio.jpg',m:['servicio'],u:'kg',
+ {id:'triticale',fam:'serv',nom:'Triticale Barbor',tipo:'Cobertura y doble propósito',img:'',m:['servicio'],u:'kg',
   d:{dens:90,precio:.825,lab:30,fert:0,quim:15,bio:7000,n:0,ahorro:30},s:[3,4,5],usa:[9,10],t:{obj:['suelo','pasto'],amb:['loma','media'],ep:['oi']},
   man:['Cubre rápido el suelo a fin de invierno y compite con las malezas.','Ciclo más largo: consumió 19 % más agua que el centeno; sirve en lotes que salen de un anegamiento.','Secalo con tiempo antes del cultivo de verano para que el perfil recargue agua.']},
- {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'media/servicio.jpg',m:['servicio'],u:'kg',
+ {id:'centeno',fam:'serv',nom:'Centeno',tipo:'Don Enrique',img:'',m:['servicio'],u:'kg',
   d:{dens:70,precio:0.53,lab:30,fert:0,quim:15,bio:6500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Es el más rústico: aguanta frío, sequía y suelos arenosos.','Por su ciclo corto se seca antes, y el perfil tiene más tiempo para recargar agua.','Sembralo desde mediados de marzo: en febrero el calor puede matar plántulas.','Su rastrojo se descompone lento y cubre el suelo más tiempo.']},
  {id:'vicia-villosa',fam:'serv',nom:'Vicia villosa',tipo:'Leguminosa de cobertura',img:'media/vicia.jpg',m:['servicio'],u:'kg',
   d:{dens:30,precio:1.96,lab:30,fert:0,quim:20,bio:5000,n:110,ahorro:15},s:[4,5],usa:[9,10],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Como cultivo de servicio, sembrala a fines de abril: el óptimo fue de 30 a 40 plantas/m².','Secada a fin de octubre dio 4.200–6.200 kg MS/ha con cerca de 2 % de N: más biomasa, más N.','Usa unos 300 mm, 100 más que el centeno: planificá el agua del cultivo siguiente.','Arranca lento y se enmaleza: controlá malezas temprano, con herbicidas que no la dañen.']},
- {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'media/servicio.jpg',conf:1,m:['servicio'],u:'kg',
+ {id:'avena-strigosa',fam:'serv',nom:'Avena strigosa',tipo:'Avena negra de cobertura',img:'',conf:1,m:['servicio'],u:'kg',
   d:{dens:95,precio:.6,lab:30,fert:0,quim:15,bio:5500,n:0,ahorro:30},s:[3,4,5],usa:[8,9,10],t:{obj:['suelo','pasto'],amb:['loma','media','bajo'],ep:['oi']},
   man:['Pura, 200 plantas/m² (unos 95 kg/ha); consociada, 100 plantas/m² con 48 kg/ha.','Excelente para controlar y ahogar malezas, con muy buena alelopatía.','Rinde de 4 a 7 t de materia seca por hectárea; ciclo intermedio y porte erecto.','Muy buena contra la erosión y para capturar nitrógeno; tolera sequía y anegamiento temporario.']},
- {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'media/servicio.jpg',conf:1,m:['servicio'],u:'kg',
+ {id:'rabano',fam:'serv',nom:'Rábano CC779',tipo:'Rábano de cobertura y descompactación',img:'',conf:1,m:['servicio'],u:'kg',
   d:{dens:10,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:30},s:[3,4],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Puro, 70 plantas/m² (unos 10 kg/ha); consociado, 35 plantas/m² con 5 kg/ha.','Su raíz descompacta el suelo: tiene el mejor puntaje del catálogo en descompactación.','Excelente para capturar nitrógeno y para controlar y ahogar malezas.','Muy buena sanidad, pero es más sensible a sequía, anegamiento y frío que los cereales.']},
- {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'media/servicio.jpg',conf:1,m:['servicio'],u:'kg',
+ {id:'mostaza',fam:'serv',nom:'Mostaza Delfina INTA',tipo:'Crucífera de cobertura de ciclo corto',img:'',conf:1,m:['servicio'],u:'kg',
   d:{dens:5,precio:3,lab:30,fert:0,quim:15,bio:4000,n:0,ahorro:25},s:[3,4,5],usa:[7,8,9],t:{obj:['suelo'],amb:['loma','media'],ep:['oi']},
   man:['Pura, 80 plantas/m² (unos 5 kg/ha); consociada, 40 plantas/m² con 3 kg/ha.','Ciclo corto: se seca antes y deja más tiempo para recargar agua en el perfil.','Excelente para ahogar malezas y muy buena contra la erosión.','Rinde de 3 a 5 t de materia seca por hectárea, con muy buena sanidad.']},
- {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'media/vicia.jpg',conf:1,m:['servicio'],u:'kg',
+ {id:'melilotus',fam:'serv',nom:'Melilotus',tipo:'Leguminosa para bajos y sequía',img:'',conf:1,m:['servicio'],u:'kg',
   d:{dens:5,precio:3,lab:30,fert:0,quim:15,bio:9000,n:150,ahorro:15},s:[3,4],usa:[9,10,11],t:{obj:['suelo','pasto'],amb:['media','bajo'],ep:['oi']},
   man:['Puro, 150 plantas/m² (unos 5 kg/ha); consociado, 75 plantas/m² con 2 kg/ha.','Excelente fijador de nitrógeno y mejorador de suelo; rinde de 8 a 10 t de materia seca.','La mejor tolerancia a sequía del catálogo; va en bajos alcalinos con lotus tenuis y agropiro.','Muy buena aptitud para pastoreo y contra la erosión.']},
  {id:'trebol-encarnado',fam:'serv',nom:'Trébol encarnado',tipo:'Leguminosa anual de cobertura',img:'media/trebol.jpg',conf:1,m:['servicio'],u:'kg',
@@ -1118,7 +1119,7 @@ const CAT=[
   ['Manejo',[['Fecha de siembra','Temprana o tardía']]]],
   nota:'* En trámite de inscripción. Escala: ★★★ tolerante · ★★★★ resistente.'},
  {id:'gram',tit:'Gramíneas',txt:1,cols:[['Agropiro alargado','agropiro'],['Festuca alta Balerón','festuca'],['Festuca alta Baguala INTA','festuca'],['Pasto ovillo Facón','pasto-ovillo'],['Pasto ovillo Oberon','pasto-ovillo'],['Cebadilla criolla Fierro Plus','cebadilla'],['Raigrás perenne Infinity','raigras-perenne']],secs:[
-  ['Descripción',[['Ciclo de producción','Otoño, invierno y primavera (centro y noreste de Buenos Aires)','Largo, con picos en primavera y otoño','s/d','Largo','s/d','s/d','s/d'],['Porte','s/d','Semipostrado','s/d','s/d','s/d','s/d','s/d'],['Vigor inicial','s/d','Bueno','s/d','s/d','s/d','s/d','s/d'],['Macollaje','s/d','Alta densidad de macollos','s/d','s/d','s/d','s/d','s/d'],['Hojas','s/d','Verdes, intermedias a anchas','s/d','s/d','s/d','s/d','s/d'],['Producción de forraje','Alta para suelos con limitantes; alta calidad en estado vegetativo','Alta a lo largo del ciclo','s/d','Alta','s/d','s/d','s/d'],['Persistencia','s/d','s/d','s/d','Destacada','s/d','s/d','s/d'],['Adaptación','Bajos alcalino-sódicos y con mal drenaje; soporta sequía estival, inundación invernal y salinidad','s/d','s/d','Veranos secos e inviernos fríos (seleccionado en el sur de Buenos Aires)','s/d','s/d','s/d']]],
+  ['Descripción',[['Ciclo de producción','Otoño, invierno y primavera (centro y noreste de Buenos Aires)','Largo, con picos en primavera y otoño','s/d','Largo','s/d','s/d','s/d'],['Porte','s/d','Semipostrado','s/d','s/d','s/d','s/d','s/d'],['Vigor inicial','s/d','Bueno','s/d','s/d','s/d','s/d','s/d'],['Macollaje','s/d','Alta densidad de macollos','s/d','s/d','s/d','s/d','s/d'],['Hojas','s/d','Verdes, intermedias a anchas','s/d','s/d','s/d','s/d','s/d'],['Producción de forraje','Alta para suelos con limitantes; alta calidad en estado vegetativo','Alta a lo largo del ciclo','s/d','Alta','s/d','s/d','s/d'],['Persistencia','s/d','s/d','s/d','Destacada','s/d','s/d','s/d'],['Adaptación','Bajos alcalino-sódicos y con mal drenaje; soporta sequía estival, inundación invernal y salinidad','s/d','s/d','Veranos secos e inviernos fríos','s/d','s/d','s/d']]],
   ['Comportamiento sanitario',[['Roya de la hoja y del tallo','s/d','Tolerante','s/d','s/d','s/d','s/d','s/d'],['Sanidad en hoja','s/d','s/d','s/d','Destacada','s/d','s/d','s/d'],['Plagas a vigilar','s/d','Pulgón en la implantación','s/d','s/d','s/d','s/d','s/d']]],
   ['Manejo',[['Época de siembra','Fines de febrero a mediados de marzo','s/d','s/d','s/d','s/d','s/d','s/d'],['Densidad pura (kg/ha)','15–35 (40 en sitios de baja calidad)','s/d','s/d','s/d','s/d','s/d','s/d'],['Densidad en mezcla (kg/ha)','s/d','10 (con alfalfa)','10 (con alfalfa)','s/d','s/d','5 (con alfalfa)','s/d'],['Plantas/m² objetivo','300','s/d','s/d','s/d','s/d','s/d','s/d'],['Peso de mil semillas (g)','6','s/d','s/d','s/d','s/d','s/d','s/d'],['Fertilización','s/d','Fósforo si el suelo lo necesita; urea 100–120 kg/ha al macollaje','s/d','s/d','s/d','s/d','s/d'],['Pastoreo','Primero temprano, a inicio de macollaje, con carga alta y poco tiempo; intenso del 15/10 al 15/11, a 6–10 cm','s/d','s/d','s/d','s/d','s/d','s/d'],['Mezclas recomendadas','s/d','Trébol rojo, trébol blanco o alfalfa','s/d','Cebadilla, raigrás perenne, festuca alta, alfalfas y tréboles','s/d','s/d','s/d']]]],
   nota:'Datos de las fichas técnicas de cada cultivar. s/d: sin dato. Si necesitás una ficha técnica, pedila a nuestro equipo técnico.'},
@@ -1201,7 +1202,7 @@ function pintarFams(){
  $('fams').innerHTML=FAM.map(f=>{const k=P.filter(p=>famOf(p.fam).id===f.id).length;return `<button type="button" data-f="${f.id}" aria-pressed="${f.id===S.fam}">${pic(f.img,'',480,320,'(max-width: 760px) 60vw, 240px')}<b>${f.nom}</b><small>${k} ${k===1?'producto':'productos'}</small></button>`}).join('');
  const f=famOf(S.fam);
  $('famcab').innerHTML=`${pic(f.img,f.nom,960,640)}<div><h3>${f.nom}</h3><p>${f.txt}</p></div>`;
- const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${pic(p.img,'',400,300,'160px')}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
+ const tarj=lista=>lista.map(p=>{const m=modoDe(p),r=calc(p,m);return `<button type="button" class="prod" data-p="${p.id}" aria-pressed="${p.id===S.sel}">${p.img?pic(p.img,'',400,300,'160px'):'<span class="prod-sin-foto" aria-hidden="true"></span>'}<div><b>${p.nom}</b><span>${p.tipo}</span><br><em>${r.claveTxt}</em></div></button>`}).join('');
  $('prods').innerHTML=grupos(f).map(g=>(g.nom?`<h4 class="subt">${g.nom}</h4>`:'')+tarj(P.filter(p=>p.fam===g.id))).join('');
 }
 $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f;guardar();pintarFams()});
