@@ -533,7 +533,7 @@ body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
 .mz-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--linea);box-shadow:var(--sombra)}
 .mz-card h3{font:700 21px/1.2 var(--f-tit);color:var(--titulo);margin:0}.mz-amb{font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .mz-uso{margin:0;color:var(--soft)}.mz-card h4{margin:6px 0 0;font-size:15px}
-.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}.mz-comp b{text-align:right;max-width:60%}
+.mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}.mz-comp b{text-align:right;max-width:60%}.mz-comp b.mz-cons{white-space:nowrap}
 .mz-recs{margin:0;padding-left:18px;font-size:15px}.mz-card details{font-size:14px;color:var(--soft)}.mz-card summary{cursor:pointer;color:var(--link)}
 .mz-card .boton{margin-top:auto;align-self:flex-start}
 .pr-calc{margin-top:34px;padding:clamp(18px,3vw,30px);border-radius:22px;background:var(--panel);scroll-margin-top:90px}
@@ -1571,7 +1571,7 @@ function pintarMezclas(){
  $('mz-lista').innerHTML=ls.map(m=>`<article class="mz-card">
   <span class="mz-amb">${m.amb.join(' · ')}</span>
   <h3>${esc(m.nom)}</h3><p class="mz-uso">${esc(m.uso)}</p>
-  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a><b>${c.rango?c.rango+' kg/ha'+(c.sem?' '+c.sem:''):c.dosis!=null?nf(c.dosis,c.dosis%1?1:0)+' kg/ha':'consultá al técnico'}</b></li>`).join('')}</ul>
+  <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a>${c.rango||c.dosis!=null?'<b>'+(c.rango?c.rango+' kg/ha'+(c.sem?' '+c.sem:''):nf(c.dosis,c.dosis%1?1:0)+' kg/ha')+'</b>':'<b class="mz-cons">consultá al técnico</b>'}</li>`).join('')}</ul>
   <h4>Recomendaciones técnicas</h4><ul class="mz-recs">${m.recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
   <details><summary>De dónde sale</summary><p>${esc(m.base)}.</p><ul>${m.comp.map(c=>`<li>${esc(nomProd(c.p))}: ${esc(c.fuente)}</li>`).join('')}</ul></details>
   <button type="button" class="boton" data-mz="${m.id}">Presupuestar esta mezcla</button>
@@ -1654,5 +1654,11 @@ pintarFams();pintarPlan();
 }
 </script>
 <div style="position:fixed;left:12px;bottom:12px;z-index:50;background:#FDBA2D;color:#1b1400;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)">Versión de prueba · no es la web publicada</div>
+<script>
+/* Cifra y unidad (y «US$» y cifra) nunca quedan separadas al final de línea: espacio inseparable en todo texto que se muestre, también en lo que se genera después */
+(()=>{const RU=/(\d) (?=(?:kg|cm|mm|ha|g|t|%|°|días|plantas|semillas|m²|m)(?![A-Za-zÁÉÍÓÚáéíóúñÑ]))/g,RM=/(US\$|\$) (?=\d)/g,SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE)$/;
+const fix=r=>{if(!r)return;if(r.nodeType===3){const p=r.parentNode;if(p&&!SK.test(p.nodeName)){const t=r.data.replace(RU,'$1\u00a0').replace(RM,'$1\u00a0');if(t!==r.data)r.data=t}return}if(r.nodeType!==1||SK.test(r.nodeName))return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fix(n)};
+fix(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true})})();
+</script>
 </body>
 </html>
