@@ -28,7 +28,7 @@ const F={
  lauric14:['INTA AER Bahía Blanca y EEA Bordenave. Lauric, A.; Torres Carbonell, C. y De Leo, G., «Implantación de pasturas de pasto llorón y agropiro alargado en zona semiárida», Desafío 21 n.º 38, 2014, pp. 14–16.',RI+'3500'],
  arroquy19:['INTA AER Coronel Suárez, EEA Bordenave. Arroquy, G., marzo de 2019.'],
  forjan17:['Chacra Experimental Integrada Barrow (MDA–INTA). Forján, H. J.; Istilart, C. y Manso, L., «La siembra asociada de pasturas con trigo», Agro Barrow n.º 60, julio de 2017.',RI+'3123'],
- wehrhahne13:['Chacra Experimental Integrada Barrow (MDA–INTA). Wehrhahne, Agro Barrow n.º 52, mayo de 2013.'],
+ wehrhahne13:['Chacra Experimental Integrada Barrow (MDA–INTA). Wehrhahne, Agro Barrow n.º 52, mayo de 2013, p. 14.'],
  tranier14:['INTA EEA Bordenave. Tranier Pérez, E. A. y Mayo, A., «Sorgos para pastoreo: criterios a tener en cuenta para la realización de este recurso forrajero», Desafío 21 n.º 38, 2014.',RI+'3515'],
  vasicek19:['INTA EEA Hilario Ascasubi. Vasicek, J. P., «Manual de recomendaciones para la implantación y manejo de pasturas perennes cultivadas en el extremo austral bonaerense», 2019.','https://www.argentina.gob.ar/sites/default/files/guia_manejo_pasturas_perennes.pdf'],
  quintana20:['INTA EEA Hilario Ascasubi y UNS. Quintana, M.; Reinoso, O. J. y Renzi, J. P., «Efecto del momento de aprovechamiento forrajero sobre el banco de semillas de Vicia villosa Roth», póster, 2020.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/10581/INTA_CRBsAsSur_EEAHilarioAscasubi_Quintana_M_efecto_momento_aprovechamiento_forrajero_banco_semillas.pdf?sequence=1&isAllowed=y'],
@@ -219,12 +219,12 @@ const CS_BAJO={resumen:'En los bajos de Coronel Suárez, el INTA usa agropiro al
   cuanto:[{g:'Suelos bajos',filas:[{q:'Agropiro alargado',d:kg('25'),f:['arroquy19']},{q:'Lotus tenuis',d:kg('2'),f:['arroquy19']}],nota:COSTO_CS},VERD_SO],
   cuando:null,implantar:[SORGO_SO],pastorear:{l:[AGRO_P_SO,...ROT_SO],sin:'Remanente y descanso del agropiro, y Lotus tenuis'}};
 const BW_LOMA={resumen:'En la zona de la Chacra Barrow, las mezclas se siembran a fines del verano y principios del otoño. El INTA de Barrow da los kilos para sembrar la pastura junto con el trigo.',
-  que:['Alfalfa','Trébol rojo','Festuca alta','Pasto ovillo'],fq:['forjan17'],
+  que:['Alfalfa','Trébol rojo','Festuca alta','Pasto ovillo'],fq:['forjan17'],notas:[{t:'La fuente no indica el ambiente. Lo mostramos en loma.',fan:1}],
   cuanto:[{g:'Pastura sembrada con el trigo',filas:[{q:'Alfalfa pura',d:kg('8'),n:'inoculada',f:['forjan17']},{q:'Trébol rojo puro',d:kg('6'),n:'inoculado',f:['forjan17']},{q:'Mezcla: alfalfa',d:kg('8'),f:['forjan17']},{q:'Mezcla: festuca alta o pasto ovillo',d:kg('5–6'),f:['forjan17']}]},VERD_SO],
   sin:['Mezclas en siembra normal (fines del verano)'],
   cuando:[{t:'Las mezclas se siembran normalmente a fines del verano y principios del otoño.',f:['forjan17']},{t:'Sembrada con el trigo: desde mediados de junio con trigos de ciclo largo hasta fines de agosto con trigos de ciclo corto. El INTA de Barrow aconseja no bajar las densidades habituales.',f:['forjan17']}],
   implantar:[SORGO_SO],pastorear:{l:[...ROT_SO],sin:'Alfalfa, trébol rojo, festuca alta y pasto ovillo'}};
-const BW_OTRO={resumen:'Para este ambiente todavía no tenemos datos del INTA de tu zona.',que:[],notas:[{t:'Sin dato todavía en tu zona para este ambiente. Las pasturas del INTA de Barrow van en la loma.'}],
+const BW_OTRO={resumen:'Para este ambiente todavía no tenemos datos del INTA de tu zona.',que:[],notas:[{t:'Sin dato todavía en tu zona para este ambiente. Los datos del INTA de Barrow no indican el ambiente; los mostramos en loma.',fan:1}],
   cuanto:[VERD_SO],cuando:null,implantar:[SORGO_SO],pastorear:{l:[...ROT_SO]}};
 const SO={bb:{loma:BB,media:BB,dulce:BB,alc:BB},sur:{loma:SUR,media:SUR,dulce:SUR,alc:SUR},cs:{loma:CS_ALTO,media:CS_ALTO,dulce:CS_BAJO,alc:CS_BAJO},barrow:{loma:BW_LOMA,media:BW_OTRO,dulce:BW_OTRO,alc:BW_OTRO}};
 const REC={S,ON,SE,SO};
