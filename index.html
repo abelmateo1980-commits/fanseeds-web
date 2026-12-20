@@ -458,6 +458,52 @@ html{scroll-padding-top:86px}
 @media(max-width:820px){.obj2{grid-template-columns:minmax(0,1fr)}.obj2 img{min-height:0;aspect-ratio:16/9}}
 /* guía de siembra */
 .guia{background:#F3F6F2}
+/* recomendación por zona (20/12) */
+.zona-rec{background:var(--bg)}
+.rz-form{margin-top:24px;max-width:760px}
+.rz-campo{border:0;padding:0;margin:0 0 20px}
+.rz-l{display:block;font-weight:700;margin-bottom:8px}
+.rz-paso{display:inline-block;background:var(--verde);color:#fff;border-radius:99px;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:14px;margin-right:8px}
+#rz-partido{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8a949b;border-radius:10px;background:var(--bg);color:inherit}
+.rz-amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.rz-amb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rz-amb button{font:inherit;text-align:left;min-height:64px;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:var(--bg);color:inherit;cursor:pointer}
+.rz-amb button b{display:block}
+.rz-amb button small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.rz-amb button[aria-pressed=true]{border:2px solid var(--verde);background:#eef7f2}
+.rz-tarj{max-width:820px;background:var(--bg);border:1px solid var(--linea);border-radius:18px;padding:22px 22px 16px;margin-top:22px;box-shadow:var(--sombra)}
+.rz-tarj h3{font-size:clamp(21px,3vw,26px);line-height:1.15;color:var(--titulo);margin:0}
+.rz-resumen{font-size:18px;margin:6px 0 14px;max-width:56ch}
+.rz-fila{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--linea)}
+.rz-fila>dt{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.rz-fila>dd{margin:0;max-width:60ch}
+@media(max-width:640px){.rz-fila{grid-template-columns:minmax(0,1fr)}}
+.rz-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rz-chip{display:inline-block;padding:6px 12px;border-radius:99px;background:#eef7f2;color:var(--verde);font-weight:600;text-decoration:none;border:1px solid #bfe0cf}
+.rz-grupo{font-weight:700;margin:6px 0 2px}
+.rz-grupo:first-child{margin-top:0}
+.rz-dosis{list-style:none;margin:0 0 6px;padding:0}
+.rz-dosis li{padding:3px 0}
+.rz-dosis b{white-space:nowrap}
+.rz-n{color:var(--soft);font-size:15px}
+.rz-tarj sup a{color:var(--verde);text-decoration:none;font-weight:700;padding:0 2px}
+.rz-otra{display:inline-block;padding:1px 8px;border-radius:6px;background:#fff1cc;border:1px solid #e3b23c;color:#5a3d00;font-size:13px;font-weight:700}
+.rz-nota{margin:6px 0 0;font-size:16px}
+.rz-fan{color:var(--soft)}
+.rz-sin{color:var(--soft)}
+.rz-tec{display:inline-flex;gap:6px;align-items:baseline;border:1.5px dashed #7b858c;border-radius:8px;padding:2px 10px;font-weight:600}
+.rz-motivo{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.rz-fuentes{border-top:1px solid var(--linea);margin-top:4px;padding-top:12px;font-size:14px;line-height:1.45;color:var(--soft)}
+.rz-fuentes p{margin:0 0 6px}
+.rz-fuentes b{color:var(--ink)}
+.rz-fuentes ol{margin:0;padding-left:1.4em}
+.rz-fuentes li{margin:4px 0;max-width:72ch}
+.rz-fuentes li:target{background:#fff7e0;outline:6px solid #fff7e0}
+.rz-fuentes a{color:var(--link)}
+.rz-cierre{margin:14px 0 4px;max-width:60ch}
+.rz-acc{margin:10px 0 4px}
+.rz-aviso{margin:10px 0 8px;max-width:60ch}
+.rz-vacio p{margin:8px 0 0;max-width:60ch}
 .gu-pasos{list-style:none;margin:28px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
 .gu-pasos button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #cfd9d3;background:#fff;font:600 15px var(--f-txt);color:#4a5250;cursor:pointer}
 .gu-pasos button span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6ece8;color:#0b3d26;font-weight:700}
@@ -884,7 +930,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
   <a class="herr-volver" href="#inicio">← Volver al inicio</a>
   <h1>Semillas y herramientas</h1>
   <p class="lead">El catálogo completo y las herramientas para decidir qué sembrar, cuánto y cuándo.</p>
-  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#presupuesto">Mezclas y presupuesto</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Claves técnicas</a><a href="#biblioteca">Biblioteca</a></nav>
+  <nav class="herr-nav" aria-label="Herramientas"><a href="#linea">Catálogo</a><a href="#guia">Guía de siembra</a><a href="#por-zona">Por zona</a><a href="#presupuesto">Mezclas y presupuesto</a><a href="#calendario">Calendario</a><a href="#fichas">Fichas técnicas</a><a href="#claves">Claves técnicas</a><a href="#biblioteca">Biblioteca</a></nav>
 </div></section>
 
 <section class="band" id="linea" data-vista="herr"><div class="wrap">
@@ -923,6 +969,12 @@ input,select,textarea,button{font-family:var(--f-txt)}
   <ol class="gu-pasos" id="gu-pasos" aria-label="Pasos de la guía"></ol>
   <form class="gu-form" id="gu-form" novalidate></form>
   <div class="gu-res" id="gu-res" hidden></div>
+</div></section>
+
+<section class="band zona-rec" id="por-zona" data-vista="herr"><div class="wrap">
+  <h2 class="sec" data-e="Por zona">Qué sembrar en tu zona</h2>
+  <p class="lead">Escribí tu partido y elegí cómo es tu lote. Te mostramos qué sembrar, cuánto y cuándo, y de dónde sale cada dato.</p>
+  <div id="rz"></div>
 </div></section>
 
 <section class="band presu" id="presupuesto" data-vista="herr"><div class="wrap">
@@ -1104,6 +1156,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
 <script src="guia-reglas.js?v=6"></script>
 <script src="precios-productor.js?v=7"></script>
 <script src="mezclas.js?v=13"></script>
+<script src="zona-rec.js?v=6" defer></script>
 <script>
 {
 try{document.getElementById("anio").textContent=Math.max(2027,new Date().getFullYear())}catch(e){}
