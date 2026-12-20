@@ -100,10 +100,17 @@ p{margin:0}
 .bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
 .bib article{border:1px solid var(--linea);border-radius:14px;padding:18px 20px;background:var(--bg)}
 .bib h3{font-size:20px;color:var(--titulo)}
-.bib ul{margin:10px 0 0;padding:0;list-style:none}
+.bib ul,.bib ol{margin:10px 0 0;padding:0;list-style:none}
 .bib li{padding:7px 0 7px 22px;border-top:1px solid var(--linea);position:relative;color:var(--soft);font-size:15px}
 .bib li:first-child{border-top:0}
 .bib li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:9px;border-radius:2px;background:var(--oro)}
+.bib ol li{padding:10px 0 10px 30px}
+.bib ol li::before{content:none}
+.bib-n{position:absolute;left:0;top:11px;min-width:22px;font-size:13px;font-weight:700;color:var(--titulo)}
+.bib ol a,.bib summary{color:var(--titulo);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.bib summary{cursor:pointer;text-decoration-style:dotted}
+.bib details p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.bib ol small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--soft)}/* nombre real del documento (20/12) */
 .objetivo .eyebrow{font:700 14px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
 .obj-frase{font:600 clamp(24px,2.8vw,36px)/1.25 var(--f-tit);color:var(--titulo);max-width:40ch;margin-top:14px;text-wrap:balance}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
@@ -1034,14 +1041,44 @@ input,select,textarea,button{font-family:var(--f-txt)}
   <h2 class="sec" data-e="Biblioteca">Biblioteca técnica</h2>
   <p class="lead">Los trabajos que respaldan cada recomendación, ordenados por tema. Si necesitás un material, pedíselo a nuestro equipo técnico.</p>
   <div class="bib">
-    <article><h3>Implantación de pasturas</h3><ul><li>Implantación de pasturas: guía general</li><li>Densidades de pasturas consociadas</li><li>Antecesores y siembra de pasturas</li><li>Control de malezas en implantación de pasturas consociadas</li></ul></article>
-    <article><h3>Manejo y pastoreo</h3><ul><li>Manejo de pasturas</li><li>Sistema de pastoreo rotativo</li><li>Manejo de festuca para forraje y semilla</li><li>Producción y utilización de pasturas templadas</li></ul></article>
-    <article><h3>Alfalfa</h3><ul><li>Guía de manejo de alfalfa</li><li>Estados de desarrollo de la alfalfa</li><li>Heno de alfalfa de calidad</li><li>Malezas en alfalfa</li></ul></article>
-    <article><h3>Sorgo</h3><ul><li>Cultivo de sorgo</li><li>Sembrando sorgo de primera</li><li>Fertilización en sorgo</li><li>Intoxicación del ganado con ácido cianhídrico</li></ul></article>
-    <article><h3>Tréboles, lotus y otras leguminosas</h3><ul><li>Promoción de Lotus tenuis</li><li>Trébol blanco</li><li>Producción de trébol rojo</li><li>Melilotus</li></ul></article>
-    <article><h3>Verdeos y cultivos de servicio</h3><ul><li>Raigrás anual</li><li>Evaluación de cultivares de avena y raigrás</li><li>Cultivos de cobertura</li><li>Efecto del residuo de vicia</li></ul></article>
-    <article><h3>Malezas y protección</h3><ul><li>Modos de acción de los herbicidas</li><li>Control químico en pasturas</li><li>Control de malezas en Lotus tenuis</li><li>Tarjeta para el monitoreo de plagas</li></ul></article>
-    <article><h3>Forrajes conservados</h3><ul><li>Forrajes conservados: manual técnico</li><li>Rollos: no todos son iguales</li><li>Silaje de maíz más energético</li><li>Tecnologías de henificación</li></ul></article>
+    <article><h3>Implantación de pasturas</h3><ol>
+<li><span class="bib-n">1</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/26055" target="_blank" rel="noopener">Implantación de pasturas: de la siembra al primer pastoreo</a><small>Documento: «Implantación de pastura para sistemas ganaderos sustentables: estrategias desde la siembra al primer pastoreo» · INTA EEA Cuenca del Salado, 2026</small></li>
+<li><span class="bib-n">2</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/4674" target="_blank" rel="noopener">Siembra de pasturas: cuánto, cuándo y cómo</a><small>Documento: «Siembra de pasturas: ¿cuánto, cuándo y cómo?» · INTA EEA Pergamino, 2019</small></li>
+<li><span class="bib-n">3</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/9255" target="_blank" rel="noopener">Claves para implantar pasturas y verdeos</a><small>Documento: «Claves para una correcta implantación de pasturas y verdeos en Entre Ríos» · INTA EEA Concepción del Uruguay, 2021</small></li>
+<li><span class="bib-n">4</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/15369" target="_blank" rel="noopener">Manejo de malezas en pasturas de leguminosas</a><small>Documento: «Manejo de malezas en pasturas perennes en base a leguminosas» · INTA EEA Anguil, 2018</small></li>
+    </ol></article>
+    <article><h3>Manejo y pastoreo</h3><ol>
+<li><span class="bib-n">5</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/11337" target="_blank" rel="noopener">Manejo de pasturas según el pasto disponible y su crecimiento</a><small>Documento: «Guía para el manejo de pasturas en función del stock de pasto y la tasa de crecimiento» · Ediciones INTA, EEA Balcarce, 2022</small></li>
+<li><span class="bib-n">6</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/15142" target="_blank" rel="noopener">Alambrado eléctrico y pastoreo rotativo</a><small>Documento: «Manual instructivo para la correcta instalación y uso de los alambrados eléctricos» (apartado «Pastoreo rotativo») · INTA EEA Anguil, 2019</small></li>
+<li><span class="bib-n">7</span><details><summary>Festuca: pastoreo de otoño y producción de semilla</summary><p>En los lotes de festuca para semilla conviene sacar el rastrojo después de la cosecha y controlar el exceso de pasto de otoño, porque así se favorecen los macollos tempranos, que son los que más rinden al año siguiente. El pastoreo sirve para esa limpieza y aprovecha el forraje, siempre que el lote se cierre a tiempo.</p></details><small>Fuente: Bertín, O. D. y Dell'Agostino, E., INTA Pergamino, 2003</small></li>
+    </ol></article>
+    <article><h3>Alfalfa</h3><ol>
+<li><span class="bib-n">8</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/19553" target="_blank" rel="noopener">Manejo del pastoreo de alfalfa en primavera y verano</a><small>Documento: «Manejo del pastoreo de alfalfa durante fin de la primavera y verano» · INTA EEA General Villegas y EEA Balcarce, 2024</small></li>
+<li><span class="bib-n">9</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/18702" target="_blank" rel="noopener">Estadios de madurez de la alfalfa</a><small>Documento: «Morfología de la alfalfa» (sección «Estadios de madurez de la alfalfa») · Ediciones INTA, 2022</small></li>
+<li><span class="bib-n">10</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/16004" target="_blank" rel="noopener">Malezas en pasturas de alfalfa</a><small>Documento: «Malezas en pasturas perennes en base a alfalfa» · Ediciones INTA, EEA Anguil, 2003</small></li>
+    </ol></article>
+    <article><h3>Sorgo</h3><ol>
+<li><span class="bib-n">11</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/15503" target="_blank" rel="noopener">Manual de sorgo</a><small>Documento: «Manual de sorgo» · Ediciones INTA, EEA Barrow, 2011</small></li>
+<li><span class="bib-n">12</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/1431" target="_blank" rel="noopener">Fertilización en sorgo</a><small>Documento: «Fertilización en sorgo en el norte y centro-oeste de Buenos Aires: rendimiento y eficiencia comparada al maíz» · INTA EEA Pergamino, 2013</small></li>
+<li><span class="bib-n">13</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/10129" target="_blank" rel="noopener">Sorgos diferidos: riesgo de intoxicación del ganado</a><small>Documento: «Pastoreos de sorgos diferidos: efectos adversos a tener en cuenta» · INTA EEA Balcarce, 2020</small></li>
+    </ol></article>
+    <article><h3>Tréboles y otras leguminosas</h3><ol>
+<li><span class="bib-n">14</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/605" target="_blank" rel="noopener">Trébol rojo y trébol blanco en pasturas del norte de Buenos Aires</a><small>Documento: «Abundancia de trébol rojo y trébol blanco en pasturas del centro y norte de la provincia de Buenos Aires» · INTA, 2013</small></li>
+<li><span class="bib-n">15</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/1769" target="_blank" rel="noopener">Trébol de olor blanco (melilotus)</a><small>Documento: «El trébol de olor blanco y su uso en la provincia de Córdoba» · Ediciones INTA, EEA Manfredi, 2016</small></li>
+    </ol></article>
+    <article><h3>Cultivos de servicio</h3><ol>
+<li><span class="bib-n">16</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/21940" target="_blank" rel="noopener">Cultivos de cobertura en sistemas ganaderos</a><small>Documento: «Cultivos de cobertura en sistemas ganaderos: producción de biomasa y efectos sobre el suelo» · INTA EEA Anguil, 2025</small></li>
+<li><span class="bib-n">17</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/6999" target="_blank" rel="noopener">Vicia villosa como cultivo de cobertura</a><small>Documento: «La vicia villosa como cultivo de cobertura: efectos de corto plazo sobre el suelo y la productividad del maíz bajo riego en el valle bonaerense del Río Colorado» · Tesis, Universidad Nacional del Sur (repositorio INTA), 2011</small></li>
+    </ol></article>
+    <article><h3>Malezas y herbicidas</h3><ol>
+<li><span class="bib-n">18</span><details><summary>Modos de acción de los herbicidas</summary><p>El modo de acción es todo lo que pasa desde que el herbicida toca la planta hasta que la daña: cómo queda retenido, cómo entra por hojas o raíces, cómo se mueve y dónde actúa. Por eso se habla de herbicidas sistémicos y de contacto. Conocerlo ayuda a elegir bien y a rotar mecanismos para prevenir resistencias.</p></details><small>Fuente: Papa, J. C., INTA EEA Oliveros, 2007</small></li>
+<li><span class="bib-n">19</span><details><summary>Control químico de malezas en pasturas</summary><p>En la implantación, las malezas le quitan luz, agua y nutrientes a la pastura y bajan las plantas logradas. El daño depende de la especie de maleza y de cómo crece. El control químico se hace antes o después de la emergencia, con productos selectivos para la mezcla y siempre con asesoramiento profesional.</p></details><small>Fuente: Scheneiter, O., INTA EEA Pergamino, 2007</small></li>
+    </ol></article>
+    <article><h3>Forrajes conservados</h3><ol>
+<li><span class="bib-n">20</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/17827" target="_blank" rel="noopener">Forrajes conservados: visión general</a><small>Documento: «Visión sobre los forrajes conservados», capítulo del «Manual técnico de forrajes conservados» · INTA EEA Manfredi, 2018</small></li>
+<li><span class="bib-n">21</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/17938" target="_blank" rel="noopener">Henificación</a><small>Documento: «Henificación», capítulo 4 del «Manual técnico de forrajes conservados» · INTA EEA Manfredi, 2018</small></li>
+<li><span class="bib-n">22</span><a href="https://repositorio.inta.gob.ar/handle/20.500.12123/18407" target="_blank" rel="noopener">Silaje</a><small>Documento: «Silaje», capítulo del «Manual técnico de forrajes conservados» · INTA EEA Manfredi, 2018</small></li>
+    </ol></article>
   </div>
   <div class="sec-cta"><p>¿No encontrás lo que buscás? Pedíselo al equipo técnico.</p><div class="acciones"><a class="boton" href="https://wa.me/5492352525552?text=Hola%20FAN%20Seeds%2C%20quiero%20pedir%20un%20material%20t%C3%A9cnico" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton boton-sec" href="#contacto">Pedí presupuesto</a></div></div>
 </div></section>
