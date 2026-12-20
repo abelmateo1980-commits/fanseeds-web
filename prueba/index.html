@@ -16,15 +16,15 @@
 <meta property="og:image" content="https://www.fanseeds.com/prueba/media/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vista aérea de franjas de sorgo bajo cielo nublado">
+<meta property="og:image:alt" content="Panojas de sorgo en primer plano, sobre un lote de sorgo panojado">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#007046">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/portada/hero-movil.jpg" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="media/portada/hero-800.webp 800w, media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/portada/hero-movil.avif" type="image/avif" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="media/portada/hero-800.avif 800w, media/portada/hero-1100.avif 1100w, media/portada/hero-1920.avif 1920w" imagesizes="100vw" type="image/avif" media="(min-width: 761px)" fetchpriority="high">
 <style>
 @font-face{font-family:"Sora";src:url(fuentes/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(fuentes/atkinson-next-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -781,6 +781,11 @@ input,select,textarea,button{font-family:var(--f-txt)}
 .plan-cab h2 small{letter-spacing:.01em;font-family:var(--f-txt);font-weight:700}
 /* Mínimo de 13,5 px también en lo que la propuesta no cubría */
 .ft .ft-sec th,.tt tr.sec th,.gu-pasos button,.campo label small,.gu-card h4,.gu-pie,.objetivo .eyebrow,.razones-cab .eyebrow,.contr .eyebrow,h2.sec::before{font-size:13.5px!important}
+/* banda de la oficina con imagen de fondo (20/12) */
+.ofi-franja{background:linear-gradient(90deg,rgba(9,30,20,.6),rgba(9,30,20,.68) 55%,rgba(9,30,20,.84)),url(media/oficina-1600.jpg) center/cover no-repeat,var(--verde);background:linear-gradient(90deg,rgba(9,30,20,.6),rgba(9,30,20,.68) 55%,rgba(9,30,20,.84)),image-set(url(media/oficina-1600.avif) type("image/avif"),url(media/oficina-1600.webp) type("image/webp"),url(media/oficina-1600.jpg) type("image/jpeg")) center/cover no-repeat,var(--verde)}
+.ofi-franja::after{display:none}
+.hero-u .kicker,.hero-u h1~p{text-shadow:0 1px 3px rgba(4,20,12,.55)}
+@media (max-width:760px){.ofi-franja{background:linear-gradient(rgba(9,30,20,.74),rgba(9,30,20,.8)),url(media/oficina-1600.jpg) 20% center/cover no-repeat,var(--verde);background:linear-gradient(rgba(9,30,20,.74),rgba(9,30,20,.8)),image-set(url(media/oficina-800.avif) type("image/avif"),url(media/oficina-800.webp) type("image/webp"),url(media/oficina-1600.jpg) type("image/jpeg")) 20% center/cover no-repeat,var(--verde)}}
 </style>
 </head>
 <body>
@@ -800,9 +805,12 @@ input,select,textarea,button{font-family:var(--f-txt)}
 <section class="hero hero-u" id="inicio" data-vista="inicio">
   <div class="fondo">
     <picture>
+      <source media="(max-width: 760px)" type="image/avif" srcset="media/portada/hero-movil.avif">
+      <source media="(max-width: 760px)" type="image/webp" srcset="media/portada/hero-movil.webp">
       <source media="(max-width: 760px)" srcset="media/portada/hero-movil.jpg">
+      <source type="image/avif" srcset="media/portada/hero-800.avif 800w, media/portada/hero-1100.avif 1100w, media/portada/hero-1920.avif 1920w" sizes="100vw">
       <source type="image/webp" srcset="media/portada/hero-800.webp 800w, media/portada/hero-1100.webp 1100w, media/portada/hero-1920.webp 1920w" sizes="100vw">
-      <img src="media/portada/hero-1920.jpg" alt="Vista aérea de franjas de sorgo bajo cielo nublado" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <img src="media/portada/hero-1920.jpg" alt="Vista aérea de franjas de sorgo panojado hacia un monte" width="1920" height="1080" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="wrap band">
@@ -824,10 +832,10 @@ input,select,textarea,button{font-family:var(--f-txt)}
     <a class="sem-todo" href="#linea">Ver todo el catálogo →</a>
   </div>
   <div class="sem-grilla">
-    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/webp" srcset="media/portada/sorgos-480.webp 480w, media/portada/sorgos.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/sorgos.jpg" alt="Panojas de sorgo maduras en primer plano" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/webp" srcset="media/portada/maiz-480.webp 480w, media/portada/maiz.webp 720w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/maiz.jpg" alt="Espigas de maíz maduras en la planta" width="720" height="540" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silaje de planta entera.</small><i>Ver maíz →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/webp" srcset="media/portada/servicio-480.webp 480w, media/portada/servicio.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/servicio.jpg" alt="Alambrado entre un lote de vicia y una franja de avena" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
-    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/webp" srcset="media/portada/festuca-480.webp 480w, media/portada/festuca.webp 720w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/festuca.jpg" alt="Festuca en líneas y, detrás, parcelas marcadas con estacas" width="720" height="540" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="sorgos"><picture><source type="image/avif" srcset="media/portada/sorgos-480.avif 480w, media/portada/sorgos.avif 800w" sizes="(max-width: 760px) 40vw, 25vw"><source type="image/webp" srcset="media/portada/sorgos-480.webp 480w, media/portada/sorgos.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/sorgos.jpg" alt="Panojas de sorgo maduras en primer plano" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Sorgos</b><small>Graníferos, doble propósito, sileros y forrajeros.</small><i>Ver sorgos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="maiz"><picture><source type="image/avif" srcset="media/portada/maiz-480.avif 480w, media/portada/maiz.avif 800w" sizes="(max-width: 760px) 40vw, 25vw"><source type="image/webp" srcset="media/portada/maiz-480.webp 480w, media/portada/maiz.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/maiz.jpg" alt="Espiga de maíz con barba castaña, en la planta" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Maíz</b><small>Híbrido para grano y para silaje de planta entera.</small><i>Ver maíz →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="serv"><picture><source type="image/avif" srcset="media/portada/servicio-480.avif 480w, media/portada/servicio.avif 800w" sizes="(max-width: 760px) 40vw, 25vw"><source type="image/webp" srcset="media/portada/servicio-480.webp 480w, media/portada/servicio.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/servicio.jpg" alt="Vicia en flor entre plantas de avena" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Cultivos de servicio</b><small>Vicia, centeno, triticale y mezclas para cubrir y mejorar el suelo entre cosechas.</small><i>Ver cultivos →</i></span></a>
+    <a class="sem-card" href="#linea" data-fam="templ"><picture><source type="image/avif" srcset="media/portada/festuca-480.avif 480w, media/portada/festuca.avif 800w" sizes="(max-width: 760px) 40vw, 25vw"><source type="image/webp" srcset="media/portada/festuca-480.webp 480w, media/portada/festuca.webp 800w" sizes="(max-width: 760px) 40vw, 25vw"><img src="media/portada/festuca.jpg" alt="Pastura de gramíneas y trébol, con un alambrado al fondo" width="800" height="600" loading="lazy" decoding="async"></picture><span class="sem-txt"><b>Forrajeras templadas</b><small>Alfalfas, gramíneas, tréboles y verdeos de invierno.</small><i>Ver forrajeras →</i></span></a>
   </div>
 </div></section>
 
@@ -838,7 +846,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
 
 <section class="band objetivo" id="objetivo" data-vista="inicio"><div class="wrap">
   <div class="obj2">
-    <picture><source type="image/webp" srcset="media/campo/alfalfa-1-480.webp 480w, media/campo/alfalfa-1.webp 960w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/alfalfa-1.jpg" alt="Lote de alfalfa, con una hilera de árboles y una tranquera al fondo" width="960" height="720" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="media/campo/quienes-somos-480.avif 480w, media/campo/quienes-somos-960.avif 960w, media/campo/quienes-somos-1280.avif 1280w" sizes="(max-width: 760px) 92vw, 50vw"><source type="image/webp" srcset="media/campo/quienes-somos-480.webp 480w, media/campo/quienes-somos-960.webp 960w, media/campo/quienes-somos-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 50vw"><img src="media/campo/quienes-somos-960.jpg" alt="Persona de espaldas revisando una alfalfa en flor" width="960" height="720" loading="lazy" decoding="async"></picture>
     <div class="obj2-txt">
       <p class="eyebrow">Quiénes somos</p>
       <h2>Un semillero de Chacabuco, cerca del productor</h2>
@@ -1051,7 +1059,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
 
 <footer class="band"><div class="wrap">
   <img src="img/logo-blanco.png" alt="FAN Seeds" width="900" height="247" loading="lazy">
-  <span>© <span id="anio">2027</span> FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires · <a class="pie-tel" href="tel:+5492352525552">Llamanos</a> o <a class="pie-tel" href="https://wa.me/5492352525552?text=Hola%2C%20quiero%20consultar%20por%20semillas%20FAN%20Seeds.%20Mi%20zona%20es%3A%20" target="_blank" rel="noopener">escribinos por WhatsApp</a> al +54 9 2352 52-5552 · <a class="pie-tel" href="mailto:info@fanseeds.com">info@fanseeds.com</a></span>
+  <span>© <span id="anio">2027</span> FAN Seeds Argentina S.R.L. · Chacabuco, Buenos Aires · <a class="pie-tel" href="tel:+5492352525552">Llamanos</a> o <a class="pie-tel" href="https://wa.me/5492352525552?text=Hola%2C%20quiero%20consultar%20por%20semillas%20FAN%20Seeds.%20Mi%20zona%20es%3A%20" target="_blank" rel="noopener">escribinos por WhatsApp</a> al +54 9 2352 52-5552 · <a class="pie-tel" href="mailto:info@fanseeds.com">info@fanseeds.com</a> · Imágenes ilustrativas.</span>
 </div></footer>
 
 <script src="guia-reglas.js?v=5"></script>
@@ -1072,7 +1080,7 @@ const PERFIL={
 };
 const FAM=[
  {id:'templ',nom:'Forrajeras templadas',img:'media/fam-templadas',alt:'Parcela de festuca y cebadilla en implantación, en líneas, con árboles al fondo',txt:'Gramíneas y leguminosas perennes para armar la pastura, de la loma al bajo salino, y verdeos de invierno de raigrás y avena para cubrir el bache de otoño e invierno.',sub:[{id:'gram',nom:'Gramíneas'},{id:'leg',nom:'Leguminosas'},{id:'verdeos',nom:'Verdeos de invierno'}]},
- {id:'maiz',nom:'Maíz',img:'media/portada/maiz.jpg',alt:'Espigas de maíz maduras en la planta',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silaje de planta entera.'},
+ {id:'maiz',nom:'Maíz',img:'media/portada/maiz.jpg',alt:'Espiga de maíz con barba castaña, en la planta',txt:'Híbrido simple con protección contra insectos y tolerancia a herbicidas, para grano o silaje de planta entera.'},
  {id:'sorgos',nom:'Sorgo',img:'media/fam-sorgos',txt:'Graníferos, doble propósito y forrajeros, con BMR para mayor digestibilidad. Pasto en pleno verano y grano con taninos.'},
  {id:'moha',nom:'Moha',img:'media/campo/moha.jpg',txt:'Verdeo de verano de ciclo corto: pasto y heno de calidad en 55–70 días, con poca agua y baja fertilidad.'},
  {id:'serv',nom:'Cultivos de servicio',img:'media/fam-servicio',txt:'Centeno, triticale, avena strigosa, vicia villosa, melilotus, trébol encarnado, rábano y mostaza: cubren el suelo, frenan malezas, descompactan, guardan agua y aportan nitrógeno.'}
