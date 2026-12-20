@@ -47,7 +47,7 @@ const IMPL_S=[{t:'No pases de 3 especies por mezcla.',f:['borrajo26']},{t:'El ni
 const CUANDO_ON=[{t:'Marzo y abril son los mejores meses.',f:['mattera']},{t:'Evitá sembrar después de mediados de junio.',f:['lavarello']}];
 const TRES={t:'Esta mezcla tiene 4 especies y el INTA aconseja no pasar de 3. Si querés simplificarla, escribinos y un técnico de FAN Seeds te orienta sobre cuál sacar.',f:['borrajo26']};
 const PAST={tec:'Depende de la mezcla, del ambiente y de tu sistema. Escribinos y un técnico de FAN Seeds te orienta.'};
-const KCALC={t:'El INTA da la densidad en semillas viables por m²; los kilos son una cuenta de FAN Seeds, con el peso de semilla de referencia de la Universidad de Buenos Aires y un valor cultural de 85–100 %. El valor cultural es el porcentaje de semilla pura que germina: usá el que dice el rótulo de tu bolsa. Si dice menos, hacen falta más kilos.',lbl:'Kilos: cálculo de FAN Seeds.'};
+const KCALC={t:'El INTA da la densidad en semillas viables por m²; los kilos son una cuenta de FAN Seeds, con el peso de semilla de referencia de la Universidad de Buenos Aires y un valor cultural de 85–100 %. Valor cultural: el porcentaje de semilla pura que germina; usá el que dice el rótulo de tu bolsa; si tu bolsa dice menos, hacen falta más kilos.',lbl:'Kilos: cálculo de FAN Seeds.'};
 
 /* Cuenca del Salado */
 const S={
