@@ -1,5 +1,5 @@
 /* Recomendación por zona y ambiente (prueba). Datos: «Texto para la web» de los dossiers de muestra
-   (Cuenca del Salado y Oeste y Norte de Buenos Aires). Lo marcado BORRADOR no se muestra: va «Sin dato todavía».
+   (Cuenca del Salado, Oeste y Norte y Sudeste de Buenos Aires). Lo marcado BORRADOR no se muestra: va «Sin dato todavía».
    Zonas y partidos: estudio/zonas.md (aprobado por Abel el 20/12). */
 (function(){
 const raiz=document.getElementById('rz');if(!raiz)return;
@@ -11,7 +11,7 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 
 const ZONAS={nba:'Norte de Buenos Aires',oeste:'Oeste arenoso',salado:'Cuenca del Salado',se:'Sudeste',so:'Sudoeste'};
 /* qué datos usa cada zona; las que no tienen, dicen «Estamos preparando esta zona» */
-const DATOS={salado:'S',nba:'ON',oeste:'ON'};
+const DATOS={salado:'S',nba:'ON',oeste:'ON',se:'SE'};
 const PARTIDOS={};[
  ['nba','Pergamino,Arrecifes,Bolívar,Bragado,Chacabuco,Chivilcoy,Junín,Mercedes,Nueve de Julio,Rojas,San Antonio de Areco,Leandro N. Alem,Carlos Casares,Salto,Colón,San Nicolás,Ramallo,San Pedro,Baradero,Capitán Sarmiento,Carmen de Areco,San Andrés de Giles,Alberti,General Arenales,General Viamonte,Suipacha,Exaltación de la Cruz,Zárate,Campana,Luján,General Rodríguez,Marcos Paz,General Las Heras'],
  ['oeste','Carlos Tejedor,Daireaux,Florentino Ameghino,General Pinto,General Villegas,Hipólito Yrigoyen,Lincoln,Pehuajó,Pellegrini,Rivadavia,Salliqueló,Trenque Lauquen,Tres Lomas'],
@@ -25,6 +25,16 @@ const AMBS=[['loma','Loma','Lugar alto, no se encharca'],['media','Media loma','
 /* fuentes; solo se enlaza el repositorio del INTA y la revista que publica el trabajo */
 const RI='https://repositorio.inta.gob.ar/handle/20.500.12123/';
 const F={
+ marino25:['INTA EEA Balcarce. Marino, A.; Cicore, P. L. y Berone, G. D., «La “raíz del éxito”: una buena pastura comienza en la siembra», Visión Rural, mayo de 2025.',RI+'23786'],
+ guido24:['INTA EEA Balcarce. Guido, S. R. y Urcola, H. A., febrero de 2024.'],
+ tosi18:['INTA EEA Balcarce. Tosi, J. C., marzo de 2018.'],
+ grasa22:['INTA EEA Balcarce y FCA-UNMdP. Grasa, O.; Marino, A.; Urcola, H. A. y Berone, G. D., Visión Rural, mayo de 2022.'],
+ iturralde20:['INTA AER Olavarría y EEA Balcarce. Iturralde Elortegui, M. R.; Berone, G. D. y otros, «¿Qué puede pasar si se inunda un potrero durante la implantación de agropiro alargado?», Visión Rural, mayo de 2020.',RI+'10102'],
+ beroneF21:['Unidad Integrada Balcarce. Berone, G. D.; Recavarren, P. M. y Marino, M. A., «¿Cada cuánto damos la vuelta en pastoreos de festuca?», Visión Rural 137, 2021.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/9704/INTA_CRBsAsSur_EEABalcarce_Berone_GD_Cada_cu%c3%a1nto_vuelta_pastoreos_festucas.pdf?sequence=1&isAllowed=y'],
+ tunon22:['Unidad Integrada Balcarce. Tuñón, G. y Berone, G. D., «Manejo del pastoreo: una herramienta para calcular cuál debería ser la cobertura promedio en cada momento del año», Visión Rural 142, 2022.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/12229/INTA_CRBsAsSur_EEABalcarce_Berone_GD_Manejo_pastoreo_herramienta_calcular.pdf?sequence=1&isAllowed=y'],
+ berone20:['Unidad Integrada Balcarce. Berone, G. D., «Manejo de pasturas por stock y tasa de crecimiento», Visión Rural 135, 2020.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/9367/INTA_CRBsAsSur_EEABalcarce_Berone_GD_Manejo_pastura_stock_tasa.pdf?sequence=1&isAllowed=y'],
+ petigrosso22:['INTA EEA Balcarce. Petigrosso, L. R. y Cantón, G. J., «Estrategias de manejo de festuca tóxica», ALPA Campo 1(3), octubre de 2022.'],
+ petigrosso20:['Unidad Integrada Balcarce. Petigrosso, L. R.; Colabelli, M. y Poo, J. I., «¿Cómo muestrear pasturas de festuca infectadas con hongo endófito?», Visión Rural 132, 2020.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/10101/INTA_CRBsAsSur_EEABalcarce_Petigrosso_LR_Muestrear_pasturas_festuca_infectadas.pdf?sequence=1&isAllowed=y'],
  borrajo26:['INTA EEA Cuenca del Salado. Borrajo, C. I., «Implantación de pastura para sistemas ganaderos sustentables: estrategias desde la siembra al primer pastoreo», marzo de 2026.',RI+'26055'],
  borrajoFi:['INTA EEA Cuenca del Salado. Borrajo, C. I. y otros, «Manejo forrajero de festuca infectada con el hongo causante de festucosis», informe técnico, diciembre de 2024.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/23321/INTA_CRBsAsSur_EEACuenca%20del%20Salado_Borrajo_CI_Manejo_forrajero_festuca.pdf?sequence=1&isAllowed=y'],
  borrajoFs:['INTA EEA Cuenca del Salado. Borrajo, C. I., «Festuca alta y festucosis en la Cuenca del Salado: alternativas de manejo», Revista Argentina de Producción Animal 44(2), 2024.','https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/22751/INTA_CRBsAsSur_EEACuencadelSalado_Borrajo_CI_Festuca_alta_y_festucosis_en_la_Cuenca_del_Salado.pdf?sequence=1&isAllowed=y'],
@@ -130,7 +140,50 @@ const ON={
    {t:'La festuca alta no prospera en los sectores muy alcalinos.',f:['scheneiter']}],
   cuanto:[{g:'Con agropiro',filas:[{q:'Agropiro alargado',d:kg('25–35'),f:['borrajoAg','agnusdei'],otra:SAL},{q:'Lotus tenuis',d:kg('2–3'),f:['castano'],otra:SAL},{q:'Melilotus',d:kg('4–5'),f:['castano'],otra:SAL}]}],
   cuando:CUANDO_ON,implantar:null,pastorear:{l:[{t:'Agropiro alargado: en un ensayo en un bajo de Rancagua (Pergamino), entre 2013 y 2015, cortar las cañas florales en plena floración logró un compromiso entre la cantidad y la calidad del pasto.',f:['kussrow19']}],sin:'Lotus tenuis y melilotus'}}};
-const REC={S,ON};
+/* Sudeste: dossier-sudeste.md (kilos de tablas de costos del INTA Balcarce, sin precios) y dossier-sudeste-manejo.md */
+const COSTO={t:'Kilos de cada especie dentro de la mezcla que el INTA Balcarce usa para estimar cuánto cuesta implantar la pastura. No incluimos precios.'};
+const TOPO={t:'El INTA Balcarce distingue las pasturas según el suelo y su lugar en la topografía: de media loma, de «bajo overo» y de «bajo salado».',f:['guido24']};
+const CUANDO_SE=[{t:'De fines de febrero a fines de marzo.',f:['marino25']},{t:'No te atrases: cada semana de atraso en la siembra puede postergar dos semanas o más el primer pastoreo.',f:['marino25']}];
+const AGRO_FECHA={t:'Agropiro alargado: del 20 de febrero al 31 de marzo.',f:['iturralde20']};
+const IMPL_SE=[{t:'Si el análisis de suelo da menos de 12 ppm de fósforo, fertilizá con fósforo.',f:['marino25']},{t:'Lográ 300–400 plantas por m², en pasturas mezcla y en alfalfa pura.',f:['marino25']},{t:'Sembrá a 1,5 cm como máximo las gramíneas y a 1 cm las leguminosas.',f:['marino25']}];
+const GEN_SE={t:'Ajustá la carga para que la hacienda coma por día más o menos lo que crece el pasto por día: si come más, la pastura se debilita; si come menos, el pasto se pasa y se pierde.',f:['berone20']};
+const PRIM_SE={t:'Primer pastoreo de gramíneas: con animales livianos, cuando las plantas de una fila tocan las de la fila vecina, con las plantas bien arraigadas y el piso firme.',f:['marino25']};
+const ALF_SE=[{t:'Primer pastoreo de alfalfa pura: esperá a que junte 3.000–4.000 kg de materia seca por hectárea, en general una planta de 40–50 cm. Con gramíneas, demorá la entrada lo más posible, sin dejar que las gramíneas tapen a la alfalfa.',f:['marino25']},{t:'Después, empezá a pastorear antes de que aparezca cualquier flor. En general, que ninguna franja pase de 30–40 cm al entrar; en primavera, empezá con las primeras franjas a 15–20 cm, así las últimas llegan a 35–40 cm como máximo.',f:['berone21']},{t:'Sacá la hacienda cuando queden 5–7 cm, no la dejes más de 3–5 días por franja y volvé a cada franja cada 15–25 días, según cómo crezca el pasto.',f:['berone21']}];
+const FEST_SE=[{t:'Festuca alta: pastoreala cuando cada macollo tenga 2,5 hojas vivas; entre agosto y noviembre, con 1,5 hojas, para que no encañe ni florezca. Dejá 4–6 cm de remanente.',f:['beroneF21','tunon22']},{t:'Como guía de descanso de la festuca: 35–50 días en marzo y abril, 50–70 días de mayo a julio y 25–35 días de agosto a febrero.',f:['beroneF21']},{t:'Festucosis: el porcentaje de hongo de tu festuca se sabe con un análisis de laboratorio, con una muestra que represente todo el lote. Si tiene el hongo, evitá pastorearla en verano, cuando el calor sube la toxina; si no podés, dale a la hacienda agua y sombra.',f:['petigrosso20','petigrosso22']}];
+const GRAM_SE={t:'Cebadilla criolla y pasto ovillo: pastorealos con 4 hojas vivas por macollo; el raigrás perenne, con 3. Remanente: 4–6 cm en pasto ovillo y 3 cm en raigrás perenne fertilizado.',f:['beroneF21','tunon22']};
+const AGRO_SE={t:'Agropiro alargado: pastorealo con 2,5 hojas vivas por macollo. Cuando empieza a encañar, pastoreos frecuentes y severos, por ejemplo cada 20–28 días dejando 3–4 cm, reducen el encañado y que forme matas.',f:['beroneF21']};
+const SE={
+ loma:{resumen:'En los mejores suelos de loma va la alfalfa, pura o con gramíneas perennes. Cuantas más limitantes tenga el suelo para la alfalfa, mejor festuca alta o agropiro alargado, con leguminosas.',
+  que:['Alfalfa','Festuca alta','Agropiro alargado','Trébol blanco','Trébol rojo','Lotus','Melilotus'],fq:['marino25'],
+  cuanto:[
+   {g:'Base alfalfa (5 años)',filas:[{q:'Alfalfa',d:kg('15'),n:'la fuente no indica si es semilla peleteada',f:['guido24']},{q:'Festuca alta',d:kg('8'),f:['guido24']}],nota:COSTO},
+   {g:'Base gramíneas, duración larga (6 años)',filas:[{q:'Festuca alta',d:kg('12'),f:['guido24']},{q:'Trébol rojo',d:kg('3'),f:['guido24']},{q:'Trébol blanco',d:kg('1'),f:['guido24']}],nota:COSTO},
+   {g:'Base gramíneas, duración corta (4 años)',filas:[{q:'Raigrás perenne',d:kg('9'),f:['guido24']},{q:'Pasto ovillo',d:kg('4,5'),f:['guido24']},{q:'Cebadilla criolla',d:kg('5'),f:['guido24']},{q:'Trébol rojo',d:kg('2,5'),f:['guido24']}],nota:COSTO},
+   {g:'Otras mezclas del INTA Balcarce, de 2018',filas:[{q:'Alfalfa con festuca alta: alfalfa',d:kg('8'),f:['tosi18']},{q:'Alfalfa con festuca alta: festuca',d:kg('15'),f:['tosi18']},{q:'Alfalfa con pasto ovillo: alfalfa',d:kg('8'),f:['tosi18']},{q:'Alfalfa con pasto ovillo: pasto ovillo',d:kg('6'),f:['tosi18']},{q:'Pasto ovillo con trébol rojo: pasto ovillo',d:kg('6'),n:'la fuente no dice en qué ambiente',f:['tosi18']},{q:'Pasto ovillo con trébol rojo: trébol rojo',d:kg('4'),f:['tosi18']}],nota:[COSTO,{t:'Las dos tablas son de mezclas distintas: la de 2024 lleva más alfalfa (15 kg/ha con 8 de festuca) y la de 2018, más festuca (8 kg/ha de alfalfa con 15 de festuca).'}]}],
+  cuando:CUANDO_SE,implantar:IMPL_SE,pastorear:{l:[GEN_SE,PRIM_SE,...ALF_SE,FEST_SE[0],GRAM_SE],sin:'Tréboles, lotus y melilotus'}},
+ media:{resumen:'En la media loma, el INTA Balcarce usa festuca alta con trébol blanco y trébol rojo, o festuca alta con Lotus corniculatus y trébol blanco.',
+  que:['Festuca alta','Trébol blanco','Trébol rojo','Lotus corniculatus'],fq:['guido24','grasa22'],
+  cuanto:[
+   {g:'Media loma (10 años)',filas:[{q:'Festuca alta',d:kg('8'),f:['guido24']},{q:'Trébol blanco',d:kg('1'),f:['guido24']},{q:'Trébol rojo',d:kg('2,5'),f:['guido24']}],nota:[COSTO,{t:'La mezcla del INTA Balcarce lleva además raigrás; la fuente no dice de qué tipo. FAN Seeds indica el raigrás perenne para loma; en media loma también puede ir: consultá al técnico.',fan:1}]},
+   {g:'Media loma, otra mezcla',filas:[{q:'Festuca alta',d:kg('14'),f:['grasa22']},{q:'Lotus corniculatus',d:kg('3'),f:['grasa22']},{q:'Trébol blanco',d:kg('2'),f:['grasa22']}],nota:COSTO}],
+  sin:['Alfalfa en media loma'],
+  cuando:CUANDO_SE,implantar:IMPL_SE,pastorear:{l:[GEN_SE,PRIM_SE,...FEST_SE],sin:'Tréboles y lotus'}},
+ dulce:{resumen:'Para el bajo que se encharca, el INTA Balcarce da la mezcla de «bajo overo»: agropiro alargado, festuca alta, trébol blanco y Lotus tenuis.',
+  que:['Agropiro alargado','Festuca alta','Trébol blanco','Lotus tenuis'],fq:['guido24'],
+  notas:[TOPO,{t:'Si el lote mezcla ambientes y no se puede dividir, el INTA propone una pastura con varias especies, como festuca, agropiro y lotus, para que cada una se adapte a su parte del lote.',f:['marino25']}],
+  cuanto:[{g:'Bajo overo (10 años)',filas:[{q:'Agropiro alargado',d:kg('20'),f:['guido24']},{q:'Festuca alta',d:kg('8'),f:['guido24']},{q:'Trébol blanco',d:kg('1'),f:['guido24']},{q:'Lotus tenuis',d:kg('2,5'),f:['guido24']}],nota:COSTO}],
+  cuando:[AGRO_FECHA,{t:'No siembres tarde en bajos que se encharcan: las plantas llegan muy chicas al invierno y el agua las afecta.',f:['marino25']},{t:'Las demás especies: de fines de febrero a fines de marzo.',f:['marino25']}],
+  implantar:IMPL_SE,pastorear:{l:[GEN_SE,PRIM_SE,AGRO_SE,...FEST_SE],sin:'Trébol blanco y Lotus tenuis'}},
+ alc:{resumen:'Para el bajo con sales, el INTA Balcarce da la mezcla de «bajo salado»: agropiro alargado con Lotus tenuis.',
+  que:['Agropiro alargado','Lotus tenuis'],fq:['guido24','tosi18','grasa22'],
+  notas:[TOPO,{t:'Tres tablas del INTA Balcarce dan para el agropiro 20 o 35 kg/ha. Ponemos las tres, sin promediar.'}],
+  cuanto:[
+   {g:'Bajo salado · INTA Balcarce, 2024',filas:[{q:'Agropiro alargado',d:kg('20'),f:['guido24']},{q:'Lotus tenuis',d:kg('2,5'),f:['guido24']}],nota:COSTO},
+   {g:'Bajo salado · INTA Balcarce, 2018',filas:[{q:'Agropiro alargado',d:kg('35'),f:['tosi18']},{q:'Lotus tenuis',d:kg('2,5'),f:['tosi18']}],nota:COSTO},
+   {g:'Pastura de bajo · INTA Balcarce, 2022',filas:[{q:'Agropiro alargado',d:kg('35'),f:['grasa22']},{q:'Lotus tenuis',d:kg('4'),f:['grasa22']}],nota:COSTO}],
+  cuando:[AGRO_FECHA,{t:'No siembres tarde en bajos que se encharcan: las plantas llegan muy chicas al invierno y el agua las afecta.',f:['marino25']}],
+  implantar:IMPL_SE,pastorear:{l:[GEN_SE,PRIM_SE,AGRO_SE],sin:'Lotus tenuis'}}};
+const REC={S,ON,SE};
 
 raiz.innerHTML=`<form class="rz-form" onsubmit="return false">
  <div class="rz-campo"><label class="rz-l" for="rz-partido"><span class="rz-paso" aria-hidden="true">1</span>¿Dónde está el lote?</label>
@@ -173,7 +226,7 @@ function pintar(){
  /* si todas las filas con dato del grupo son de otra zona, la etiqueta va una sola vez, junto al título */
  const otraG=g=>{const o=g.filas.filter(x=>x.d&&x.d!=='tec').map(x=>x.otra||'');return o.length&&o.every(v=>v&&v===o[0])?o[0]:''};
  const min=(s,i)=>i&&!/^Lotus/.test(s)?s[0].toLowerCase()+s.slice(1):s;
- const cuanto=r.cuanto.map(g=>{const og=otraG(g);return `<p class="rz-grupo">${g.g}${og?` <span class="rz-otra">${og}</span>`:''}</p><ul class="rz-dosis">${g.filas.map(x=>`<li>${x.q} ${x.d==='tec'?`<span class="rz-tec"><span aria-hidden="true">⚑</span>Consultá al técnico</span>`:x.d?`<b>${x.d}</b>${x.n?` <span class="rz-n">(${x.n})</span>`:''}${sup(x.f)}${x.otra&&!og?` <span class="rz-otra">${x.otra}</span>`:''}`:sin}</li>`).join('')}</ul>${g.nota?nota(g.nota):''}`}).join('')+(r.sin&&r.sin.length?`<p class="rz-nota">${r.sin.map(min).join(', ')}: ${sin.replace('Sin','sin')}.</p>`:'');
+ const cuanto=r.cuanto.map(g=>{const og=otraG(g);return `<p class="rz-grupo">${g.g}${og?` <span class="rz-otra">${og}</span>`:''}</p><ul class="rz-dosis">${g.filas.map(x=>`<li>${x.q} ${x.d==='tec'?`<span class="rz-tec"><span aria-hidden="true">⚑</span>Consultá al técnico</span>`:x.d?`<b>${x.d}</b>${x.n?` <span class="rz-n">(${x.n})</span>`:''}${sup(x.f)}${x.otra&&!og?` <span class="rz-otra">${x.otra}</span>`:''}`:sin}</li>`).join('')}</ul>${g.nota?[].concat(g.nota).map(nota).join(''):''}`}).join('')+(r.sin&&r.sin.length?`<p class="rz-nota">${r.sin.map(min).join(', ')}: ${sin.replace('Sin','sin')}.</p>`:'');
  const tec=lista(r.pastorear.l)+(r.pastorear.sin?`<p class="rz-nota">${r.pastorear.sin}: ${sin.replace('Sin','sin')} de la zona.</p>`:'');
  res.innerHTML=`<section class="rz-tarj"><h3>${zt} · ${at}</h3><p class="rz-resumen">${r.resumen}</p>
  <dl>
