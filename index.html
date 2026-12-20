@@ -1664,7 +1664,7 @@ const fechaL=s=>{const [a,m,d]=s.split('-');return `${d}/${m}/${a}`};
 const PR=(()=>{try{return JSON.parse(localStorage.getItem('fs-presu-1'))||{}}catch(e){return {}}})();
 PR.ha=PR.ha||50;PR.filas=Array.isArray(PR.filas)?PR.filas.filter(f=>precioDe(f.cod)):[];PR.amb=PR.amb||'Todas';
 const prGuardar=()=>{try{localStorage.setItem('fs-presu-1',JSON.stringify(PR))}catch(e){}};
-const AMBS=['Todas','Loma','Media loma','Bajo dulce','Bajo alcalino','Verdeo','Cobertura'];
+const AMBS=['Todas',...['Loma','Media loma','Bajo dulce','Bajo alcalino','Verdeo','Cobertura'].filter(a=>FM.mezclas.some(m=>m.amb.includes(a)))];if(!AMBS.includes(PR.amb))PR.amb='Todas';/* sin botón para un ambiente sin mezclas */
 function pintarMezclas(){
  $('mz-filtro').innerHTML=AMBS.map(a=>`<button type="button" data-amb="${a}" aria-pressed="${PR.amb===a}">${a}</button>`).join('');
  const ls=FM.mezclas.filter(m=>PR.amb==='Todas'||m.amb.includes(PR.amb));
