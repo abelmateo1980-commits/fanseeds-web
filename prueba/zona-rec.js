@@ -57,7 +57,7 @@ const TRES={t:'Esta mezcla tiene 4 especies y el INTA aconseja no pasar de 3. Si
 const P1={t:'Primer pastoreo: antes de entrar, hacé la prueba de anclaje. Agarrá un puñado de pasto como lo haría la lengua de la vaca y dale un tirón seco: si se cortan las hojas y la planta queda, está lista; si sale con raíz, esperá. Que sea un despunte liviano y corto, dejando remanente para que rebrote rápido.',f:['borrajo26']};
 const FEST_S=[{t:'Festuca alta: pastoreala cuando cada macollo tenga 3 hojas vivas y dejá hoja verde de remanente para que rebrote.',f:['borrajoFi','borrajoFs']},{t:'Para controlar la floración, en un ensayo en la zona funcionaron mejor dos pastoreos intensos (5 cm de remanente) separados por 15 días, entre agosto y septiembre.',f:['borrajoFs']},{t:'Festucosis: un análisis de laboratorio dice si tu festuca tiene el hongo, pero no mide la toxina. Si lo tiene, vigilá a la hacienda y sacala del lote al primer síntoma.',f:['borrajoFi','borrajoFs']}];
 const ALF_ON=[{t:'Alfalfa: empezá a pastorear antes de que aparezca cualquier flor. En general, que ninguna franja pase de 30–40 cm al entrar; en primavera, empezá con las primeras franjas a 15–20 cm, así las últimas llegan a 35–40 cm como máximo.',f:['berone21']},{t:'Sacá la hacienda cuando queden 5–7 cm y no la dejes más de 3–5 días por franja.',f:['berone21']},{t:'Volvé a cada franja cada 15–25 días, según cómo crezca el pasto. En verano, cada 15 días como máximo.',f:['berone21','mendez21']}];
-const FEST_ON={t:'Festuca alta: dejala descansar lo que dura una hoja verde antes de amarillear (vida media foliar). Así no se pierde pasto por hojas muertas.',f:['medina24']};
+const FEST_ON={t:'Festuca alta: entre un pastoreo y el siguiente, dejala descansar el tiempo que tarda una hoja nueva en empezar a amarillear (vida media foliar). En un ensayo en Pergamino, ese descanso fue más corto a principios de la primavera que en otoño y a fines de la primavera.',f:['medina24']};
 const KCALC={t:'El INTA da la densidad en semillas viables por m²; los kilos son una cuenta de FAN Seeds, con el peso de semilla de referencia de la Universidad de Buenos Aires y un valor cultural de 85–100 %. Valor cultural: el porcentaje de semilla pura que germina; usá el que dice el rótulo de tu bolsa; si tu bolsa dice menos, hacen falta más kilos.',lbl:'Kilos: cálculo de FAN Seeds.'};
 
 /* Cuenca del Salado */
@@ -84,13 +84,13 @@ const S={
   cuanto:[{g:'Pura o en mezcla',filas:[{q:'Festuca alta, pura',d:kg('15'),f:['agnusdei']},{q:'Lotus tenuis, puro',d:kg('8'),f:['criado']},{q:'Lotus tenuis, en mezcla',d:kg('2–4'),f:['criado']}]}],
   sin:['Trébol blanco','Lotus corniculatus'],
   cuando:[{t:'Templadas: marzo es el mejor mes.',f:['borrajo26']},{t:'Lotus tenuis: sembralo en agosto–setiembre. No conviene en febrero–abril: con el frío del otoño se pierde semilla por insectos y pájaros.',f:['criado']},{t:'Para intersembrar Lotus tenuis en un pastizal natural, en la Pampa Deprimida se ha hecho preferentemente en otoño.',f:['vignolio']}],
-  implantar:IMPL_S,pastorear:{l:[P1,...FEST_S,{t:'Con la festuca conviene sumar leguminosas como el Lotus tenuis, que dan forraje en primavera y verano.',f:['borrajoFs']}],sin:'Lotus tenuis y trébol blanco'}},
+  implantar:IMPL_S,pastorear:{l:[P1,...FEST_S,{t:'Según el INTA, con la festuca conviene sumar leguminosas como el Lotus tenuis, que dan forraje en primavera y verano.',f:['borrajoFs']}],sin:'Lotus tenuis y trébol blanco'}},
  alc:{resumen:'En el bajo con sales y pH alto, la base es el agropiro alargado, acompañado de Lotus tenuis o de melilotus.',
   que:['Agropiro alargado','Lotus tenuis','Melilotus'],fq:['borrajo26','castano'],
   notas:[{t:'Donde domina el pelo de chancho, un pasto nativo que indica suelo alcalino (pH de 8–9), el ambiente es apropiado para agropiro alargado.',f:['agnusdei','vignolio']}],
   cuanto:[{g:'Con agropiro',filas:[{q:'Agropiro alargado',d:kg('25–35'),f:['borrajoAg','agnusdei']},{q:'Lotus tenuis',d:kg('2–3'),f:['castano','vignolio']},{q:'Melilotus',d:kg('4–5'),f:['castano','vignolio']}]}],
   cuando:[{t:'Agropiro: marzo es el mejor mes.',f:['borrajo26']},{t:'Lotus tenuis: agosto–setiembre.',f:['criado']},{t:'Para intersembrar Lotus tenuis en un pastizal natural, en la Pampa Deprimida se ha hecho en otoño.',f:['vignolio']}],
-  implantar:IMPL_S,pastorear:{l:[P1,{t:'Agropiro alargado: si en invierno ves pocos macollos y suelo desnudo, las causas suelen ser el sobrepastoreo, la falta de nitrógeno o fallas en la implantación.',f:['borrajoFs']}],sin:'Lotus tenuis y melilotus'}}};
+  implantar:IMPL_S,pastorear:{l:[P1,{t:'Agropiro alargado: si en invierno ves pocos macollos y suelo desnudo, según el INTA las causas suelen ser el sobrepastoreo, la falta de nitrógeno o fallas en la implantación.',f:['borrajoFs']}],sin:'Lotus tenuis y melilotus'}}};
 
 /* Oeste y Norte de Buenos Aires */
 const ON={
@@ -114,7 +114,7 @@ const ON={
    {g:'Otra referencia · Media loma fértil y bien drenada',filas:[{q:'Festuca alta',d:kg('8–10'),f:['castano'],otra:SAL},{q:'Trébol blanco',d:kg('0,5–1'),f:['castano'],otra:SAL},{q:'Trébol rojo',d:kg('2–3'),f:['castano'],otra:SAL}],nota:{t:'La mezcla del INTA lleva además raigrás perenne. FAN Seeds lo indica para loma; en media loma también puede ir: consultá al técnico.',fan:true}},
    {g:'Otra referencia · Drenaje difícil y pH de 7–7,5 o más',filas:[{q:'Festuca alta',d:kg('8–10'),f:['castano'],otra:SAL},{q:'Agropiro alargado',d:kg('15–20'),f:['castano'],otra:SAL},{q:'Lotus tenuis',d:kg('2–3'),f:['castano'],otra:SAL},{q:'Trébol blanco',d:kg('1'),f:['castano'],otra:SAL}]}],
   sin:['Alfalfa'],
-  cuando:CUANDO_ON,implantar:null,pastorear:{l:[FEST_ON,{t:'Controlá la floración de la festuca con un pastoreo intenso cuando empieza a encañar, a fin de invierno, o con un corte después de un pastoreo, al principio de la floración.',f:['medina24']},{t:'Trébol rojo: el pastoreo continuo, una mala implantación y las enfermedades de raíz acortan la vida de la pastura. Para revisar la sanidad, sacá plantas y mirá las raíces: los nódulos rosados indican que fijan nitrógeno; buscá también daño de insectos y podredumbres.',f:['barletta13']},{t:'Alfalfa: entrá antes de que aparezca cualquier flor, con menos de 30–40 cm, y sacá la hacienda con 5–7 cm de remanente.',f:['berone21']}],sin:'Cuándo entrar y cuánto dejar en los tréboles'}},
+  cuando:CUANDO_ON,implantar:null,pastorear:{l:[FEST_ON,{t:'Controlá la floración de la festuca con un pastoreo intenso cuando empieza a encañar, a fin de invierno, o con un corte después de un pastoreo, al principio de la floración.',f:['medina24']},{t:'Trébol rojo: el pastoreo continuo, una mala implantación y las enfermedades de raíz acortan la vida de la pastura. Para revisar la sanidad, sacá plantas y mirá las raíces: los nódulos rosados indican que fijan nitrógeno; buscá también daño de insectos y podredumbres.',f:['barletta13']},{t:'Si sembrás alfalfa también en media loma: entrá antes de que aparezca cualquier flor, que ninguna franja pase de 30–40 cm, y sacá la hacienda con 5–7 cm de remanente.',f:['berone21']}],sin:'Cuándo entrar y cuánto dejar en los tréboles'}},
  dulce:{resumen:'En el bajo que se encharca pero no tiene sales van festuca alta, trébol blanco y Lotus tenuis.',
   que:['Festuca alta','Trébol blanco','Lotus tenuis','Raigrás anual'],fq:['scheneiter'],
   notas:[{t:'El Lotus tenuis va donde la humedad está garantizada.',f:['scheneiter']},
@@ -129,7 +129,7 @@ const ON={
    {t:'El INTA de Balcarce propone acompañar el agropiro con Lotus tenuis o con melilotus (dato de la Cuenca del Salado).',f:['castano']},
    {t:'La festuca alta no prospera en los sectores muy alcalinos.',f:['scheneiter']}],
   cuanto:[{g:'Con agropiro',filas:[{q:'Agropiro alargado',d:kg('25–35'),f:['borrajoAg','agnusdei'],otra:SAL},{q:'Lotus tenuis',d:kg('2–3'),f:['castano'],otra:SAL},{q:'Melilotus',d:kg('4–5'),f:['castano'],otra:SAL}]}],
-  cuando:CUANDO_ON,implantar:null,pastorear:{l:[{t:'Agropiro alargado: cortá las cañas florales en plena floración. En un ensayo en un bajo de Rancagua (Pergamino), entre 2013 y 2015, eso equilibró la cantidad y la calidad del pasto.',f:['kussrow19']}],sin:'Lotus tenuis y melilotus'}}};
+  cuando:CUANDO_ON,implantar:null,pastorear:{l:[{t:'Agropiro alargado: en un ensayo en un bajo de Rancagua (Pergamino), entre 2013 y 2015, cortar las cañas florales en plena floración logró un compromiso entre la cantidad y la calidad del pasto.',f:['kussrow19']}],sin:'Lotus tenuis y melilotus'}}};
 const REC={S,ON};
 
 raiz.innerHTML=`<form class="rz-form" onsubmit="return false">
