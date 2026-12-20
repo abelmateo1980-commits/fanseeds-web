@@ -66,8 +66,8 @@ p{margin:0}
 /* portada */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;color:#fff;background:var(--hondo);overflow:hidden}
 .hero .fondo{position:absolute;inset:0}
-.hero .fondo img,.hero .fondo video{width:100%;height:100%;object-fit:cover}
-.hero .fondo .hero-vid{position:absolute;inset:0;opacity:0;transition:opacity .8s}.hero .fondo .hero-vid.on{opacity:1}
+.hero .fondo img{width:100%;height:100%;object-fit:cover}
+
 .hero .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.86) 100%)}
 .hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:120px}
 .hero h1{font-size:clamp(40px,6.2vw,86px);font-weight:700;line-height:1;letter-spacing:-.025em}
@@ -785,6 +785,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
 .ofi-franja{background:linear-gradient(90deg,rgba(9,30,20,.6),rgba(9,30,20,.68) 55%,rgba(9,30,20,.84)),url(media/oficina-1600.jpg) center/cover no-repeat,var(--verde);background:linear-gradient(90deg,rgba(9,30,20,.6),rgba(9,30,20,.68) 55%,rgba(9,30,20,.84)),image-set(url(media/oficina-1600.avif) type("image/avif"),url(media/oficina-1600.webp) type("image/webp"),url(media/oficina-1600.jpg) type("image/jpeg")) center/cover no-repeat,var(--verde)}
 .ofi-franja::after{display:none}
 .hero-u .kicker,.hero-u h1~p{text-shadow:0 1px 3px rgba(4,20,12,.55)}
+@media (min-width:761px){.hero-u .fondo::after{background:linear-gradient(180deg,rgba(8,38,24,.36) 0%,rgba(8,38,24,.3) 42%,rgba(8,38,24,0) 65%),linear-gradient(90deg,rgba(8,38,24,.86) 0%,rgba(8,38,24,.6) 40%,rgba(8,38,24,.08) 72%),linear-gradient(0deg,rgba(8,38,24,.55) 0%,rgba(8,38,24,0) 45%)}}
 @media (max-width:760px){.hero-u .fondo::after{background:linear-gradient(180deg,rgba(8,38,24,.6) 0%,rgba(8,38,24,.55) 35%,rgba(8,38,24,0) 60%),linear-gradient(0deg,rgba(8,38,24,.92) 0%,rgba(8,38,24,.72) 45%,rgba(8,38,24,.12) 72%,rgba(8,38,24,0) 100%)}}
 @media (max-width:760px){.ofi-franja{background:linear-gradient(rgba(9,30,20,.74),rgba(9,30,20,.8)),url(media/oficina-1600.jpg) 20% center/cover no-repeat,var(--verde);background:linear-gradient(rgba(9,30,20,.74),rgba(9,30,20,.8)),image-set(url(media/oficina-800.avif) type("image/avif"),url(media/oficina-800.webp) type("image/webp"),url(media/oficina-1600.jpg) type("image/jpeg")) 20% center/cover no-repeat,var(--verde)}}
 </style>
@@ -1652,10 +1653,8 @@ addEventListener('hashchange',ruta);
 // tarjetas de Nuestras semillas: abren la familia en el catálogo
 document.querySelectorAll('.sem-card[data-fam]').forEach(a=>a.addEventListener('click',()=>{S.fam=a.dataset.fam;guardar();pintarFams()}));
 
-// barra sólida al bajar; video quieto si se pide menos movimiento
+// barra sólida al bajar
 const barra=$('barra');addEventListener('scroll',()=>barra.classList.toggle('solida',scrollY>40),{passive:true});
-/* Video de portada (cielo-sorgo): solo en computadora; no se carga con movimiento reducido, ahorro de datos ni 2G. En el celular queda la foto fija. */
-(()=>{const f=document.querySelector('#inicio .fondo'),c=navigator.connection;if(!f||!matchMedia('(min-width: 761px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&(c.saveData||/2g/.test(c.effectiveType||''))))return;const v=document.createElement('video');v.className='hero-vid';v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='metadata';v.poster='media/portada/hero-1920.webp';['muted','playsinline','loop','autoplay'].forEach(a=>v.setAttribute(a,''));v.setAttribute('aria-hidden','true');v.innerHTML='<source src="media/dron/cielo-sorgo.webm" type=\'video/webm; codecs="av01.0.08M.08"\'><source src="media/dron/cielo-sorgo.mp4" type="video/mp4">';v.addEventListener('playing',()=>v.classList.add('on'));f.appendChild(v);if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(f);else v.play().catch(()=>{})})();
 
 {const top=$('barra'),mb=$('menu-btn');const cerrar=()=>{top.classList.remove('abierto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir el menú')};mb.addEventListener('click',()=>{const a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a);mb.setAttribute('aria-label',a?'Cerrar el menú':'Abrir el menú')});$('menu').addEventListener('click',e=>{if(e.target.closest('a'))cerrar()});addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('abierto')){cerrar();mb.focus()}});}
 pintarFams();pintarPlan();
