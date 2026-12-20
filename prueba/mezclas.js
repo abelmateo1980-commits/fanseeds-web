@@ -33,7 +33,7 @@ window.FS_MEZCLAS = {
     {id:'cobertura-vicia', nom:'Vicia villosa con avena', amb:['Cobertura'], uso:'Cultivo de servicio: cobertura y nitrógeno para el cultivo siguiente',
      comp:[{p:'vicia-villosa',dosis:20,fuente:'20 kg/ha en mezcla con avena (ensayo). INTA EEA Balcarce · Edwards Molina y otros, «Ensayo de protección foliar de Vicia villosa», Visión Rural 27(136), 2021. Dato del sudeste bonaerense'},
            {p:'avenas',dosis:20,fuente:'20 kg/ha en mezcla con vicia (ensayo). INTA EEA Balcarce · Edwards Molina y otros, «Ensayo de protección foliar de Vicia villosa», Visión Rural 27(136), 2021. Dato del sudeste bonaerense'}],
-     base:'INTA EEA Balcarce · Edwards Molina y otros, 2021: densidad de un ensayo, no una recomendación general',
+     base:'INTA EEA Balcarce · Edwards Molina y otros, 2021: densidad de siembra del lote donde se hizo un ensayo de fungicida, no una recomendación general',
      recs:['Inoculá la vicia con su rizobio.','Definí la fecha y la forma de secado antes de sembrar: es parte de la decisión.','Con poca agua, adelantá el secado para recargar el perfil.']}
   ]
 };
