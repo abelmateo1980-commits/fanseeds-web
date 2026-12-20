@@ -1103,7 +1103,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
 
 <script src="guia-reglas.js?v=5"></script>
 <script src="precios-productor.js?v=6"></script>
-<script src="mezclas.js?v=9"></script>
+<script src="mezclas.js?v=10"></script>
 <script>
 {
 try{document.getElementById("anio").textContent=Math.max(2027,new Date().getFullYear())}catch(e){}
@@ -1611,7 +1611,7 @@ const fechaL=s=>{const [a,m,d]=s.split('-');return `${d}/${m}/${a}`};
 const PR=(()=>{try{return JSON.parse(localStorage.getItem('fs-presu-1'))||{}}catch(e){return {}}})();
 PR.ha=PR.ha||50;PR.filas=Array.isArray(PR.filas)?PR.filas.filter(f=>precioDe(f.cod)):[];PR.amb=PR.amb||'Todas';
 const prGuardar=()=>{try{localStorage.setItem('fs-presu-1',JSON.stringify(PR))}catch(e){}};
-const AMBS=['Todas','Loma','Media loma','Bajo dulce','Bajo alcalino','Verdeo','Cobertura'];
+const AMBS=['Todas',...['Loma','Media loma','Bajo dulce','Bajo alcalino','Verdeo','Cobertura'].filter(a=>FM.mezclas.some(m=>m.amb.includes(a)))];if(!AMBS.includes(PR.amb))PR.amb='Todas';/* sin botón para un ambiente sin mezclas */
 function pintarMezclas(){
  $('mz-filtro').innerHTML=AMBS.map(a=>`<button type="button" data-amb="${a}" aria-pressed="${PR.amb===a}">${a}</button>`).join('');
  const ls=FM.mezclas.filter(m=>PR.amb==='Todas'||m.amb.includes(PR.amb));
