@@ -17,7 +17,7 @@ window.FS_MEZCLAS = {
      comp:[{p:'pasto-ovillo',dosis:4.5,rango:'4–5',fuente:'4–5 kg/ha en mezcla sin alfalfa. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'},
            {p:'cebadilla',dosis:6,rango:'4–8',fuente:'4–8 kg/ha en mezcla sin alfalfa. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'},
            {p:'trebol-rojo',dosis:3.5,rango:'3–4',fuente:'3–4 kg/ha en mezcla sin alfalfa. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'}],
-     base:'INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001 (mezcla de loma sin alfalfa)',
+     base:'INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001: mezcla para lomas sin alfalfa, sin el raigrás perenne, porque el INTA aconseja no pasar de 3 especies (INTA EEA Cuenca del Salado · Borrajo, 2026)',
      recs:['Sembrá en otoño temprano para que las gramíneas se implanten antes del frío.','Semillas chicas: no más de 1,5 a 2 cm de profundidad.','Inoculá el trébol rojo con su rizobio.']},
     {id:'bajo-dulce', nom:'Festuca alta con trébol blanco y lotus', amb:['Bajo dulce','Media loma'], uso:'Pastura persistente para bajos sin sales',
      comp:[{p:'festuca',dosis:9,rango:'8–10',fuente:'8–10 kg/ha en mezcla de media loma con drenaje difícil. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'},
