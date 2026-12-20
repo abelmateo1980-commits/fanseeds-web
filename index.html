@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Semillas forrajeras para la pampa · FAN Seeds, Chacabuco</title>
+<title>Semillas para la pampa · FAN Seeds, Chacabuco</title>
 <meta name="claude:search" content="Sitio de FAN Seeds: línea de semillas (maíz, sorgos, gramíneas templadas, verdeos de invierno, cultivos de servicio y leguminosas), guía de siembra, calendario, fichas técnicas y red comercial.">
 <meta name="description" content="Sorgos, maíz, alfalfas, pasturas, verdeos y cultivos de servicio para la pampa. Elegí qué sembrar en tu lote y pedí presupuesto. FAN Seeds, Chacabuco.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FAN Seeds">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="FAN Seeds · La semilla justa para cada lote">
-<meta property="og:description" content="Semillas forrajeras para la pampa. Elegí qué sembrar en tu lote y pedí presupuesto.">
+<meta property="og:description" content="Semillas para la pampa. Elegí qué sembrar en tu lote y pedí presupuesto.">
 <meta property="og:url" content="https://www.fanseeds.com/">
 <link rel="canonical" href="https://www.fanseeds.com/">
 <meta property="og:image" content="https://www.fanseeds.com/media/compartir.jpg">
@@ -818,7 +818,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
   </div>
   <div class="wrap band">
     <div>
-      <p class="kicker">Semillas forrajeras y asesoramiento a campo</p>
+      <p class="kicker">Semillas y asesoramiento a campo</p>
       <h1>La semilla justa para cada lote</h1>
       <p>Sorgos, maíz, alfalfas, pasturas, verdeos y cultivos de servicio. Te ayudamos a elegir según tu zona, tu fecha de siembra y lo que necesitás del lote.</p>
     </div>
@@ -1645,7 +1645,7 @@ fetch('https://dlwdjpmaalznpbwboemt.supabase.co/functions/v1/precios-web',{cache
 }).catch(()=>{FP.vivo=false;$('pr-nota').textContent=notaPresu()});
 // dos vistas: portada institucional (inicio) y productos y herramientas (herr)
 const vistaDe=h=>{if(!h)return'inicio';if(byId[h])return'herr';const el=document.getElementById(h);const s=el&&el.closest('[data-vista]');return s?s.dataset.vista:'inicio'};
-const ponerVista=v=>{document.body.dataset.v=v;document.title=(v==='herr'?'Guía de siembra, mezclas y presupuesto · FAN Seeds':'Semillas forrajeras para la pampa · FAN Seeds, Chacabuco');document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('activa',a.dataset.v===v&&(v==='herr'||a.getAttribute('href')==='#'+location.hash.slice(1))))};
+const ponerVista=v=>{document.body.dataset.v=v;document.title=(v==='herr'?'Guía de siembra, mezclas y presupuesto · FAN Seeds':'Semillas para la pampa · FAN Seeds, Chacabuco');document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('activa',a.dataset.v===v&&(v==='herr'||a.getAttribute('href')==='#'+location.hash.slice(1))))};
 const ruta=()=>{const h=decodeURIComponent(location.hash.slice(1)),v=vistaDe(h),antes=document.body.dataset.v;ponerVista(v);
  if(byId[h]){elegir(h,true);return}
  if(h==='inicio'||(!h&&antes!==v)){scrollTo(0,0);return}
