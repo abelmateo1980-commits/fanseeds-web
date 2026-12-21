@@ -172,7 +172,7 @@ p{margin:0}
 .datos{background:var(--panel);border-radius:16px;padding:18px}
 .datos h3{font-size:21px;color:var(--titulo);margin:16px 0 8px}
 .datos h3:first-child{margin-top:0}
-.campo{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linea)}
+.campo:not(.band){/* .campo es la fila de la calculadora; la sección «En el campo» (band campo) no lleva esta grilla */display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linea)}
 .campo label{font-size:15px;line-height:1.25}
 .campo label small{display:block;color:var(--soft);font-size:13px}
 .campo input{width:100%;min-height:44px;font:600 16px var(--f-txt);padding:6px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);text-align:right}
