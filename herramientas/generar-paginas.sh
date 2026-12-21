@@ -91,16 +91,16 @@ enlaces_zonas(){ # $1 profundidad
   echo "$l"
 }
 
-# nombre para las páginas: sin cultivares de terceros (ni su origen); el asterisco de la ficha es «inscripción en trámite»
-nombre(){ case "$1" in
-  cebadilla) echo "Cebadilla criolla";; mostaza) echo "Mostaza de cobertura";; rabano) echo "Rábano de cobertura";;
-  raigras-perenne) echo "Raigrás perenne";; trebol-blanco-zapican) echo "Trébol blanco";; vicia-villosa) echo "Vicia villosa";;
-  triticale-barbol) echo "Triticale de ciclo intermedio";; triticale-ona) echo "Triticale forrajero de ciclo largo";;
-  moha) echo "Moha";; tricepiro) echo "Tricepiro";;
-  *) grep -m1 "<h1" "$DIR/fichas/$1.html" | txt | sed "s/\*$//";;
+# nombre del catálogo (el de la ficha), sin «identificada/o»; el asterisco de la ficha es «inscripción en trámite»
+nombre(){ grep -m1 "<h1" "$DIR/fichas/$1.html" | txt | sed "s/\*$//; s/ identificad[ao]$//"; }
+# especie, para el title, cuando el nombre lleva el del producto
+especie(){ case "$1" in
+  cebadilla) echo "cebadilla criolla";; mostaza) echo "mostaza de cobertura";; rabano) echo "rábano de cobertura";;
+  raigras-perenne) echo "raigrás perenne";; vicia-villosa) echo "vicia villosa";; trebol-blanco-zapican) echo "trébol blanco";;
+  triticale-barbol) echo "triticale de ciclo intermedio";; triticale-ona) echo "triticale forrajero de ciclo largo";;
  esac; }
 
-# carpeta de la página: el id de la ficha, salvo que lleve el nombre de un cultivar
+# carpeta de la página: el id de la ficha, o la especie cuando el id es largo
 pagina(){ case "$1" in trebol-blanco-zapican) echo trebol-blanco;; triticale-barbol) echo triticale-ciclo-intermedio;; triticale-ona) echo triticale-ciclo-largo;; *) echo "$1";; esac; }
 
 # ---------- páginas de producto (desde la ficha) ----------
@@ -117,7 +117,8 @@ generar_producto(){
   dosis=$(awk '/<div class="dosis">/{on=1;n=0} on{print; n+=gsub(/<div/,"&"); n-=gsub(/<\/div>/,"&"); if(n<=0){on=0}}' "$f" | sed 's/ style="[^"]*"//g')
 
   local pg; pg=$(pagina "$id"); local url="${BASE}${pg}/" t d img="" ldimg=""
-  if [ -n "$dosis" ]; then t="${nom}: ambientes y kilos por hectárea según el INTA · FAN Seeds"; else t="${nom}: semilla y ficha técnica · FAN Seeds"; fi
+  local esp; esp=$(especie "$id"); if [ -n "$esp" ] && ! grep -qi "^${esp}" <<< "$nom"; then esp=" ${esp},"; else esp=""; fi
+  if [ -n "$dosis" ]; then t="${nom}:${esp} ambientes y kilos por hectárea según el INTA · FAN Seeds"; else t="${nom}:${esp} semilla y ficha técnica · FAN Seeds"; fi
   d=$(corto "${nom}${tipo:+ (${tipo,})}. ${para}")
   if [ -f "$DIR/media/producto/${id}-800.jpg" ]; then img="../media/producto/${id}-800.jpg"; ldimg=",\"image\":\"${BASE}media/producto/${id}-800.jpg\""; fi
   local ld="<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"$(json_esc "$nom")\",\"description\":\"$(json_esc "$para")\",\"brand\":{\"@type\":\"Brand\",\"name\":\"FAN Seeds\"},\"category\":\"Semillas\"${ldimg},\"url\":\"${url}\",\"manufacturer\":{\"@id\":\"https://www.fanseeds.com/#empresa\"}}</script>"
