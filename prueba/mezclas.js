@@ -2,6 +2,7 @@
    Cada componente lleva la dosis EN MEZCLA (kg/ha) solo con el dato del INTA para esa mezcla (decisión de Abel, 20/12);
    si no hay dato, dosis:null y la pantalla pide cargarla («consultá al técnico»).
    amb: Loma, Media loma, Bajo dulce, Bajo alcalino (tabla de ambientes del catálogo), o Verdeo / Cobertura.
+   dosis: lo que se precarga en el presupuesto (punto medio del rango, o el dato que indica ref); rango y ref se muestran al lado.
    Las recomendaciones técnicas salen del manejo de cada producto del sitio. */
 window.FS_MEZCLAS = {
   revisado: '2026-12-20',
@@ -19,14 +20,14 @@ window.FS_MEZCLAS = {
            {p:'trebol-rojo',dosis:3.5,rango:'3–4',fuente:'3–4 kg/ha en mezcla sin alfalfa. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'}],
      base:'INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001: mezcla para lomas sin alfalfa, sin el raigrás perenne, porque el INTA aconseja no pasar de 3 especies (INTA EEA Cuenca del Salado · Borrajo, 2026)',
      recs:['Sembrá en otoño temprano para que las gramíneas se implanten antes del frío.','Semillas chicas: no más de 1,5 a 2 cm de profundidad.','Inoculá el trébol rojo con su rizobio.']},
-    {id:'bajo-dulce', nom:'Festuca alta con trébol blanco y lotus', amb:['Bajo dulce','Media loma'], uso:'Pastura persistente para bajos sin sales',
+    {id:'bajo-dulce', nom:'Festuca alta con trébol blanco y lotus', amb:['Bajo dulce','Media loma'], uso:'Pastura persistente para bajos sin sales', aviso:'Kilos del INTA para media loma con drenaje difícil, el ambiente más cercano a bajo dulce.',
      comp:[{p:'festuca',dosis:9,rango:'8–10',fuente:'8–10 kg/ha en mezcla de media loma con drenaje difícil. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'},
            {p:'trebol-blanco-zapican',dosis:1,fuente:'1 kg/ha en mezcla de media loma con drenaje difícil. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'},
            {p:'lotus-tenuis',dosis:2.5,rango:'2–3',fuente:'2–3 kg/ha en mezcla de media loma con drenaje difícil. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'}],
      base:'INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001 (mezcla de media loma con drenaje difícil, la más cercana a bajo dulce, sin el agropiro, que es para suelos con pH alto)',
      recs:['Pedí semilla de festuca analizada por festucosis (endófito).','Si el agua queda muchas semanas, el lotus tenuis sostiene la pastura.','Implantación lenta del lotus: controlá malezas el primer año.']},
     {id:'bajo-alcalino', nom:'Agropiro con lotus tenuis', amb:['Bajo alcalino'], uso:'Pastura para bajos salinos o alcalinos',
-     comp:[{p:'agropiro',dosis:30,rango:'25–35',fuente:'25–35 kg/ha. INTA EEA Cuenca del Salado · Borrajo, «Agropiro para la Cuenca del Salado», sin fecha (25 kg/ha); INTA EEA Balcarce · Agnusdei y otros, «Más producción de carne, menos riesgo y más flexibilidad con pasturas perennes en suelos bajos. Guía práctica», sin fecha (30–35 kg/ha). Dato de la Cuenca del Salado'},
+     comp:[{p:'agropiro',dosis:25,rango:'25–35',ref:'Borrajo: 25 · Agnusdei: 30–35 kg/ha. Precargado: 25, el dato de Borrajo',fuente:'25–35 kg/ha. INTA EEA Cuenca del Salado · Borrajo, «Agropiro para la Cuenca del Salado», sin fecha (25 kg/ha); INTA EEA Balcarce · Agnusdei y otros, «Más producción de carne, menos riesgo y más flexibilidad con pasturas perennes en suelos bajos. Guía práctica», sin fecha (30–35 kg/ha). Dato de la Cuenca del Salado'},
            {p:'lotus-tenuis',dosis:2.5,rango:'2–3',fuente:'2–3 kg/ha con agropiro. INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001. Dato de la Cuenca del Salado'}],
      base:'INTA EEA Balcarce · Castaño, «Pasturas y mezclas más adecuadas para la Cuenca del Salado», 2001 (bajos salinos); INTA EEA Cuenca del Salado · Borrajo, sin fecha (agropiro)',
      recs:['Hacé un análisis de suelo: conductividad y pH definen la especie que va a persistir.','Pastoreá el agropiro antes de que encañe para mantener la calidad.']},

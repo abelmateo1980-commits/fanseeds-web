@@ -589,7 +589,9 @@ body[data-v=herr] .herr-cab+.band{padding-top:clamp(20px,3vw,40px)}
 .mz-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
 .mz-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--linea);box-shadow:var(--sombra)}
 .mz-card h3{font:700 21px/1.2 var(--f-tit);color:var(--titulo);margin:0}.mz-amb{font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.mz-uso{margin:0;color:var(--soft)}.mz-card h4{margin:6px 0 0;font-size:15px}
+.mz-uso{margin:0;color:var(--soft)}
+.mz-aviso{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--verde);background:rgba(0,0,0,.03);font-size:15px;line-height:1.45}
+td small.pr-ref{white-space:normal;max-width:220px}.mz-card h4{margin:6px 0 0;font-size:15px}
 .mz-comp{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--linea)}.mz-comp li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.mz-comp a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}.mz-comp b{text-align:right;max-width:60%}.mz-comp b.mz-cons{white-space:nowrap}
 .mz-recs{margin:0;padding-left:18px;font-size:15px}.mz-card details{font-size:14px;color:var(--soft)}.mz-card summary{cursor:pointer;color:var(--link)}
 .mz-card .boton{margin-top:auto;align-self:flex-start}
@@ -1167,7 +1169,7 @@ input,select,textarea,button{font-family:var(--f-txt)}
 
 <script src="guia-reglas.js?v=5"></script>
 <script src="precios-productor.js?v=6"></script>
-<script src="mezclas.js?v=13"></script>
+<script src="mezclas.js?v=14"></script>
 <script src="zona-rec.js?v=12" defer></script>
 <script>
 {
@@ -1682,7 +1684,7 @@ function pintarMezclas(){
  const ls=FM.mezclas.filter(m=>PR.amb==='Todas'||m.amb.includes(PR.amb));
  $('mz-lista').innerHTML=ls.map(m=>`<article class="mz-card">
   <span class="mz-amb">${m.amb.join(' · ')}</span>
-  <h3>${esc(m.nom)}</h3><p class="mz-uso">${esc(m.uso)}</p>
+  <h3>${esc(m.nom)}</h3><p class="mz-uso">${esc(m.uso)}</p>${m.aviso?`<p class="mz-aviso">${esc(m.aviso)}</p>`:''}
   <ul class="mz-comp">${m.comp.map(c=>`<li><a href="#${c.p}">${esc(nomProd(c.p))}</a>${c.rango||c.dosis!=null?'<b>'+(c.rango?c.rango+' kg/ha'+(c.sem?' '+c.sem:''):nf(c.dosis,c.dosis%1?1:0)+' kg/ha')+'</b>':'<b class="mz-cons">consultá al técnico</b>'}</li>`).join('')}</ul>
   <h4>Recomendaciones técnicas</h4><ul class="mz-recs">${m.recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
   <details><summary>De dónde sale</summary><p>${esc(m.base)}.</p><ul>${m.comp.map(c=>`<li>${esc(nomProd(c.p))}: ${esc(c.fuente)}</li>`).join('')}</ul></details>
@@ -1702,7 +1704,7 @@ function pintarPresu(){
  const rs=prCalc();
  $('pr-filas').innerHTML=rs.length?rs.map((r,i)=>`<tr>
   <td><select data-i="${i}" data-k="cod" aria-label="Producto">${opcs(r.f.cod)}</select><small>${esc(r.it?r.it.bolsa:'')}</small></td>
-  <td><input data-i="${i}" data-k="dosis" inputmode="decimal" value="${esc(String(r.f.dosis??'').replace('.',','))}" placeholder="${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}" aria-label="Dosis por hectárea"><small>${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}</small></td>
+  <td><input data-i="${i}" data-k="dosis" inputmode="decimal" value="${esc(String(r.f.dosis??'').replace('.',','))}" placeholder="${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}" aria-label="Dosis por hectárea"><small>${r.it&&r.it.sem?'bolsas/ha':'kg/ha'}</small>${r.f.ref?`<small class="pr-ref">${esc(r.f.ref)}</small>`:''}</td>
   <td>${r.agot?'<span class="pr-falta">Sin stock: consultá</span>':r.falta?'<span class="pr-falta">Cargá la dosis</span>':(r.it.sem&&Math.abs(r.tot-r.bolsas)<1e-9)?`${nf(r.bolsas)} ${r.bolsas===1?'bolsa':'bolsas'}`:`${nf(r.tot,r.it.sem?1:0)} ${r.it.sem?'bolsas':'kg'}<small>${nf(r.bolsas)} ${r.bolsas===1?'bolsa':'bolsas'}</small>`}</td>
   <td class="pr-num">${r.falta?'–':'US$ '+nf(r.sub)}</td>
   <td><button type="button" class="pr-x" data-x="${i}" aria-label="Quitar">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="pr-vacio">Elegí una mezcla o agregá productos.</td></tr>';
@@ -1714,7 +1716,7 @@ function pintarPresu(){
  prGuardar();if(window.fsMailContacto)fsMailContacto();
 }
 function cargarMezcla(id){const m=FM.mezclas.find(x=>x.id===id);if(!m)return;
- PR.filas=m.comp.map(c=>{const it=precioProd(c.p);return it?{cod:it.cod,dosis:c.dosis??''}:null}).filter(Boolean);
+ PR.filas=m.comp.map(c=>{const it=precioProd(c.p);return it?{cod:it.cod,dosis:c.dosis??'',ref:c.ref||(c.rango?'INTA: '+c.rango+' kg/ha':c.dosis!=null?'INTA: '+String(c.dosis).replace('.',',')+' kg/ha':'')}:null}).filter(Boolean);
  pintarPresu();$('presupuesto-calc').scrollIntoView({block:'start'});}
 function agregarProd(id){const it=precioProd(id);if(!it)return;
  const pp=byId[id],dd=pp&&!it.sem?vals(pp,modoDe(pp)).dens:null;
@@ -1723,11 +1725,11 @@ function agregarProd(id){const it=precioProd(id);if(!it)return;
 $('mz-filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-amb]');if(!b)return;PR.amb=b.dataset.amb;prGuardar();pintarMezclas()});
 $('mz-lista').addEventListener('click',e=>{const b=e.target.closest('button[data-mz]');if(b)cargarMezcla(b.dataset.mz)});
 $('pr-ha').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));PR.ha=v>0?v:0;pintarPresu()});
-$('pr-filas').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;PR.filas[+t.dataset.i][t.dataset.k]=t.value;pintarPresu()});
+$('pr-filas').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;const fi=PR.filas[+t.dataset.i];fi[t.dataset.k]=t.value;if(t.dataset.k==='cod')delete fi.ref;pintarPresu()});
 $('pr-filas').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(b){PR.filas.splice(+b.dataset.x,1);pintarPresu()}});
 $('pr-agregar').addEventListener('click',()=>{PR.filas.push({cod:FP.items[0].cod,dosis:''});pintarPresu()});
 $('pr-copiar').addEventListener('click',async()=>{const t=$('pr-txt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('pr-copiar').textContent='Copiado';setTimeout(()=>$('pr-copiar').textContent='Copiar presupuesto',1600)});
-const notaPresu=()=>(FP.vivo===false?`Precios de referencia al ${fechaL(FP.leida)}. Pedí presupuesto para la lista vigente. Son`:`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}:`)+` de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Las dosis son referencias del catálogo; ajustalas con tu técnico.`;
+const notaPresu=()=>(FP.vivo===false?`Precios de referencia al ${fechaL(FP.leida)}. Pedí presupuesto para la lista vigente. Son`:`Precios de la lista ${FP.lista} al ${fechaL(FP.leida)}:`)+` de contado, en dólares, por bolsa y sin IVA (se suma el ${FP.iva} %). Las bolsas se redondean hacia arriba. Es un presupuesto orientativo: el precio y la disponibilidad se confirman al cotizar. Al presupuestar una mezcla, cada dosis se precarga con el punto medio del rango del INTA, que se muestra al lado (salvo donde se indica otro dato); ajustalas con tu técnico.`;
 $('pr-nota').textContent=notaPresu();
 // en la ficha del producto: precio y acceso al presupuesto
 const _pintarPlan=pintarPlan;
