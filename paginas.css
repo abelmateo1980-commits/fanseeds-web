@@ -1,0 +1,60 @@
+/* Páginas estáticas de producto y de zona (las genera herramientas/generar-paginas.sh) */
+@font-face{font-family:"Atkinson";src:url(fuentes/atkinson-next-latin.woff2) format("woff2");font-display:swap;font-weight:200 800}
+@font-face{font-family:"Sora";src:url(fuentes/sora-latin.woff2) format("woff2");font-display:swap;font-weight:100 800}
+:root{--verde:#007046;--hondo:#08261a;--oro:#FDBA2D;--ink:#231F20;--soft:#50565c;--linea:#dfe3e0;--fondo:#f5f7f4}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.6 "Atkinson",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--verde)}
+.pg-barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:var(--verde)}
+.pg-barra img{display:block;height:34px;width:auto}
+.pg-volver{color:#fff;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.pg-volver:hover{text-decoration:underline}
+.pg{max-width:860px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 48px}
+.pg-migas{font-size:14px;color:var(--soft);margin-bottom:12px}
+.pg h1{font:800 clamp(30px,5vw,46px)/1.08 "Sora",sans-serif;letter-spacing:-.03em;color:var(--hondo);margin:0 0 8px}
+.pg h2{font:700 clamp(22px,3vw,28px)/1.2 "Sora",sans-serif;color:var(--hondo);margin:36px 0 10px;letter-spacing:-.02em}
+.pg-tipo{color:var(--soft);font-weight:700;margin:0 0 6px}
+.pg-lead{font-size:19px;margin:6px 0 14px}
+.pg-chips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.pg-chips li{background:var(--fondo);border:1px solid var(--linea);border-radius:999px;padding:4px 12px;font-size:15px}
+.pg-foto{width:100%;height:auto;border-radius:14px;display:block;margin:8px 0 4px}
+.pg-partidos{color:var(--soft)}
+.pg-ambs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pg-ambs a{border:1px solid var(--verde);border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.pg-contacto{margin-top:36px;padding:20px;border-radius:14px;background:var(--fondo);border:1px solid var(--linea)}
+.pg-contacto p{margin:0 0 12px}
+.pg-wa{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--oro);color:var(--hondo);font-weight:800;text-decoration:none}
+.pg-wa:hover{filter:brightness(.95)}
+.pg-pie{padding:20px clamp(16px,4vw,48px);border-top:1px solid var(--linea);color:var(--soft);font-size:15px;text-align:center}
+/* bloques que vienen de la ficha */
+.dosis{margin:12px 0;padding:14px 16px;border:1px solid var(--linea);border-radius:12px}
+.dosis .mezcla{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.dosis .mezcla span{font-weight:700}
+.leyenda{font-size:14px;color:var(--soft)}
+/* tarjetas de zona (las mismas clases de zona-rec.js) */
+.pg-amb{border-top:2px solid var(--linea);margin-top:28px}
+.pg-amb dl{margin:0}
+.rz-resumen{font-size:18px}
+.rz-fila{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--linea)}
+.rz-fila dt{font-weight:800;color:var(--hondo)}
+.rz-fila dd{margin:0}
+@media(max-width:620px){.rz-fila{grid-template-columns:minmax(0,1fr)}}
+.rz-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rz-chip{border:1px solid var(--linea);border-radius:999px;padding:2px 10px;font-size:15px;background:var(--fondo)}
+a.rz-chip{text-decoration:none}
+.rz-grupo{font-weight:700;margin:6px 0 2px}
+.rz-dosis{margin:0 0 6px;padding-left:20px}
+.rz-n{color:var(--soft)}
+.rz-nota{font-size:15px;color:var(--soft);margin:4px 0}
+.rz-sin{color:var(--soft);font-style:italic}
+.rz-otra,.rz-fan{font-size:14px;color:var(--soft)}
+.rz-tec{font-weight:700}
+.rz-aviso{padding:10px 14px;border-radius:10px;background:#fff7e0}
+.rz-mas summary{cursor:pointer;font-weight:700;text-decoration:underline;padding:6px 0}
+.rz-fuentes{font-size:14px;color:var(--soft)}
+.rz-fuentes ol{padding-left:22px}
+.rz-cierre{font-size:14px;color:var(--soft)}
+sup a{text-decoration:none}
+/* zonas con regiones (Sudoeste): un h2 por región y un h3 por ambiente */
+.pg-reg{margin-top:40px;padding-top:4px;border-top:4px solid var(--verde)}
+.pg h3{font:700 21px/1.25 "Sora",sans-serif;color:var(--hondo);margin:24px 0 8px}
