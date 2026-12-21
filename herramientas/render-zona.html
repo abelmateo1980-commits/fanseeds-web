@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Generador: tarjetas de una zona</title>
+</head>
+<body>
+<!-- Lo usa herramientas/generar-paginas.sh con Edge sin ventana (--dump-dom).
+     Carga zona-rec.js, elige un partido de la zona, recorre los cuatro ambientes
+     y deja en #salida el HTML de cada tarjeta, igual al que ve el productor en la web. -->
+<div id="rz"></div>
+<div id="salida"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const s=document.createElement('script');s.src=q.get('js')||'../prueba/zona-rec.js';
+s.onload=()=>{
+ const p=document.getElementById('rz-partido'),out=document.getElementById('salida');
+ const pon=v=>{p.value=v;p.dispatchEvent(new Event('input'));p.dispatchEvent(new Event('change'))};
+ pon(q.get('partido')||'Chascomús');
+ /* partidos de la zona: los que muestran el mismo título de zona */
+ const zona=t=>{const h=document.querySelector('#rz-res h3');return h?h.textContent.split(' · ')[0]:''};
+ document.querySelector('#rz-amb [data-a="loma"]').click();const z=zona();
+ const partidos=[...document.querySelectorAll('#rz-partidos option')].map(o=>o.value).filter(v=>{pon(v);return zona()===z});
+ pon(q.get('partido')||'Chascomús');
+ let html=`<div data-zona="${z}" data-partidos="${partidos.join('|')}">`;
+ for(const [a,n] of [['loma','Loma'],['media','Media loma'],['dulce','Bajo dulce'],['alc','Bajo alcalino']]){
+  document.querySelector(`#rz-amb [data-a="${a}"]`).click();
+  const t=document.querySelector('#rz-res .rz-tarj');
+  html+=`<section data-amb="${a}" data-nombre="${n}">${t.innerHTML.replace(/rz-f-/g,'rz-f-'+a+'-')}</section>`;
+ }
+ out.innerHTML=html+'</div>';
+ document.getElementById('rz').remove();
+};
+document.body.append(s);
+</script>
+</body>
+</html>
