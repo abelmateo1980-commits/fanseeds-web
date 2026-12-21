@@ -33,14 +33,18 @@ s.onload=()=>{
   if(t.classList.contains('rz-vacio')){sinDato.push(v);continue}
   const reg=h.length>2?h[1]:'';
   const vecino=!!t.querySelector('.rz-aviso');
-  if(!regiones.has(reg)||(regiones.get(reg).vecino&&!vecino))regiones.set(reg,{partido:v,vecino});
+  if(!regiones.has(reg)||(regiones.get(reg).vecino&&!vecino))regiones.set(reg,{partido:v,vecino,vecinos:(regiones.get(reg)||{}).vecinos||[]});
+  if(vecino)regiones.get(reg).vecinos.push(v);
  }
+ /* partidos que usan los datos de la región más cercana (en la web, el aviso VECINO) */
+ const yLista=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];
  const varias=regiones.size>1;
  let html='',nav='';
- for(const [reg,{partido}] of regiones){
+ for(const [reg,{partido,vecinos}] of regiones){
   pon(partido);
   const pre=varias?slug(reg)+'-':'';
-  if(varias){html+=`<section class="pg-reg" id="${slug(reg)}"><h2>${esc(reg)}</h2>`;nav+=`<a href="#${slug(reg)}">${esc(reg)}</a>`}
+  const aviso=vecinos.length?`<p class="rz-aviso">${esc(yLista(vecinos))}: todavía no tenemos datos propios del INTA; estos son los más cercanos. Las condiciones de tu partido pueden ser distintas.</p>`:'';
+  if(varias){html+=`<section class="pg-reg" id="${slug(reg)}"><h2>${esc(reg)}</h2>${aviso}`;nav+=`<a href="#${slug(reg)}">${esc(reg)}</a>`}
   for(const [a,n] of AMBS){
    amb(a);const t=tarj();
    t.querySelector('h3').remove();

@@ -5,7 +5,8 @@
 # Escribe <destino>/<id>/index.html, <destino>/zona/<slug>/index.html, <destino>/sitemap.xml
 # y actualiza en <destino>/index.html los bloques entre marcas (enlaces y JSON-LD de la empresa).
 #
-# Uso:  bash herramientas/generar-paginas.sh prueba      (por ahora, solo prueba)
+# Uso:  bash herramientas/generar-paginas.sh prueba   (con noindex, en /prueba/)
+#       bash herramientas/generar-paginas.sh raiz     (la web publicada; solo con el OK de Abel)
 # No escribe nada a mano: si cambia una ficha o zona-rec.js, se vuelve a correr.
 set -euo pipefail
 
@@ -14,8 +15,10 @@ RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
 if [ "$DESTINO" = "prueba" ]; then
   DIR="prueba"; BASE="https://www.fanseeds.com/prueba/"; ROBOTS='<meta name="robots" content="noindex, nofollow">'
+elif [ "$DESTINO" = "raiz" ]; then
+  DIR="."; BASE="https://www.fanseeds.com/"; ROBOTS=""
 else
-  echo "Por ahora el generador solo escribe en prueba." >&2; exit 1
+  echo "Destino: prueba o raiz." >&2; exit 1
 fi
 
 # todas las fichas, en el orden del directorio
@@ -139,7 +142,8 @@ generar_producto(){
     if [ -n "$dosis" ]; then echo "<p>Kilos por hectárea del INTA, con su fuente.</p>"; echo "$dosis"; else echo "$sin"; fi
     echo "<h2>Cuándo sembrar y manejo</h2>"
     if [ -n "$manejo" ]; then echo "<ul>"; echo "$manejo"; echo "</ul>"; else echo "$sin"; fi
-    echo "<h2>Qué sembrar en tu zona</h2><p>Ambiente por ambiente, con los datos del INTA: $(enlaces_zonas "../").</p>"
+    # maíz y sorgo (fan-*): las zonas son de pasturas, no van
+    [[ "$id" == fan-* ]] || echo "<h2>Qué sembrar en tu zona</h2><p>Ambiente por ambiente, con los datos del INTA: $(enlaces_zonas "../").</p>"
     echo "<h2>Ficha técnica</h2><p><a href=\"../fichas/${id}.html\">Ver la ficha técnica de ${nom}</a> · <a href=\"../fichas/pdf/${id}.pdf\">Descargar la ficha en PDF</a></p>"
     echo "<div class=\"pg-contacto\"><p>¿Querés saber si ${nom} va en tu lote? Mandanos tu zona y un técnico de FAN Seeds te orienta.</p>$(boton_wa "Hola FAN Seeds, quiero consultar por ${nom}")</div>"
     pie
@@ -149,7 +153,7 @@ generar_producto(){
 # ---------- página de zona (desde zona-rec.js) ----------
 generar_zona(){
   local slug="${1%%|*}" resto="${1#*|}"; local zona="${resto%%|*}" frase="${resto#*|}" tmp; tmp="$(mktemp)"
-  local u="file:///$(pwd -W)/herramientas/render-zona.html?js=../${DIR}/zona-rec.js&zona=$(url_enc "$zona")"
+  local u="file:///$(pwd -W)/herramientas/render-zona.html?js=../${DIR#./}${DIR:+/}zona-rec.js&zona=$(url_enc "$zona")"
   timeout 120 "$EDGE" --headless=new --disable-gpu --allow-file-access-from-files --virtual-time-budget=20000 --dump-dom "$u" 2>/dev/null > "$tmp"
   grep -q 'class="pg-amb" id="[a-z0-9-]*alc"' "$tmp" || { echo "Edge no devolvió las tarjetas de $zona" >&2; exit 1; }
   local y='s/|/, /g; s/, \([^,]*\)$/ y \1/'
@@ -204,6 +208,7 @@ reemplazar_bloque "$DIR/index.html" "ld-empresa" "$ORG_LD"
   echo "  <url><loc>${BASE}</loc><lastmod>${HOY}</lastmod></url>"
   for p in "${PRODUCTOS[@]}"; do echo "  <url><loc>${BASE}$(pagina "$p")/</loc><lastmod>${HOY}</lastmod></url>"; done
   for z in "${ZONAS[@]}"; do echo "  <url><loc>${BASE}zona/${z%%|*}/</loc><lastmod>${HOY}</lastmod></url>"; done
+  for p in "${PRODUCTOS[@]}"; do echo "  <url><loc>${BASE}fichas/${p}.html</loc><lastmod>${HOY}</lastmod></url>"; done
   echo '</urlset>'
 } > "$DIR/sitemap.xml"
 echo "sitemap: $DIR/sitemap.xml"
