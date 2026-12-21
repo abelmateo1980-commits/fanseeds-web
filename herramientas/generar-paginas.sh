@@ -189,16 +189,17 @@ generar_zona(){
 reemplazar_bloque(){ # $1 archivo  $2 marca  $3 contenido
   local f="$1" m="$2" c="$3"
   grep -q "<!-- ${m}:inicio -->" "$f" || { echo "Falta la marca ${m} en $f" >&2; exit 1; }
-  C="$c" perl -0pi -e 's/(<!-- '"$m"':inicio -->).*?(<!-- '"$m"':fin -->)/$1\n$ENV{C}\n$2/s' "$f"
+  C="$c" perl -0pi -e 's/(<!-- '"$m"':inicio -->).*?(<!-- '"$m"':fin -->)/$1."\n".($ENV{C} eq "" ? "" : "$ENV{C}\n").$2/se' "$f"
 }
 
 for p in "${PRODUCTOS[@]}"; do generar_producto "$p"; done
 echo "productos: ${#PRODUCTOS[@]}"
 for z in "${ZONAS[@]}"; do generar_zona "$z"; done
 
-LP=""; for p in "${PRODUCTOS[@]}"; do n=$(nombre "$p"); LP+="${LP:+ · }<a href=\"$(pagina "$p")/\">${n}</a>"; done
-reemplazar_bloque "$DIR/index.html" "paginas-producto" "<p class=\"paginas-seo\">Páginas de producto: ${LP}</p>"
-reemplazar_bloque "$DIR/index.html" "paginas-zona" "<p class=\"paginas-seo\">Por zona, ambiente por ambiente: $(enlaces_zonas "")</p>"
+# la portada no lleva listas de enlaces (pedido de Abel, 21/12): las páginas se encuentran por sitemap.xml.
+# Se vacían los bloques, sin ocultarlos con CSS.
+reemplazar_bloque "$DIR/index.html" "paginas-producto" ""
+reemplazar_bloque "$DIR/index.html" "paginas-zona" ""
 reemplazar_bloque "$DIR/index.html" "ld-empresa" "$ORG_LD"
 
 # ---------- sitemap ----------
