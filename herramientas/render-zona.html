@@ -7,29 +7,50 @@
 </head>
 <body>
 <!-- Lo usa herramientas/generar-paginas.sh con Edge sin ventana (--dump-dom).
-     Carga zona-rec.js, elige un partido de la zona, recorre los cuatro ambientes
-     y deja en #salida el HTML de cada tarjeta, igual al que ve el productor en la web. -->
+     Carga zona-rec.js, recorre todos los partidos para saber cuáles son de la zona pedida
+     (y, si la zona se divide en regiones, de qué región), y para cada región recorre los cuatro
+     ambientes. Deja en #salida el HTML de cada tarjeta, igual al que ve el productor en la web. -->
 <div id="rz"></div>
 <div id="salida"></div>
 <script>
-const q=new URLSearchParams(location.search);
+const q=new URLSearchParams(location.search),ZONA=q.get('zona');
+const AMBS=[['loma','Loma'],['media','Media loma'],['dulce','Bajo dulce'],['alc','Bajo alcalino']];
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const s=document.createElement('script');s.src=q.get('js')||'../prueba/zona-rec.js';
 s.onload=()=>{
  const p=document.getElementById('rz-partido'),out=document.getElementById('salida');
  const pon=v=>{p.value=v;p.dispatchEvent(new Event('input'));p.dispatchEvent(new Event('change'))};
- pon(q.get('partido')||'Chascomús');
- /* partidos de la zona: los que muestran el mismo título de zona */
- const zona=t=>{const h=document.querySelector('#rz-res h3');return h?h.textContent.split(' · ')[0]:''};
- document.querySelector('#rz-amb [data-a="loma"]').click();const z=zona();
- const partidos=[...document.querySelectorAll('#rz-partidos option')].map(o=>o.value).filter(v=>{pon(v);return zona()===z});
- pon(q.get('partido')||'Chascomús');
- let html=`<div data-zona="${z}" data-partidos="${partidos.join('|')}">`;
- for(const [a,n] of [['loma','Loma'],['media','Media loma'],['dulce','Bajo dulce'],['alc','Bajo alcalino']]){
-  document.querySelector(`#rz-amb [data-a="${a}"]`).click();
-  const t=document.querySelector('#rz-res .rz-tarj');
-  html+=`<section data-amb="${a}" data-nombre="${n}">${t.innerHTML.replace(/rz-f-/g,'rz-f-'+a+'-')}</section>`;
+ const amb=a=>document.querySelector(`#rz-amb [data-a="${a}"]`).click();
+ const tarj=()=>document.querySelector('#rz-res .rz-tarj');
+ amb('loma');
+ /* título de la tarjeta: «Zona · Ambiente» o «Zona · Región · Ambiente» */
+ const partidos=[],sinDato=[],regiones=new Map();
+ for(const o of document.querySelectorAll('#rz-partidos option')){
+  const v=o.value;pon(v);const t=tarj();if(!t)continue;
+  const h=t.querySelector('h3').textContent.split(' · ');if(h[0]!==ZONA)continue;
+  partidos.push(v);
+  if(t.classList.contains('rz-vacio')){sinDato.push(v);continue}
+  const reg=h.length>2?h[1]:'';
+  const vecino=!!t.querySelector('.rz-aviso');
+  if(!regiones.has(reg)||(regiones.get(reg).vecino&&!vecino))regiones.set(reg,{partido:v,vecino});
  }
- out.innerHTML=html+'</div>';
+ const varias=regiones.size>1;
+ let html='',nav='';
+ for(const [reg,{partido}] of regiones){
+  pon(partido);
+  const pre=varias?slug(reg)+'-':'';
+  if(varias){html+=`<section class="pg-reg" id="${slug(reg)}"><h2>${esc(reg)}</h2>`;nav+=`<a href="#${slug(reg)}">${esc(reg)}</a>`}
+  for(const [a,n] of AMBS){
+   amb(a);const t=tarj();
+   t.querySelector('h3').remove();
+   const H=varias?'h3':'h2';
+   html+=`<section class="pg-amb" id="${pre}${a}"><${H}>${n}</${H}>${t.innerHTML.replace(/rz-f-/g,'rz-f-'+pre+a+'-')}</section>`;
+   if(!varias)nav+=`<a href="#${a}">${n}</a>`;
+  }
+  if(varias)html+='</section>';
+ }
+ out.innerHTML=`<div id="datos" data-partidos="${esc(partidos.join('|'))}" data-sindato="${esc(sinDato.join('|'))}"></div><nav class="pg-ambs" aria-label="${varias?'Regiones':'Ambientes'}">${nav}</nav>${html}`;
  document.getElementById('rz').remove();
 };
 document.body.append(s);

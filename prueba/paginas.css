@@ -55,3 +55,6 @@ a.rz-chip{text-decoration:none}
 .rz-fuentes ol{padding-left:22px}
 .rz-cierre{font-size:14px;color:var(--soft)}
 sup a{text-decoration:none}
+/* zonas con regiones (Sudoeste): un h2 por región y un h3 por ambiente */
+.pg-reg{margin-top:40px;padding-top:4px;border-top:4px solid var(--verde)}
+.pg h3{font:700 21px/1.25 "Sora",sans-serif;color:var(--hondo);margin:24px 0 8px}

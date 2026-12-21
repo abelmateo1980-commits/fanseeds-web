@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Genera páginas estáticas para Google desde los datos que ya están en la web:
-#   - producto: la ficha técnica (fichas/<id>.html)
+#   - producto: la ficha técnica (fichas/<id>.html), una página por ficha
 #   - zona: las tarjetas de «Qué sembrar en tu zona» (zona-rec.js), renderizadas con Edge sin ventana
 # Escribe <destino>/<id>/index.html, <destino>/zona/<slug>/index.html, <destino>/sitemap.xml
 # y actualiza en <destino>/index.html los bloques entre marcas (enlaces y JSON-LD de la empresa).
@@ -18,8 +18,16 @@ else
   echo "Por ahora el generador solo escribe en prueba." >&2; exit 1
 fi
 
-PRODUCTOS=(alfalfa-victoria festuca)
-ZONAS=("cuenca-del-salado|Chascomús")
+# todas las fichas, en el orden del directorio
+PRODUCTOS=(); for f in "$DIR"/fichas/*.html; do PRODUCTOS+=("$(basename "$f" .html)"); done
+# zona: carpeta | nombre en zona-rec.js | cómo se nombra en una frase
+ZONAS=(
+  "norte|Norte de Buenos Aires|el norte de Buenos Aires"
+  "oeste-arenoso|Oeste arenoso|el oeste arenoso de Buenos Aires"
+  "cuenca-del-salado|Cuenca del Salado|la Cuenca del Salado"
+  "sudeste|Sudeste|el sudeste de Buenos Aires"
+  "sudoeste|Sudoeste|el sudoeste de Buenos Aires"
+)
 EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 WA="5492352525552"
 HOY="$(date +%F)"
@@ -28,6 +36,12 @@ HOY="$(date +%F)"
 url_enc(){ perl -e '$s=shift;$s=~s/([^A-Za-z0-9\-_.~])/sprintf("%%%02X",ord($1))/ge;print $s' "$1"; }
 json_esc(){ perl -e '$s=shift;$s=~s/\\/\\\\/g;$s=~s/"/\\"/g;print $s' "$1"; }
 txt(){ sed -e 's/<[^>]*>//g' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+corto(){ perl -CSA -e '$s=shift;if(length($s)>158){$s=substr($s,0,155);$s=~s/\s+\S*$//;$s.="…"}print $s' "$1"; }
+# subtítulo de la ficha sin cultivares, eventos ni tecnologías de terceros: solo la categoría
+categoria(){ perl -CSA -e '
+  $t=shift; @p=grep { !/INTA|tecnolog|Shield|Bt11|GA21|MIR162|Plus|variedad identificada/i } split / · /,$t;
+  $t=join(" · ",@p);
+  print $t if $t=~/^(Gram|Alfalfa|Avena|Sorgo|Ma[ií]z|Leguminosa|Setaria|Cruc|R[aá]bano|Tr[eé]bol|Verdeo|Triticale)/;' "$1"; }
 
 ORG_LD=$(cat <<EOF
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.fanseeds.com/#empresa","name":"FAN Seeds","url":"https://www.fanseeds.com/","logo":"https://www.fanseeds.com/img/isotipo.png","description":"Semillas forrajeras, verdeos, sorgos, maíz y cultivos de servicio, con asesoramiento a campo. Base en Chacabuco.","address":{"@type":"PostalAddress","addressLocality":"Chacabuco","addressRegion":"Buenos Aires","addressCountry":"AR"},"telephone":"+54 9 2352 52-5552","email":"info@fanseeds.com","areaServed":"Región pampeana","contactPoint":{"@type":"ContactPoint","contactType":"ventas","telephone":"+54 9 2352 52-5552","url":"https://wa.me/${WA}"}}</script>
@@ -71,77 +85,95 @@ pie(){ cat <<EOF
 </html>
 EOF
 }
+enlaces_zonas(){ # $1 profundidad
+  local l="" z s n
+  for z in "${ZONAS[@]}"; do s="${z%%|*}"; n="${z#*|}"; n="${n%%|*}"; l+="${l:+ · }<a href=\"$1zona/${s}/\">${n}</a>"; done
+  echo "$l"
+}
+
+# nombre para las páginas: sin cultivares de terceros (ni su origen); el asterisco de la ficha es «inscripción en trámite»
+nombre(){ case "$1" in
+  cebadilla) echo "Cebadilla criolla";; mostaza) echo "Mostaza de cobertura";; rabano) echo "Rábano de cobertura";;
+  raigras-perenne) echo "Raigrás perenne";; trebol-blanco-zapican) echo "Trébol blanco";; vicia-villosa) echo "Vicia villosa";;
+  triticale-barbol) echo "Triticale de ciclo intermedio";; triticale-ona) echo "Triticale forrajero de ciclo largo";;
+  moha) echo "Moha";; tricepiro) echo "Tricepiro";;
+  *) grep -m1 "<h1" "$DIR/fichas/$1.html" | txt | sed "s/\*$//";;
+ esac; }
+
+# carpeta de la página: el id de la ficha, salvo que lleve el nombre de un cultivar
+pagina(){ case "$1" in trebol-blanco-zapican) echo trebol-blanco;; triticale-barbol) echo triticale-ciclo-intermedio;; triticale-ona) echo triticale-ciclo-largo;; *) echo "$1";; esac; }
 
 # ---------- páginas de producto (desde la ficha) ----------
 generar_producto(){
   local id="$1" f="$DIR/fichas/$1.html"
-  [ -f "$f" ] || { echo "Falta la ficha $f" >&2; exit 1; }
   local nom tipo para chips amb manejo dosis
-  nom=$(grep -m1 '<h1' "$f" | txt)
-  # el subtítulo solo si la ficha no lista cultivares (no se nombra genética ni su origen)
-  if grep -q 'class="cultivar"' "$f"; then tipo=""; else tipo=$(grep -m1 'class="tipo"' "$f" | txt); fi
+  nom=$(nombre "$id"); local tramite=""; grep -m1 "<h1" "$f" | grep -q "\*" && tramite=1
+  # sin cultivares, genética ni su origen: si la ficha lista cultivares no va el subtítulo
+  if grep -q 'class="cultivar"' "$f"; then tipo=""; else tipo=$(categoria "$(grep -m1 'class="tipo"' "$f" | txt)"); fi
   para=$(grep -m1 'class="para"' "$f" | txt)
-  chips=$(grep -m1 'class="chips"' "$f" | grep -o '<span>[^<]*</span>' | sed 's/<[^>]*>//g' | paste -sd'|' -)
+  chips=$(grep -m1 'class="chips"' "$f" | grep -o '<span>[^<]*</span>' | sed 's/<[^>]*>//g' | paste -sd'|' - || true)
   amb=$(grep -o '<tr><th>Ambientes</th><td>[^<]*</td>' "$f" | sed 's/.*<td>//;s/<\/td>//' || true)
   manejo=$(awk '/<ul class="manejo">/{on=1;next} on&&/<\/ul>/{on=0} on' "$f")
   dosis=$(awk '/<div class="dosis">/{on=1;n=0} on{print; n+=gsub(/<div/,"&"); n-=gsub(/<\/div>/,"&"); if(n<=0){on=0}}' "$f" | sed 's/ style="[^"]*"//g')
 
-  local url="${BASE}${id}/" t d
-  t="${nom}: semilla, ambientes y kilos por hectárea · FAN Seeds"
-  d="${nom}${tipo:+ (${tipo,})}. ${para}"; d="${d:0:300}"
-  local img="${BASE}media/producto/${id}-800.jpg"
-  local ld="<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"$(json_esc "$nom")\",\"description\":\"$(json_esc "$para")\",\"brand\":{\"@type\":\"Brand\",\"name\":\"FAN Seeds\"},\"category\":\"Semillas forrajeras\",\"image\":\"${img}\",\"url\":\"${url}\",\"manufacturer\":{\"@id\":\"https://www.fanseeds.com/#empresa\"}}</script>"
+  local pg; pg=$(pagina "$id"); local url="${BASE}${pg}/" t d img="" ldimg=""
+  if [ -n "$dosis" ]; then t="${nom}: ambientes y kilos por hectárea según el INTA · FAN Seeds"; else t="${nom}: semilla y ficha técnica · FAN Seeds"; fi
+  d=$(corto "${nom}${tipo:+ (${tipo,})}. ${para}")
+  if [ -f "$DIR/media/producto/${id}-800.jpg" ]; then img="../media/producto/${id}-800.jpg"; ldimg=",\"image\":\"${BASE}media/producto/${id}-800.jpg\""; fi
+  local ld="<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"$(json_esc "$nom")\",\"description\":\"$(json_esc "$para")\",\"brand\":{\"@type\":\"Brand\",\"name\":\"FAN Seeds\"},\"category\":\"Semillas\"${ldimg},\"url\":\"${url}\",\"manufacturer\":{\"@id\":\"https://www.fanseeds.com/#empresa\"}}</script>"
+  local sin='<p><span class="rz-sin">Sin dato todavía.</span> Consultá al técnico de FAN Seeds para tu zona.</p>'
 
-  mkdir -p "$DIR/$id"
+  mkdir -p "$DIR/$pg"
   {
     cabeza "$t" "$d" "$url" "../" "$ld"
     echo "<nav class=\"pg-migas\"><a href=\"../#semillas\">Semillas</a> › ${nom}</nav>"
     echo "<h1>${nom}</h1>"
     [ -n "$tipo" ] && echo "<p class=\"pg-tipo\">${tipo}</p>"
+    [ -n "$tramite" ] && echo "<p class=\"pg-tipo\">Inscripción en trámite.</p>"
     echo "<p class=\"pg-lead\">${para}</p>"
     if [ -n "$chips" ]; then echo "<ul class=\"pg-chips\">"; IFS='|' read -ra C <<< "$chips"; for c in "${C[@]}"; do echo "<li>$c</li>"; done; echo "</ul>"; fi
-    echo "<img class=\"pg-foto\" src=\"../media/producto/${id}-800.jpg\" alt=\"${nom}\" width=\"800\" height=\"600\" loading=\"lazy\">"
+    [ -n "$img" ] && echo "<img class=\"pg-foto\" src=\"${img}\" alt=\"${nom}\" width=\"800\" height=\"600\" loading=\"lazy\">"
     if [ -n "$amb" ]; then echo "<h2>En qué ambiente va</h2><p>${amb}.</p>"; fi
-    if [ -n "$dosis" ]; then echo "<h2>Cuántos kilos sembrar</h2><p>Kilos por hectárea del INTA, con su fuente.</p>"; echo "$dosis"; fi
-    echo "<h2>Cuándo sembrar y manejo</h2><ul>"; echo "$manejo"; echo "</ul>"
-    echo "<p>Para ver qué sembrar en cada ambiente de tu zona: <a href=\"../zona/cuenca-del-salado/\">Qué sembrar en la Cuenca del Salado</a>.</p>"
+    echo "<h2>Cuántos kilos sembrar</h2>"
+    if [ -n "$dosis" ]; then echo "<p>Kilos por hectárea del INTA, con su fuente.</p>"; echo "$dosis"; else echo "$sin"; fi
+    echo "<h2>Cuándo sembrar y manejo</h2>"
+    if [ -n "$manejo" ]; then echo "<ul>"; echo "$manejo"; echo "</ul>"; else echo "$sin"; fi
+    echo "<h2>Qué sembrar en tu zona</h2><p>Ambiente por ambiente, con los datos del INTA: $(enlaces_zonas "../").</p>"
     echo "<h2>Ficha técnica</h2><p><a href=\"../fichas/${id}.html\">Ver la ficha técnica de ${nom}</a> · <a href=\"../fichas/pdf/${id}.pdf\">Descargar la ficha en PDF</a></p>"
     echo "<div class=\"pg-contacto\"><p>¿Querés saber si ${nom} va en tu lote? Mandanos tu zona y un técnico de FAN Seeds te orienta.</p>$(boton_wa "Hola FAN Seeds, quiero consultar por ${nom}")</div>"
     pie
-  } > "$DIR/$id/index.html"
-  echo "producto: $DIR/$id/index.html"
+  } > "$DIR/$pg/index.html"
 }
 
 # ---------- página de zona (desde zona-rec.js) ----------
 generar_zona(){
-  local slug="${1%%|*}" partido="${1#*|}" tmp; tmp="$(mktemp)"
-  local u="file:///$(pwd -W)/herramientas/render-zona.html?js=../${DIR}/zona-rec.js&partido=$(url_enc "$partido")"
-  timeout 90 "$EDGE" --headless=new --disable-gpu --allow-file-access-from-files --virtual-time-budget=8000 --dump-dom "$u" 2>/dev/null > "$tmp"
-  grep -q '<section data-amb="alc"' "$tmp" || { echo "Edge no devolvió las tarjetas de $slug" >&2; exit 1; }
-  local zona partidos
-  zona=$(grep -o 'data-zona="[^"]*"' "$tmp" | head -1 | sed 's/data-zona="//;s/"$//')
-  partidos=$(grep -o 'data-partidos="[^"]*"' "$tmp" | head -1 | sed 's/data-partidos="//;s/"$//' | sed 's/|/, /g' | sed 's/, \([^,]*\)$/ y \1/')
+  local slug="${1%%|*}" resto="${1#*|}"; local zona="${resto%%|*}" frase="${resto#*|}" tmp; tmp="$(mktemp)"
+  local u="file:///$(pwd -W)/herramientas/render-zona.html?js=../${DIR}/zona-rec.js&zona=$(url_enc "$zona")"
+  timeout 120 "$EDGE" --headless=new --disable-gpu --allow-file-access-from-files --virtual-time-budget=20000 --dump-dom "$u" 2>/dev/null > "$tmp"
+  grep -q 'class="pg-amb" id="[a-z0-9-]*alc"' "$tmp" || { echo "Edge no devolvió las tarjetas de $zona" >&2; exit 1; }
+  local y='s/|/, /g; s/, \([^,]*\)$/ y \1/'
+  local partidos sindato
+  partidos=$(grep -o 'data-partidos="[^"]*"' "$tmp" | head -1 | sed 's/data-partidos="//;s/"$//' | sed "$y")
+  sindato=$(grep -o 'data-sindato="[^"]*"' "$tmp" | head -1 | sed 's/data-sindato="//;s/"$//' | sed "$y")
   local url="${BASE}zona/${slug}/"
-  local t="Qué sembrar en la ${zona}: pasturas por ambiente · FAN Seeds"
-  local d="Qué pasturas sembrar en la ${zona} en loma, media loma, bajo dulce y bajo alcalino, con los kilos por hectárea del INTA y su fuente."
-  # tarjetas: sin su título (va un h2 por ambiente); los botones de especie llevan a su página o al catálogo
-  local cuerpo; cuerpo=$(sed -n '/<div id="salida">/,$p' "$tmp" | perl -0pe '
-    s/<script\b.*?<\/script>//gs; s/.*?<div id="salida">//s; s/<\/div>\s*<\/body>.*//s;
-    s/<div data-zona="[^"]*" data-partidos="[^"]*">//;
-    s/<section data-amb="([a-z]+)" data-nombre="([^"]+)">\s*<h3>[^<]*<\/h3>/<section class="pg-amb" id="$1"><h2>$2<\/h2>/g;
-    s/<\/div>\s*$//;')
-  for p in "${PRODUCTOS[@]}"; do cuerpo=$(printf '%s' "$cuerpo" | sed "s#href=\"\#${p}\"#href=\"../../${p}/\"#g"); done
-  cuerpo=$(printf '%s' "$cuerpo" | sed 's#class="rz-chip" href="\#\([a-z0-9-]*\)"#class="rz-chip" href="../../\#\1"#g')
+  local t="Qué sembrar en ${frase}: pasturas por ambiente · FAN Seeds"
+  local d="Qué pasturas sembrar en ${frase} en loma, media loma, bajo dulce y bajo alcalino, con los kilos por hectárea del INTA y su fuente."
+  # cuerpo: lo que dejó el render, sin scripts; los botones de especie llevan a su página
+  local cuerpo; cuerpo=$(perl -0ne '
+    s/<script\b.*?<\/script>//gs; /<div id="salida">(.*)<\/div>\s*<\/body>/s or die; $_=$1;
+    s/<div id="datos"[^>]*><\/div>//; print' "$tmp")
+  local mapa=""; for p in "${PRODUCTOS[@]}"; do mapa+="$p=$(pagina "$p") "; done
+  cuerpo=$(printf "%s" "$cuerpo" | MAPA="$mapa" perl -pe 'BEGIN{%m=map{split/=/} split / /,$ENV{MAPA}} s#class="rz-chip" href="\#([a-z0-9-]+)"#"class=\"rz-chip\" href=\"../../".($m{$1} ? "$m{$1}/" : "\#$1")."\""#ge')
   mkdir -p "$DIR/zona/$slug"
   {
     cabeza "$t" "$d" "$url" "../../" ""
     echo "<nav class=\"pg-migas\"><a href=\"../../#por-zona\">Qué sembrar en tu zona</a> › ${zona}</nav>"
-    echo "<h1>Qué sembrar en la ${zona}</h1>"
+    echo "<h1>Qué sembrar en ${frase}</h1>"
     echo "<p class=\"pg-lead\">Qué especies de nuestra línea van en cada ambiente, con cuántos kilos y cuándo sembrar, según el INTA. Cada dato lleva su fuente.</p>"
     echo "<p class=\"pg-partidos\"><b>Partidos:</b> ${partidos}.</p>"
-    echo "<nav class=\"pg-ambs\" aria-label=\"Ambientes\"><a href=\"#loma\">Loma</a><a href=\"#media\">Media loma</a><a href=\"#dulce\">Bajo dulce</a><a href=\"#alc\">Bajo alcalino</a></nav>"
+    [ -n "$sindato" ] && echo "<p class=\"pg-partidos\"><b>Sin dato todavía del INTA para</b> ${sindato}. Consultá al técnico de FAN Seeds.</p>"
     printf '%s\n' "$cuerpo"
-    echo "<div class=\"pg-contacto\"><p>Para ajustar estos datos a tu lote, mandanos el partido, el ambiente y el análisis de suelo, y un técnico de FAN Seeds te orienta.</p>$(boton_wa "Hola FAN Seeds, quiero consultar qué sembrar en la ${zona}")</div>"
+    echo "<div class=\"pg-contacto\"><p>Para ajustar estos datos a tu lote, mandanos el partido, el ambiente y el análisis de suelo, y un técnico de FAN Seeds te orienta.</p>$(boton_wa "Hola FAN Seeds, quiero consultar qué sembrar en ${frase}")</div>"
     pie
   } > "$DIR/zona/$slug/index.html"
   rm -f "$tmp"
@@ -156,12 +188,12 @@ reemplazar_bloque(){ # $1 archivo  $2 marca  $3 contenido
 }
 
 for p in "${PRODUCTOS[@]}"; do generar_producto "$p"; done
+echo "productos: ${#PRODUCTOS[@]}"
 for z in "${ZONAS[@]}"; do generar_zona "$z"; done
 
-LP=""; for p in "${PRODUCTOS[@]}"; do n=$(grep -m1 '<h1' "$DIR/fichas/$p.html" | txt); LP+="${LP:+ · }<a href=\"${p}/\">${n}</a>"; done
+LP=""; for p in "${PRODUCTOS[@]}"; do n=$(nombre "$p"); LP+="${LP:+ · }<a href=\"$(pagina "$p")/\">${n}</a>"; done
 reemplazar_bloque "$DIR/index.html" "paginas-producto" "<p class=\"paginas-seo\">Páginas de producto: ${LP}</p>"
-LZ=""; for z in "${ZONAS[@]}"; do s="${z%%|*}"; n=$(grep -m1 '<h1>' "$DIR/zona/$s/index.html" | txt); LZ+="${LZ:+ · }<a href=\"zona/${s}/\">${n}</a>"; done
-reemplazar_bloque "$DIR/index.html" "paginas-zona" "<p class=\"paginas-seo\">Por zona, ambiente por ambiente: ${LZ}</p>"
+reemplazar_bloque "$DIR/index.html" "paginas-zona" "<p class=\"paginas-seo\">Por zona, ambiente por ambiente: $(enlaces_zonas "")</p>"
 reemplazar_bloque "$DIR/index.html" "ld-empresa" "$ORG_LD"
 
 # ---------- sitemap ----------
@@ -169,7 +201,7 @@ reemplazar_bloque "$DIR/index.html" "ld-empresa" "$ORG_LD"
   echo '<?xml version="1.0" encoding="UTF-8"?>'
   echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   echo "  <url><loc>${BASE}</loc><lastmod>${HOY}</lastmod></url>"
-  for p in "${PRODUCTOS[@]}"; do echo "  <url><loc>${BASE}${p}/</loc><lastmod>${HOY}</lastmod></url>"; done
+  for p in "${PRODUCTOS[@]}"; do echo "  <url><loc>${BASE}$(pagina "$p")/</loc><lastmod>${HOY}</lastmod></url>"; done
   for z in "${ZONAS[@]}"; do echo "  <url><loc>${BASE}zona/${z%%|*}/</loc><lastmod>${HOY}</lastmod></url>"; done
   echo '</urlset>'
 } > "$DIR/sitemap.xml"
