@@ -7,6 +7,7 @@
 #
 # Uso:  bash herramientas/generar-paginas.sh prueba   (con noindex, en /prueba/)
 #       bash herramientas/generar-paginas.sh raiz     (la web publicada; solo con el OK de Abel)
+# Con «productos» como segundo dato no rehace las zonas (no usa Edge): generar-paginas.sh prueba productos
 # No escribe nada a mano: si cambia una ficha o zona-rec.js, se vuelve a correr.
 set -euo pipefail
 
@@ -106,6 +107,13 @@ especie(){ case "$1" in
 # carpeta de la página: el id de la ficha, o la especie cuando el id es largo
 pagina(){ case "$1" in trebol-blanco-zapican) echo trebol-blanco;; triticale-barbol) echo triticale-ciclo-intermedio;; triticale-ona) echo triticale-ciclo-largo;; *) echo "$1";; esac; }
 
+# foto de cada página: las dos fichas de triticale comparten la foto de la especie
+foto(){ case "$1" in triticale-*) echo triticale;; *) echo "$1";; esac; }
+# texto alternativo: el campo alt del catálogo (index.html); si no tiene, queda el nombre del producto
+alt_foto(){ grep -m1 "^ {id:'$1',fam:" "$DIR/index.html" | grep -o "alt:'[^']*'" | sed "s/^alt:'//;s/'\$//" || true; }
+# fotos generadas: la página aclara que son ilustrativas
+ILUSTRATIVAS=" pasto-ovillo trebol-blanco-zapican lotus-tenuis avenas alfalfa-victoria alfalfa-aurora fan-173 fan-379-s fan-4120-fs fan-475-bmr triticale tricepiro rabano melilotus trebol-encarnado raigras-diploide raigras-tetraploide alfalfa-monarca "
+
 # ---------- páginas de producto (desde la ficha) ----------
 generar_producto(){
   local id="$1" f="$DIR/fichas/$1.html"
@@ -123,7 +131,12 @@ generar_producto(){
   local esp; esp=$(especie "$id"); if [ -n "$esp" ] && ! grep -qi "^${esp}" <<< "$nom"; then esp=" ${esp},"; else esp=""; fi
   if [ -n "$dosis" ]; then t="${nom}:${esp} ambientes y kilos por hectárea según el INTA · FAN Seeds"; else t="${nom}:${esp} semilla y ficha técnica · FAN Seeds"; fi
   d=$(corto "${nom}${tipo:+ (${tipo,})}. ${para}")
-  if [ -f "$DIR/media/producto/${id}-800.jpg" ]; then img="../media/producto/${id}-800.jpg"; ldimg=",\"image\":\"${BASE}media/producto/${id}-800.jpg\""; fi
+  local fo alt; fo=$(foto "$id"); alt=$(alt_foto "$fo"); alt="${alt:-$nom}"
+  if [ -f "$DIR/media/producto/${fo}-800.jpg" ]; then
+    img="../media/producto/${fo}-800.jpg"
+    # un híbrido con foto ilustrativa no la declara a Google como foto del producto
+    if [[ "$fo" != fan-* || "$ILUSTRATIVAS" != *" $fo "* ]]; then ldimg=",\"image\":\"${BASE}media/producto/${fo}-800.jpg\""; fi
+  fi
   local ld="<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"$(json_esc "$nom")\",\"description\":\"$(json_esc "$para")\",\"brand\":{\"@type\":\"Brand\",\"name\":\"FAN Seeds\"},\"category\":\"Semillas\"${ldimg},\"url\":\"${url}\",\"manufacturer\":{\"@id\":\"https://www.fanseeds.com/#empresa\"}}</script>"
   local sin='<p><span class="rz-sin">Sin dato todavía.</span> Consultá al técnico de FAN Seeds para tu zona.</p>'
 
@@ -136,7 +149,8 @@ generar_producto(){
     [ -n "$tramite" ] && echo "<p class=\"pg-tipo\">Inscripción en trámite.</p>"
     echo "<p class=\"pg-lead\">${para}</p>"
     if [ -n "$chips" ]; then echo "<ul class=\"pg-chips\">"; IFS='|' read -ra C <<< "$chips"; for c in "${C[@]}"; do echo "<li>$c</li>"; done; echo "</ul>"; fi
-    [ -n "$img" ] && echo "<img class=\"pg-foto\" src=\"${img}\" alt=\"${nom}\" width=\"800\" height=\"600\" loading=\"lazy\">"
+    [ -n "$img" ] && echo "<img class=\"pg-foto\" src=\"${img}\" alt=\"${alt}\" width=\"800\" height=\"600\" loading=\"lazy\">"
+    if [ -n "$img" ] && [[ "$ILUSTRATIVAS" == *" $fo "* ]]; then echo "<p class=\"pg-ilus\">Imagen ilustrativa.</p>"; fi
     if [ -n "$amb" ]; then echo "<h2>En qué ambiente va</h2><p>${amb}.</p>"; fi
     echo "<h2>Cuántos kilos sembrar</h2>"
     if [ -n "$dosis" ]; then echo "<p>Kilos por hectárea del INTA, con su fuente.</p>"; echo "$dosis"; else echo "$sin"; fi
@@ -194,7 +208,7 @@ reemplazar_bloque(){ # $1 archivo  $2 marca  $3 contenido
 
 for p in "${PRODUCTOS[@]}"; do generar_producto "$p"; done
 echo "productos: ${#PRODUCTOS[@]}"
-for z in "${ZONAS[@]}"; do generar_zona "$z"; done
+[ "${2:-}" = "productos" ] || for z in "${ZONAS[@]}"; do generar_zona "$z"; done
 
 # la portada no lleva listas de enlaces (pedido de Abel, 21/12): las páginas se encuentran por sitemap.xml.
 # Se vacían los bloques, sin ocultarlos con CSS.

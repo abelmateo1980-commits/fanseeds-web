@@ -18,6 +18,7 @@ a{color:var(--verde)}
 .pg-chips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
 .pg-chips li{background:var(--fondo);border:1px solid var(--linea);border-radius:999px;padding:4px 12px;font-size:15px}
 .pg-foto{width:100%;height:auto;border-radius:14px;display:block;margin:8px 0 4px}
+.pg-ilus{color:var(--soft);font-size:14px;margin:0 0 6px}
 .pg-partidos{color:var(--soft)}
 .pg-ambs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .pg-ambs a{border:1px solid var(--verde);border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
