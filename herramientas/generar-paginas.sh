@@ -33,7 +33,7 @@ ZONAS=(
   "sudoeste|Sudoeste|el sudoeste de Buenos Aires"
 )
 EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
-WA="5492352525552"
+WA="5492352525227"
 HOY="$(date +%F)"
 
 # ---------- utilidades ----------
@@ -48,7 +48,7 @@ categoria(){ perl -CSA -e '
   print $t if $t=~/^(Gram|Alfalfa|Avena|Sorgo|Ma[ií]z|Leguminosa|Setaria|Cruc|R[aá]bano|Tr[eé]bol|Verdeo|Triticale)/;' "$1"; }
 
 ORG_LD=$(cat <<EOF
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.fanseeds.com/#empresa","name":"FAN Seeds","url":"https://www.fanseeds.com/","logo":"https://www.fanseeds.com/img/isotipo.png","description":"Semillas forrajeras, verdeos, sorgos, maíz y cultivos de servicio, con asesoramiento a campo. Base en Chacabuco.","address":{"@type":"PostalAddress","addressLocality":"Chacabuco","addressRegion":"Buenos Aires","addressCountry":"AR"},"telephone":"+54 9 2352 52-5552","email":"info@fanseeds.com","areaServed":"Región pampeana","contactPoint":{"@type":"ContactPoint","contactType":"ventas","telephone":"+54 9 2352 52-5552","url":"https://wa.me/${WA}"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.fanseeds.com/#empresa","name":"FAN Seeds","url":"https://www.fanseeds.com/","logo":"https://www.fanseeds.com/img/isotipo.png","description":"Semillas forrajeras, verdeos, sorgos, maíz y cultivos de servicio, con asesoramiento a campo. Base en Chacabuco.","address":{"@type":"PostalAddress","addressLocality":"Chacabuco","addressRegion":"Buenos Aires","addressCountry":"AR"},"telephone":"+54 9 2352 52-5227","email":"info@fanseeds.com","areaServed":"Región pampeana","contactPoint":{"@type":"ContactPoint","contactType":"ventas","telephone":"+54 9 2352 52-5227","url":"https://wa.me/${WA}"}}</script>
 EOF
 )
 
@@ -84,7 +84,7 @@ boton_wa(){ # $1 texto del mensaje
 }
 pie(){ cat <<EOF
 </main>
-<footer class="pg-pie"><b>FAN Seeds</b> · Base en Chacabuco, Buenos Aires · <a href="https://wa.me/${WA}">WhatsApp +54 9 2352 52-5552</a></footer>
+<footer class="pg-pie"><b>FAN Seeds</b> · Base en Chacabuco, Buenos Aires · <a href="https://wa.me/${WA}">WhatsApp +54 9 2352 52-5227</a></footer>
 </body>
 </html>
 EOF
