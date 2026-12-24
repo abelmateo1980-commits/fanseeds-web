@@ -3,7 +3,7 @@
    Zonas y partidos: estudio/zonas.md (aprobado por Abel el 20/12). */
 (function(){
 const raiz=document.getElementById('rz');if(!raiz)return;
-const WA='https://wa.me/5492352525552';
+const WA='https://wa.me/5492352525227';
 const NB='\u00a0';
 const kg=s=>s+NB+'kg/ha';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
